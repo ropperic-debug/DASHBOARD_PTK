@@ -421,11 +421,19 @@ body.mod #view-dashboard .frame,body.mod #view-stats .frame,body.mod #view-dashb
 body.mod .kc{-webkit-backdrop-filter:none;backdrop-filter:none}
 body.mod #view-dashboard .rounded-xl.border-slate-200{background:rgba(255,255,255,.95)}}
 @media print{#ptk-bg{display:none!important}body.mod{background:#fff!important}}
+
+/* ===== V4.17.0 : accueil épuré ===== */
+#view-dashboard .vacc{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#view-dashboard .vacc>.ax-acc{min-width:0}
+#view-dashboard .vacc>.ax-acc[open]{grid-column:1/-1}
+@media(max-width:900px){#view-dashboard .vacc{grid-template-columns:minmax(0,1fr)}}
+#view-dashboard>div:nth-child(2){align-items:center!important;margin-bottom:2px}
 #sec-map{position:relative;z-index:0;height:58vh;min-height:340px;border-radius:14px;border:1px solid #E2E8F0;overflow:hidden;background:#EEF2F7}
 .secseg{display:inline-flex;border:1.5px solid #E2E8F0;border-radius:12px;overflow:hidden;background:#fff}
 .secseg button{padding:9px 16px;font-size:13px;font-weight:700;color:#475569;background:#fff;border:0;min-height:40px;cursor:pointer}
 .secseg button.on{background:#C2410C;color:#fff}
-.sp-w{background:none;border:0}.sp{width:32px;height:32px;border-radius:50%;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(15,23,42,.4)}
+.sigb{display:inline-flex;align-items:center;gap:7px;padding:0 14px;min-height:44px;border-radius:12px;border:1.5px solid #86EFAC;background:#fff;color:#166534;font-size:13px;font-weight:700;cursor:pointer}.sigb.on{background:#15803D;border-color:#15803D;color:#fff}
+.sp.rb{width:auto;min-width:36px;height:36px;padding:0 4px;border-radius:10px;background:#fff;border:3px solid #15803D;color:#15803D;font-size:15px}.sp.rb img{border-radius:4px}.depnum{background:none!important;border:0!important;box-shadow:none!important;color:#475569;font-size:11px;font-weight:700;padding:0;text-shadow:0 0 3px #fff,0 0 3px #fff}.depnum:before{display:none!important}.sp-w{background:none;border:0}.sp{width:32px;height:32px;border-radius:50%;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(15,23,42,.4)}
 .spb{display:inline-block;padding:7px 11px;border-radius:9px;border:1.5px solid #FDBA74;background:#FFF7ED;color:#7C2D12;font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer}
 .secleg{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:#475569;align-items:center}.secleg span{display:inline-flex;align-items:center;gap:6px}.secleg i{width:14px;height:14px;border-radius:50%;display:inline-block}.secleg i.sq{border-radius:4px;border:1px solid #CBD5E1}
 .secrow{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid #E2E8F0;cursor:pointer;background:#fff}.secrow:first-child{border-top:0}.secrow:hover{background:#FFF7ED}
@@ -884,7 +892,7 @@ tr.imp-red td{background:#FFF5F5}tr.imp-red td b{text-decoration:line-through;co
   <div class="flex flex-wrap gap-3 items-stretch">
     <section class="card frame vwrap p-3.5 flex flex-col gap-2 min-w-0" style="flex:1 1 640px">
       <div class="flex items-stretch gap-2.5 flex-wrap">
-        <div class="dbn flex items-center gap-3 flex-wrap flex-1 min-w-[300px]"><h2 id="sales-title" class="h2 !text-lg ftitle ft-v"></h2><span id="sig-chips" class="flex gap-1.5 flex-wrap ml-auto"></span><button type="button" id="v-fold" class="btn btn-g !h-8 !px-2.5 !text-[12px]" onclick="ventesFold()"><i class="fas fa-angles-up"></i><span>Tout replier</span></button></div>
+        <div class="dbn flex items-center gap-3 flex-wrap flex-1 min-w-[300px]"><h2 id="sales-title" class="h2 !text-lg ftitle ft-v"></h2><span id="sig-chips" class="flex gap-1.5 flex-wrap ml-auto"></span><button type="button" class="btn btn-g !h-8 !px-2.5 !text-[12px]" onclick="openPrev()" title="Générer le fichier Excel de suivi CRO"><i class="fas fa-file-excel" style="color:#047857"></i><span>Prévisions</span></button><button type="button" id="v-fold" class="btn btn-g !h-8 !px-2.5 !text-[12px]" onclick="ventesFold()"><i class="fas fa-angles-up"></i><span>Tout replier</span></button></div>
 
       </div>
       <div id="sales-kpi" class="skpi"></div>
@@ -894,9 +902,7 @@ tr.imp-red td{background:#FFF5F5}tr.imp-red td b{text-decoration:line-through;co
         <details class="ax-acc" data-acc="v-keys"><summary><span class="ai"><i class="fas fa-gauge-high"></i></span><span class="at">Indicateurs</span><span class="as" id="acc-keys"></span><i class="fas fa-chevron-down ac"></i></summary><div class="ab"><div class="vchips"><div id="sales-keys"></div><div id="sales-foot"></div></div></div></details>
         <details class="ax-acc" data-acc="v-chart"><summary><span class="ai"><i class="fas fa-chart-line"></i></span><span class="at">Évolution des ventes</span><span class="as" id="acc-chart"></span><i class="fas fa-chevron-down ac"></i></summary><div class="ab"><div class="vchart2 rounded-xl border border-slate-200"><div class="absolute inset-0 p-1.5"><canvas id="chart" role="img" aria-label="Ventes mensuelles, cumul et objectif"></canvas></div></div></div></details>
       </div>
-        <div class="zgo" style="align-self:flex-end"><span class="zgo-l">ALLER PLUS LOIN</span>
-        <button type="button" class="zgo-b zgo-g" onclick="openPrev()" title="Générer le fichier Excel de suivi CRO"><span>Prévisions<i class="fas fa-download"></i></span><small>Fichier Excel de suivi CRO</small></button>
-        <button type="button" class="zgo-b zgo-b2" onclick="showView('stats')" title="Ouvrir la page des statistiques détaillées"><span>Stats<i class="fas fa-chevron-right"></i></span><small>Page statistiques détaillées</small></button></div>
+
     </section>
 
     <section class="mj-sec relative min-w-0 min-h-[420px] lg:min-h-[380px]" style="flex:0 1 350px">
@@ -1213,7 +1219,7 @@ tr.imp-red td{background:#FFF5F5}tr.imp-red td b{text-decoration:line-through;co
 
 <!-- ============ 4. MON PROFIL ============ -->
 <section id="view-secteur" class="hidden flex-col gap-3">
-  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px"><div><div style="font-size:20px;font-weight:800;color:#0F172A">Mon secteur</div><div id="sec-sub" style="font-size:13px;color:#5B6576"></div></div><div id="sec-seg" class="secseg"></div></div>
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px"><div><div style="font-size:20px;font-weight:800;color:#0F172A">Mon secteur</div><div id="sec-sub" style="font-size:13px;color:#5B6576"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" id="sec-sig" class="sigb" onclick="secSig()" aria-pressed="false"><i class="fas fa-robot"></i>Robots signés</button><div id="sec-seg" class="secseg"></div></div></div>
   <div id="sec-warn"></div>
   <div id="sec-map"></div>
   <div id="sec-leg" class="secleg"></div>
@@ -1660,6 +1666,8 @@ tr.imp-red td{background:#FFF5F5}tr.imp-red td b{text-decoration:line-through;co
 <li><b>V4.14.4</b> : <b>capacité du robot</b> : dans la fenêtre de l'offre, cadre « Capacité du robot sur le PDF » : case « Montrer le taux de remplissage » (pourcentage au choix, 80 % par défaut) qui ajoute « À 80 % de remplissage : X boîtes » sous la capacité totale, et case « Comparer au stock actuel » (cochée par défaut). Aucune offre existante ne change.</li><li><b>V4.14.3</b> : (suite) le <b>nom de l'opération</b> (ligne verte de remise) se modifie dans un cadre orange visible du bloc « 3 · Remise commerciale », avec noms proposés en un toucher et aperçu ; le total net HT est accompagné d'une pastille « Après remise ». </li><li><b>V4.14.3</b> : <b>PDF Synthétique sans vide</b> : l'offre chiffrée tient sur la page 2 (le bloc se resserre au besoin), les caractéristiques techniques suivent le contrat de service, et une <b>dernière page</b> rappelle tubes homéopathiques, Split Pack App, consignes connectées et service 7j/7, avec les réseaux (QR codes) et votre contact. Les maquettes viennent avant cette page.</li><li><b>V4.14.2</b> : <b>offre « Synthétique »</b> : nouveau bouton <b>Maquettes et plans</b> : ajoutez jusqu'à 6 images (collées, glissées ou choisies) ou un <b>PDF de maquettes</b> (chaque page devient une image), avec une légende ; elles forment une page à la fin du PDF synthétique et de l'impression. Ce sont les mêmes images que celles de « Implantation : plan et photos ».</li><li><b>V4.14.1</b> : <b>jours ouvrés</b> : une action ne peut plus être planifiée un samedi, un dimanche ou un jour férié. Les dates proposées par défaut (nouveau lead, relances, suivis, boutons Demain / Dans 3 jours) tombent sur un jour ouvré, et une date choisie à la main un jour non ouvré est décalée automatiquement au jour ouvré suivant, avec un message.</li><li><b>V4.14.0</b> : (1) <b>Ma journée</b> refaite : l'onglet « Aujourd'hui » montre d'abord vos rendez-vous du jour par heure (visite en grande carte avec Appeler, Itinéraire, mode visite, trajet), puis des lignes repliées « En retard » et « Sans action prévue » ; l'onglet « En retard » affiche une ligne par action ; (2) la <b>date se met à jour toute seule</b> (retour dans l'application, minuit) : plus de journée périmée sur un téléphone resté ouvert ; (3) une visite planifiée avec le motif <b>Signature du contrat (R3)</b> met à jour la <b>Décision probable</b> de la fiche.</li><li><b>V4.13.0</b> : (1) <b>Mode visite</b> : écran plein format téléphone avec gros boutons Appeler / Itinéraire / E-mail, modification des coordonnées de la pharmacie sur place et saisie du besoin constaté (postes, distance comptoirs → back-office, dossiers par jour, équipe, besoins), avec notes dictées ; (2) <b>rappel d'e-mail</b> à la planification d'une visite ou d'une visio et proposition d'un brouillon de confirmation ; (3) bouton <b>Dossier absent</b> dans Contrôle pour ajouter un robot ou un financement vu sur une fiche de paie ; (4) affichage téléphone optimisé (en-tête compact, boutons de 44 px, textes plus lisibles, contrôle en cartes) ; (5) style intégré à l'application (plus de dépendance à un site externe au premier lancement) ; (6) bandeaux « Enregistrement impossible » et « Sauvegarde à faire ».</li><li><b>V4.12.0</b> : (1) <b>Contrôle des commissions</b> : chaque fiche affiche le calcul de l'employeur, le montant réellement versé, le montant dû selon le contrat et l'écart, avec un motif libre et une pastille d'état ; (2) nouvel écran <b>Objectifs et commissions › Contrôle</b> (compteurs, tableau filtrable, Excel et PDF) ; (3) règles de calcul de l'employeur : palier SINTESI sur tous les robots de l'année (GENESI et annulés compris), quote-part GENESI 12 000 €, chargeur du modèle Essentiel, taux des ventes additionnelles = palier du robot d'origine, montant financé NANCEO modifiable ; (4) <b>retards de paiement</b> signalés (« Payé avec X mois de retard ») ; (5) pointage = mois qui suit le salaire. Les données « ctrl » de la sauvegarde sont lues et conservées.</li><li><b>V4.11.0</b> : (1) <b>Écart attendu / perçu</b> dans Mes commissions : à chaque paiement, saisissez le montant réellement perçu (pré-rempli avec l'attendu) ; écart en € et en %, note libre facultative, filtre « Avec écart » ; (2) <b>Exporter</b> : récapitulatif PDF (2 pages A4 : payées, en attente, sous réserve, par motif) ou tableau CSV ; (3) <b>Reprise d'historique</b> (Paramètres) : import année par année de vos robots et add-ons signés depuis vos fichiers Excel, avec aperçu, lignes rouges en « Abandonné », doublons repérés, contrôle des totaux et annulation ; (4) <b>Modèle Essentiel</b> (jusqu'en 2025) à cocher dans la fiche du robot signé ; (5) <b>Compléter les fiches</b> importées (adresse, LGO, téléphone) avec la recherche annuaire.</li>
 <li><b>V4.15.0</b> : <b>liste des dossiers fermée par défaut</b> : sous les tuiles, un cadre « Liste fermée · N dossiers » propose 4 raccourcis (RDV de la semaine, À relancer, Sans action prévue, Signés ce mois) ; la liste s'ouvre dès qu'on touche une étape, une tuile, un raccourci ou qu'on tape un nom. Rappel « Dernier filtre » et bouton « Tout fermer » ; le compteur reste visible en défilant. <b>Menu du bas</b> sur téléphone et sur ordinateur : Jour (pastille rouge = actions en retard), Dossiers, Secteur, Stats, Maintenant. <b>Secteur</b> : carte de France avec vos départements (clients LGPI en orange clair, prospects en bleu clair) et des pastilles numérotées sur les lieux de rendez-vous (orange aujourd'hui, bleu cette semaine, gris plus tard) ; filtre Aujourd'hui / Semaine / Tout ; touchez une pastille pour appeler, lancer l'itinéraire ou ouvrir la fiche. Les rendez-vous sans adresse sont signalés.</li>
 <li><b>V4.16.0</b> : <b>nouveau style « moderne »</b> : photo d'officine floutée en fond, tuiles en verre dépoli, trois chiffres clés en couleur, titres allégés, menu du bas translucide. <b>Profil › Options › Apparence</b> : bouton « Classique » pour revenir à l'ancien style, « Changer la photo de fond » pour mettre la vôtre (elle reste sur l'appareil, floutée automatiquement) et « Remettre la photo d'origine ».</li>
+<li><b>V4.17.0</b> : <b>accueil épuré</b> : la liste « Dernières fiches créées » et le cadre « Aller plus loin » sont supprimés. Le bouton <b>Prévisions</b> (fichier Excel de suivi CRO) est maintenant dans l'en-tête de « Ventes » ; les statistiques s'ouvrent par « Stats » dans le menu. Les rubriques Potentiel, Répartition, Indicateurs et Évolution sont rangées en deux colonnes et s'élargissent à l'ouverture.</li>
+<li><b>V4.17.0 · carte du Secteur</b> : (1) le fond de carte est maintenant celui d'OpenStreetMap (gratuit, sans clé) : le message « API KEY REQUIRED » disparaît ; (2) bouton <b>Robots signés</b> : affiche sur la carte les pharmacies signées avec l'icône de leur modèle (SLIM, XL, GENESI), clic = modèle, date et fiche ; (3) les <b>numéros de départements</b> sont affichés.</li>
 <li><b>V4.10.0</b> : (1) <b>Bloc 4 « Document pour le client »</b> réorganisé : choix de l'offre en deux grandes cartes (Personnalisée / Synthétique), deux boutons alignés « 1 · Préparer » et « 2 · Remettre », « Aperçu rapide », et <b>Réglages avancés</b> repliés (Contenu, Textes, Noms, Implantation) ; (2) <b>Relecture des textes</b> refaite : les priorités s'affichent côte à côte, trois phrases par priorité (constat, réponse, au quotidien), un seul texte à l'écran, « Autres formulations » pour le remplacer par une variante, une note explicative ; textes par défaut réécrits et adaptés à la fiche (option Euclid3D ou Pharmaload citée seulement si elle est retenue, gain de temps calculé) ; (3) <b>Historique</b> filtré : onglets Essentiel / Documents / Tout, détails regroupés (« 3 fois »), rien n'est supprimé.</li>
 <li><b>V4.9.0</b> : <b>page « Solution préconisée » en une page</b> : jauges vertes identiques pour Euclid3D (jusqu'à 520 boîtes délivrées/h) et Pharmaload (jusqu'à 300 boîtes/h), options en lignes, pied de page avec contact, mention « Résultats indicatifs » et date. Nouvelles photos Euclid3D et Pharmaload partout, icône provisoire QuickPick24, blocs « Votre besoin, notre réponse », « Inclus dans votre projet » et anneaux retirés de cette page.</li>
 <li><b>V4.8.1</b> : <b>correction</b> du bouton « Préparer le PDF… » (il ouvrait les textes d’une autre fiche), <b>phrases ajoutées</b> conservées dans le PDF (une par ligne, espace et majuscule automatiques), phrase <b>Sérialisation FMD intégrée</b> dans « Services inclus » (désactivable dans « Contenu »).</li>
@@ -2521,7 +2529,7 @@ const lc1 = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 const addr = c => [c.rue, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 const depOf = c => { const cp = String(c.cp || '').trim(); if (/^\d{5}$/.test(cp)) return cp.slice(0, 2); const d = String(c.dep || '').trim().toUpperCase(); return /^(\d{2,3}|2[AB])$/.test(d) ? d.padStart(2, '0') : ''; };
 const enc = encodeURIComponent;
-const APP_VERSION = '4.16.0';
+const APP_VERSION = '4.17.0';
 const __boot = (() => { const g = k => { try { return localStorage.getItem(k); } catch { return null; } }; return {d: g('ptk_clients_v2'), s: g('ptk_user_settings'), v: g('ptk_app_version')}; })();
 const store = {
   load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -3206,6 +3214,7 @@ function renderDashboard() {
   autoCheck(); histBanner();
 }
 function v4Recent() {
+  { const o = $('v4-recent'); if (o) o.remove(); return; }
   let el = $('v4-recent');
   if (!el) { el = document.createElement('div'); el.id = 'v4-recent'; el.className = 'v4-recent'; const w = $('tbl-title').closest('section,div.card,div') ; $('hello').parentElement.insertAdjacentElement('afterend', el); }
   const L = [...clients].filter(c => c.createdAt).sort((a, b) => (b.createdAt > a.createdAt ? 1 : -1)).slice(0, 5);
@@ -4516,7 +4525,7 @@ function navBadge() {
 setInterval(navBadge, 60000);
 
 /* ----- Secteur : carte des rendez-vous ----- */
-ui.sec = {f: 'week', map: null, layer: null, dep: null, seq: 0};
+ui.sec = {f: 'week', map: null, layer: null, dep: null, seq: 0, sig: false};
 const SEC_COL = {day: '#E87722', week: '#2F5BD3', later: '#8A94A6'};
 let SEC_GEO = null;
 function secGeo() { if (!SEC_GEO) { try { SEC_GEO = JSON.parse(document.getElementById('ptk-depgeo').textContent); } catch (e) { SEC_GEO = {type: 'FeatureCollection', features: []}; } } return SEC_GEO; }
@@ -4531,6 +4540,10 @@ function secItems() {
   });
   return out.sort((a, b) => a.dt.localeCompare(b.dt));
 }
+function secSigItems() { return ui.sec.sig ? clients.filter(c => c.step === 'Signé' && famOf(c)).sort((a, b) => String(b.signatureDate || '').localeCompare(String(a.signatureDate || ''))) : []; }
+function secSig() { ui.sec.sig = !ui.sec.sig; try { localStorage.setItem('ptk_sec_sig', ui.sec.sig ? '1' : ''); } catch (e) { } renderSecteur(); }
+try { ui.sec.sig = localStorage.getItem('ptk_sec_sig') === '1'; } catch (e) { }
+function sigPop(c) { return `<div style="min-width:200px"><div style="font-weight:800;color:#0F172A;font-size:14px">${esc(c.pharma)}</div><div style="font-size:12.5px;color:#166534;margin:3px 0 9px"><b>Robot signé</b> · ${esc((c.robots || []).join(', '))}${c.signatureDate ? ' · ' + esc(fmtD(String(c.signatureDate).slice(0, 10))) : ''}${c.ville ? ' · ' + esc(c.ville) : ''}</div><a class="spb" onclick="openClient(${c.id})"><i class="fas fa-folder-open"></i> Fiche</a></div>`; }
 function secSet(f) { ui.sec.f = f; renderSecteur(); }
 function mapPop(it) {
   const c = it.c, tel = c.telPort || c.telFixe;
@@ -4547,25 +4560,31 @@ async function renderSecteur() {
   $('sec-seg').innerHTML = [['day', "Aujourd'hui"], ['week', 'Semaine'], ['all', 'Tout']].map(([k, l]) => `<button type="button" class="${S.f === k ? 'on' : ''}" onclick="secSet('${k}')">${l}</button>`).join('');
   $('sec-sub').textContent = `${items.length} rendez-vous sur site · ${S.f === 'day' ? "aujourd'hui" : S.f === 'week' ? 'cette semaine' : 'à venir'}`;
   $('sec-leg').innerHTML = `<span><i style="background:#E87722"></i>Aujourd'hui</span><span><i style="background:#2F5BD3"></i>Cette semaine</span><span><i style="background:#8A94A6"></i>Plus tard</span><span><i class="sq" style="background:#FFE3CF"></i>Clients LGPI</span><span><i class="sq" style="background:#E3E8FB"></i>Prospects</span>`;
+  const SG = secSigItems(); $('sec-sig').classList.toggle('on', ui.sec.sig); $('sec-sig').setAttribute('aria-pressed', ui.sec.sig);
+  if (ui.sec.sig) { $('sec-sub').textContent += ` · ${SG.length} robot${SG.length > 1 ? 's' : ''} signé${SG.length > 1 ? 's' : ''}`; $('sec-leg').innerHTML += `<span><i class="sq" style="background:#15803D;border-radius:4px"></i>Robot signé</span>`; }
   secList(items, null); $('sec-warn').innerHTML = '';
   if (typeof L === 'undefined') { $('sec-map').innerHTML = '<p style="padding:30px;text-align:center;color:#5B6576">La carte demande une connexion Internet.</p>'; return; }
   if (!S.map) {
     S.map = L.map('sec-map', {scrollWheelZoom: false}).fitBounds([[41, -5], [51.2, 9.6]]);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {maxZoom: 19, subdomains: 'abcd', attribution: '© OpenStreetMap © CARTO'}).addTo(S.map);
-    S.dep = L.geoJSON(secGeo(), {interactive: false}).addTo(S.map); S.layer = L.layerGroup().addTo(S.map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© OpenStreetMap'}).addTo(S.map);
+    S.dep = L.geoJSON(secGeo(), {interactive: false, onEachFeature: (f, l) => { try { l.bindTooltip(String(f.properties.c), {permanent: true, direction: 'center', className: 'depnum', interactive: false}); } catch (e) { } }}).addTo(S.map); S.layer = L.layerGroup().addTo(S.map);
   }
   const SE = settings.secteur || {lgpi: [], prospect: []};
   S.dep.setStyle(f => { const c = f.properties.c, lg = SE.lgpi.includes(c), pr = SE.prospect.includes(c); return {color: '#94A3B8', weight: 0.8, fillColor: lg ? '#FFE3CF' : pr ? '#E3E8FB' : '#FFFFFF', fillOpacity: lg || pr ? 0.6 : 0.05}; });
   setTimeout(() => S.map.invalidateSize(), 60);
   const pos = await Promise.all(items.map(it => addr(it.c) ? geocode(addr(it.c)).catch(() => null) : null));
+  const sgp = await Promise.all(SG.map(c => addr(c) ? geocode(addr(c)).catch(() => null) : null));
   if (my !== S.seq) return;
   S.layer.clearLayers(); const pts = [];
   items.forEach((it, i) => { const p = pos[i]; if (!p) return; pts.push([p.lat, p.lon]);
     L.marker([p.lat, p.lon], {icon: L.divIcon({className: 'sp-w', html: `<div class="sp" style="background:${SEC_COL[it.kind]}">${i + 1}</div>`, iconSize: [32, 32], iconAnchor: [16, 16]})}).addTo(S.layer).bindPopup(mapPop(it)); });
+  SG.forEach((c, i) => { const p = sgp[i]; if (!p) return; pts.push([p.lat, p.lon]);
+    L.marker([p.lat, p.lon], {zIndexOffset: -500, icon: L.divIcon({className: 'sp-w', html: `<div class="sp rb">${robotIco((c.robots || [])[0], 28) || '<i class="fas fa-robot"></i>'}</div>`, iconSize: [40, 36], iconAnchor: [20, 18]})}).addTo(S.layer).bindPopup(sigPop(c)); });
   if (pts.length) S.map.fitBounds(pts, {padding: [40, 40], maxZoom: 11}); else S.map.fitBounds([[41, -5], [51.2, 9.6]]);
   S.pins = pts.length;
-  const nm = items.filter((it, i) => !pos[i]).length;
+  const nm = items.filter((it, i) => !pos[i]).length, nms = SG.filter((c, i) => !sgp[i]).length;
   $('sec-warn').innerHTML = nm ? `<div style="padding:10px 14px;border-radius:12px;background:#FFFBEB;border:1.5px solid #FCD34D;color:#92400E;font-size:13.5px;font-weight:600"><i class="fas fa-triangle-exclamation"></i> ${nm} RDV sans adresse : à compléter pour les voir sur la carte</div>` : '';
+  if (nms) $('sec-warn').innerHTML += `<div style="padding:10px 14px;border-radius:12px;background:#F0FDF4;border:1.5px solid #86EFAC;color:#166534;font-size:13.5px;font-weight:600;margin-top:6px"><i class="fas fa-triangle-exclamation"></i> ${nms} robot${nms > 1 ? 's' : ''} signé${nms > 1 ? 's' : ''} sans adresse : non affiché${nms > 1 ? 's' : ''}</div>`;
   secList(items, pos);
 }
 
@@ -7590,7 +7609,7 @@ function renderRoute() {
     if (ui.map) { ui.map.remove(); ui.map = null; }
     $('f-map').innerHTML = '';
     ui.map = L.map('f-map', {scrollWheelZoom: false});
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {maxZoom: 19, subdomains: 'abcd', attribution: '© OpenStreetMap © CARTO'}).addTo(ui.map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© OpenStreetMap'}).addTo(ui.map);
     const line = L.polyline(R.geom, {color: '#C2410C', weight: 4}).addTo(ui.map);
     const icon = (txt, home) => L.divIcon({className: '', html: `<div class="pin ${home ? 'home' : ''}">${txt}</div>`, iconSize: [26, 26], iconAnchor: [13, 13]});
     L.marker([R.pts[0].lat, R.pts[0].lon], {icon: icon('D', true)}).addTo(ui.map);
