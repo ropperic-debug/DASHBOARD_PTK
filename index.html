@@ -428,12 +428,13 @@ body.mod #view-dashboard .rounded-xl.border-slate-200{background:rgba(255,255,25
 #view-dashboard .vacc>.ax-acc[open]{grid-column:1/-1}
 @media(max-width:900px){#view-dashboard .vacc{grid-template-columns:minmax(0,1fr)}}
 #view-dashboard>div:nth-child(2){align-items:center!important;margin-bottom:2px}
-#sec-map{position:relative;z-index:0;height:58vh;min-height:340px;border-radius:14px;border:1px solid #E2E8F0;overflow:hidden;background:#EEF2F7}
+#sec-map{position:relative;z-index:0;height:66vh;min-height:380px;border-radius:14px;border:1px solid #E2E8F0;overflow:hidden;background:#EEF2F7}
 .secseg{display:inline-flex;border:1.5px solid #E2E8F0;border-radius:12px;overflow:hidden;background:#fff}
 .secseg button{padding:9px 16px;font-size:13px;font-weight:700;color:#475569;background:#fff;border:0;min-height:40px;cursor:pointer}
 .secseg button.on{background:#C2410C;color:#fff}
 .sigb{display:inline-flex;align-items:center;gap:7px;padding:0 14px;min-height:44px;border-radius:12px;border:1.5px solid #86EFAC;background:#fff;color:#166534;font-size:13px;font-weight:700;cursor:pointer}.sigb.on{background:#15803D;border-color:#15803D;color:#fff}
-.sp.rb{width:auto;min-width:36px;height:36px;padding:0 4px;border-radius:10px;background:#fff;border:3px solid #15803D;color:#15803D;font-size:15px}.sp.rb img{border-radius:4px}.depnum{background:none!important;border:0!important;box-shadow:none!important;color:#475569;font-size:11px;font-weight:700;padding:0;text-shadow:0 0 3px #fff,0 0 3px #fff}.depnum:before{display:none!important}.sp-w{background:none;border:0}.sp{width:32px;height:32px;border-radius:50%;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(15,23,42,.4)}
+.sd{width:16px;height:16px;border-radius:50%;background:#15803D;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;overflow:hidden}.sd .sdi{display:none}.sd .sdi img{border-radius:3px}.mz .sd{width:auto;min-width:34px;height:34px;padding:0 3px;border-radius:9px;background:#fff;border:3px solid #15803D}.mz .sd .sdi{display:flex}
+.sgl{border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;background:#fff}.sgl h3{margin:0;padding:11px 14px;font-size:14px;font-weight:800;color:#166534;background:#F0FDF4;display:flex;align-items:center;gap:8px}.sgr{display:flex;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid #E2E8F0;cursor:pointer}.sgr:hover{background:#F0FDF4}.sgr .sgi{width:46px;display:flex;justify-content:center;flex:none}.depnum{background:none!important;border:0!important;box-shadow:none!important;color:#64748B;font-size:10px;font-weight:700;padding:0;opacity:.8;text-shadow:0 0 2px #fff,0 0 2px #fff}.depnum:before{display:none!important}.sp-w{background:none;border:0}.sp{width:32px;height:32px;border-radius:50%;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(15,23,42,.4)}
 .spb{display:inline-block;padding:7px 11px;border-radius:9px;border:1.5px solid #FDBA74;background:#FFF7ED;color:#7C2D12;font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer}
 .secleg{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:#475569;align-items:center}.secleg span{display:inline-flex;align-items:center;gap:6px}.secleg i{width:14px;height:14px;border-radius:50%;display:inline-block}.secleg i.sq{border-radius:4px;border:1px solid #CBD5E1}
 .secrow{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid #E2E8F0;cursor:pointer;background:#fff}.secrow:first-child{border-top:0}.secrow:hover{background:#FFF7ED}
@@ -1224,6 +1225,7 @@ tr.imp-red td{background:#FFF5F5}tr.imp-red td b{text-decoration:line-through;co
   <div id="sec-map"></div>
   <div id="sec-leg" class="secleg"></div>
   <div id="sec-list" style="border:1px solid #E2E8F0;border-radius:14px;overflow:hidden"></div>
+  <div id="sec-slist"></div>
 </section>
 <section id="view-profile" class="hidden flex-col gap-5">
   <div class="flex flex-wrap justify-between items-end gap-3">
@@ -1668,6 +1670,7 @@ tr.imp-red td{background:#FFF5F5}tr.imp-red td b{text-decoration:line-through;co
 <li><b>V4.16.0</b> : <b>nouveau style « moderne »</b> : photo d'officine floutée en fond, tuiles en verre dépoli, trois chiffres clés en couleur, titres allégés, menu du bas translucide. <b>Profil › Options › Apparence</b> : bouton « Classique » pour revenir à l'ancien style, « Changer la photo de fond » pour mettre la vôtre (elle reste sur l'appareil, floutée automatiquement) et « Remettre la photo d'origine ».</li>
 <li><b>V4.17.0</b> : <b>accueil épuré</b> : la liste « Dernières fiches créées » et le cadre « Aller plus loin » sont supprimés. Le bouton <b>Prévisions</b> (fichier Excel de suivi CRO) est maintenant dans l'en-tête de « Ventes » ; les statistiques s'ouvrent par « Stats » dans le menu. Les rubriques Potentiel, Répartition, Indicateurs et Évolution sont rangées en deux colonnes et s'élargissent à l'ouverture.</li>
 <li><b>V4.17.0 · carte du Secteur</b> : (1) le fond de carte est maintenant celui d'OpenStreetMap (gratuit, sans clé) : le message « API KEY REQUIRED » disparaît ; (2) bouton <b>Robots signés</b> : affiche sur la carte les pharmacies signées avec l'icône de leur modèle (SLIM, XL, GENESI), clic = modèle, date et fiche ; (3) les <b>numéros de départements</b> sont affichés.</li>
+<li><b>V4.17.1</b> : <b>Secteur plus lisible</b> : robots signés en petits points verts (l'icône du modèle apparaît en zoomant), numéros affichés seulement pour les départements du secteur, carte plus haute, et liste « Robots signés » sous la carte (clic = zoom sur la pharmacie).</li>
 <li><b>V4.10.0</b> : (1) <b>Bloc 4 « Document pour le client »</b> réorganisé : choix de l'offre en deux grandes cartes (Personnalisée / Synthétique), deux boutons alignés « 1 · Préparer » et « 2 · Remettre », « Aperçu rapide », et <b>Réglages avancés</b> repliés (Contenu, Textes, Noms, Implantation) ; (2) <b>Relecture des textes</b> refaite : les priorités s'affichent côte à côte, trois phrases par priorité (constat, réponse, au quotidien), un seul texte à l'écran, « Autres formulations » pour le remplacer par une variante, une note explicative ; textes par défaut réécrits et adaptés à la fiche (option Euclid3D ou Pharmaload citée seulement si elle est retenue, gain de temps calculé) ; (3) <b>Historique</b> filtré : onglets Essentiel / Documents / Tout, détails regroupés (« 3 fois »), rien n'est supprimé.</li>
 <li><b>V4.9.0</b> : <b>page « Solution préconisée » en une page</b> : jauges vertes identiques pour Euclid3D (jusqu'à 520 boîtes délivrées/h) et Pharmaload (jusqu'à 300 boîtes/h), options en lignes, pied de page avec contact, mention « Résultats indicatifs » et date. Nouvelles photos Euclid3D et Pharmaload partout, icône provisoire QuickPick24, blocs « Votre besoin, notre réponse », « Inclus dans votre projet » et anneaux retirés de cette page.</li>
 <li><b>V4.8.1</b> : <b>correction</b> du bouton « Préparer le PDF… » (il ouvrait les textes d’une autre fiche), <b>phrases ajoutées</b> conservées dans le PDF (une par ligne, espace et majuscule automatiques), phrase <b>Sérialisation FMD intégrée</b> dans « Services inclus » (désactivable dans « Contenu »).</li>
@@ -2529,7 +2532,7 @@ const lc1 = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 const addr = c => [c.rue, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 const depOf = c => { const cp = String(c.cp || '').trim(); if (/^\d{5}$/.test(cp)) return cp.slice(0, 2); const d = String(c.dep || '').trim().toUpperCase(); return /^(\d{2,3}|2[AB])$/.test(d) ? d.padStart(2, '0') : ''; };
 const enc = encodeURIComponent;
-const APP_VERSION = '4.17.0';
+const APP_VERSION = '4.17.1';
 const __boot = (() => { const g = k => { try { return localStorage.getItem(k); } catch { return null; } }; return {d: g('ptk_clients_v2'), s: g('ptk_user_settings'), v: g('ptk_app_version')}; })();
 const store = {
   load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -4567,7 +4570,8 @@ async function renderSecteur() {
   if (!S.map) {
     S.map = L.map('sec-map', {scrollWheelZoom: false}).fitBounds([[41, -5], [51.2, 9.6]]);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© OpenStreetMap'}).addTo(S.map);
-    S.dep = L.geoJSON(secGeo(), {interactive: false, onEachFeature: (f, l) => { try { l.bindTooltip(String(f.properties.c), {permanent: true, direction: 'center', className: 'depnum', interactive: false}); } catch (e) { } }}).addTo(S.map); S.layer = L.layerGroup().addTo(S.map);
+    S.dep = L.geoJSON(secGeo(), {interactive: false, onEachFeature: (f, l) => { try { const SE0 = settings.secteur || {lgpi: [], prospect: []}, c = f.properties.c; if (SE0.lgpi.includes(c) || SE0.prospect.includes(c)) l.bindTooltip(String(c), {permanent: true, direction: 'center', className: 'depnum', interactive: false}); } catch (e) { } }}).addTo(S.map);
+    S.map.on('zoomend', () => $('sec-map').classList.toggle('mz', S.map.getZoom() >= 9)); S.sm = {}; S.layer = L.layerGroup().addTo(S.map);
   }
   const SE = settings.secteur || {lgpi: [], prospect: []};
   S.dep.setStyle(f => { const c = f.properties.c, lg = SE.lgpi.includes(c), pr = SE.prospect.includes(c); return {color: '#94A3B8', weight: 0.8, fillColor: lg ? '#FFE3CF' : pr ? '#E3E8FB' : '#FFFFFF', fillOpacity: lg || pr ? 0.6 : 0.05}; });
@@ -4575,18 +4579,24 @@ async function renderSecteur() {
   const pos = await Promise.all(items.map(it => addr(it.c) ? geocode(addr(it.c)).catch(() => null) : null));
   const sgp = await Promise.all(SG.map(c => addr(c) ? geocode(addr(c)).catch(() => null) : null));
   if (my !== S.seq) return;
-  S.layer.clearLayers(); const pts = [];
+  S.layer.clearLayers(); S.sm = {}; const pts = [];
   items.forEach((it, i) => { const p = pos[i]; if (!p) return; pts.push([p.lat, p.lon]);
     L.marker([p.lat, p.lon], {icon: L.divIcon({className: 'sp-w', html: `<div class="sp" style="background:${SEC_COL[it.kind]}">${i + 1}</div>`, iconSize: [32, 32], iconAnchor: [16, 16]})}).addTo(S.layer).bindPopup(mapPop(it)); });
   SG.forEach((c, i) => { const p = sgp[i]; if (!p) return; pts.push([p.lat, p.lon]);
-    L.marker([p.lat, p.lon], {zIndexOffset: -500, icon: L.divIcon({className: 'sp-w', html: `<div class="sp rb">${robotIco((c.robots || [])[0], 28) || '<i class="fas fa-robot"></i>'}</div>`, iconSize: [40, 36], iconAnchor: [20, 18]})}).addTo(S.layer).bindPopup(sigPop(c)); });
+    S.sm[c.id] = L.marker([p.lat, p.lon], {zIndexOffset: -500, icon: L.divIcon({className: 'sp-w', html: `<div class="sd"><span class="sdi">${robotIco((c.robots || [])[0], 26) || '<i class="fas fa-robot" style="color:#15803D"></i>'}</span></div>`, iconSize: [34, 34], iconAnchor: [17, 17]})}).addTo(S.layer).bindPopup(sigPop(c)); });
+  $('sec-map').classList.toggle('mz', S.map.getZoom() >= 9);
   if (pts.length) S.map.fitBounds(pts, {padding: [40, 40], maxZoom: 11}); else S.map.fitBounds([[41, -5], [51.2, 9.6]]);
   S.pins = pts.length;
   const nm = items.filter((it, i) => !pos[i]).length, nms = SG.filter((c, i) => !sgp[i]).length;
   $('sec-warn').innerHTML = nm ? `<div style="padding:10px 14px;border-radius:12px;background:#FFFBEB;border:1.5px solid #FCD34D;color:#92400E;font-size:13.5px;font-weight:600"><i class="fas fa-triangle-exclamation"></i> ${nm} RDV sans adresse : à compléter pour les voir sur la carte</div>` : '';
   if (nms) $('sec-warn').innerHTML += `<div style="padding:10px 14px;border-radius:12px;background:#F0FDF4;border:1.5px solid #86EFAC;color:#166534;font-size:13.5px;font-weight:600;margin-top:6px"><i class="fas fa-triangle-exclamation"></i> ${nms} robot${nms > 1 ? 's' : ''} signé${nms > 1 ? 's' : ''} sans adresse : non affiché${nms > 1 ? 's' : ''}</div>`;
-  secList(items, pos);
+  secList(items, pos); secSigList(SG, sgp);
 }
+function secSigList(SG, sgp) {
+  const h = $('sec-slist'); if (!ui.sec.sig) { h.innerHTML = ''; return; }
+  h.innerHTML = `<div class="sgl"><h3><i class="fas fa-robot"></i>Robots signés (${SG.length})</h3>${SG.map((c, i) => `<div class="sgr" onclick="secSigGo(${c.id})"><span class="sgi">${robotIco((c.robots || [])[0], 30)}</span><div style="flex:1;min-width:0"><div style="font-weight:700;color:#0F172A">${esc(c.pharma)}</div><div style="font-size:12.5px;color:#5B6576">${esc((c.robots || []).join(', '))}${c.ville ? ' · ' + esc(c.ville) : ''}${c.signatureDate ? ' · ' + esc(fmtD(String(c.signatureDate).slice(0, 10))) : ''}</div></div>${sgp[i] ? '<i class="fas fa-location-dot" style="color:#15803D"></i>' : '<span style="font-size:12px;color:#92400E">sans adresse</span>'}</div>`).join('')}</div>`;
+}
+function secSigGo(id) { const m = ui.sec.sm && ui.sec.sm[id]; if (!m) { openClient(id); return; } $('sec-map').scrollIntoView({behavior: 'smooth', block: 'center'}); ui.sec.map.setView(m.getLatLng(), 10); m.openPopup(); }
 
 /* ===== V4.5.45 : filtres du portefeuille (recherche, département, robot, dernière action), colonnes, réinitialisation ===== */
 const pfNew = () => ({q: '', deps: new Set(), depTxt: '', rob: new Set(), last: '', from: '', to: '', sc: ''});
