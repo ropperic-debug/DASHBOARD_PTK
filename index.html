@@ -1694,6 +1694,7 @@ body.lt .chipd,body.lt #mb-route,body.lt #f-coord-view a[href*="google.com/maps"
 <li><b>V4.17.1</b> : <b>Secteur plus lisible</b> : robots signés en petits points verts (l'icône du modèle apparaît en zoomant), numéros affichés seulement pour les départements du secteur, carte plus haute, et liste « Robots signés » sous la carte (clic = zoom sur la pharmacie).</li>
 <li><b>V4.17.2</b> : <b>correction d'affichage</b> : le cadre « Potentiel à signer » (accueil, Ventes) s'affichait en désordre, avec du texte superposé à gauche. Il est de nouveau normal.</li>
 <li><b>V4.17.3</b> : <b>sauts de page de la synthèse PDF</b> : « Votre offre chiffrée » tient maintenant sur la même page que l'en-tête de l'offre et les indicateurs clés quand il manque très peu de place (au lieu de passer sur la page suivante en laissant la moitié de la page vide). La page suivante est ainsi mieux remplie.</li>
+<li><b>Light 1.2.1</b> : page Paie : seules les commissions des 4 derniers mois sont proposées au pointage (les plus anciennes sont masquées, avec un lien pour les afficher).</li>
 <li><b>Light 1.2.0</b> : page Paie, bouton <b>Importer l’historique (Excel)</b> : reprend le fichier de pointage du litige (écarts, financements leasing, points à clarifier), marque payés les autres robots et ventes additionnelles jusqu’à une date choisie (mois estimé, noté « estimé »), avec aperçu avant d’appliquer et bouton « Annuler cet import ».</li>
 <li><b>Light 1.1.1</b> : GPS et mode visite retirés ; page Pharmacies avec recherche et filtre par département (liste vide à l’ouverture, bouton Appeler) ; nouvelle page <b>Paie</b> : dépôt de la fiche de paie (lue sur l’appareil), recherche des dossiers qui forment le total des commissions, pointage validé mois par mois, suivi des écarts, récapitulatif PDF et Excel.</li>
 <li><b>Light 1.0.0</b> : <b>version Light</b> du dashboard, sur les mêmes données et la même synchronisation : accueil (pharmacies, commissions, devis, extractions), fiches pharmacie (coordonnées, levée de réserves, NANCEO, commission), pointage des commissions, création du devis, et <b>Extractions</b> : import d’un fichier EXPROD, tri automatique des médicaments remboursables (TVA 2,10 %) sans stupéfiants, réfrigérés, orthopédie, accès libre ni substituts nicotiniques, simulation Top 10 / 20 / 50 cochable, synthèse PDF de 3 pages et Excel à 3 onglets. Sans outil de relance.</li>
@@ -2560,7 +2561,7 @@ const lc1 = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 const addr = c => [c.rue, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 const depOf = c => { const cp = String(c.cp || '').trim(); if (/^\d{5}$/.test(cp)) return cp.slice(0, 2); const d = String(c.dep || '').trim().toUpperCase(); return /^(\d{2,3}|2[AB])$/.test(d) ? d.padStart(2, '0') : ''; };
 const enc = encodeURIComponent;
-const APP_VERSION = 'Light 1.2.0';
+const APP_VERSION = 'Light 1.2.1';
 const __boot = (() => { const g = k => { try { return localStorage.getItem(k); } catch { return null; } }; return {d: g('ptk_clients_v2'), s: g('ptk_user_settings'), v: g('ptk_app_version')}; })();
 const store = {
   load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -10904,12 +10905,12 @@ function exRes() {
   }
 }
 /* ================= PAIE : pointage des commissions avec la fiche de paie ================= */
-const PA = {S: '', total: '', cand: [], chk: new Set(), sols: [], read: '', fname: ''};
+const PA = {old: false, S: '', total: '', cand: [], chk: new Set(), sols: [], read: '', fname: ''};
 const paStore = () => (settings.paie = settings.paie || {});
 const paMonths = () => { const o = [], p = prevMonth(); for (let k = 0; k < 14; k++) o.push(addMonthYM(p, -k)); return o; };
 function paCand(S) {
-  const end = S + '-31';
-  return comRows().filter(r => (r.statut === 'attente' && r.date <= end && !(r.nan && r.phase === 'avenir')) || (r.statut === 'paye' && r.sal === S)).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 20);
+  const end = S + '-31', from = PA.old ? '0000' : addMonthYM(S, -4) + '-01';
+  return comRows().filter(r => (r.statut === 'attente' && r.date <= end && (r.date >= from || (r.nan && r.phase === 'apointer')) && !(r.nan && r.phase === 'avenir')) || (r.statut === 'paye' && r.sal === S)).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 20);
 }
 function paSolve() {
   const C = PA.cand, T = Math.round((+String(PA.total).replace(',', '.') || 0) * 100), v = C.map(r => Math.round((+r.verse || 0) * 100)), n = C.length; PA.sols = []; let best = null, bd = 1e12;
@@ -10919,6 +10920,7 @@ function paSolve() {
 }
 function paSet(f, v) { PA[f] = v; if (f === 'S') { PA.cand = paCand(v); PA.chk = new Set(); PA.sols = []; PA.total = (paieOf(v) || {}).total ?? ''; } if (f === 'total') { PA.cand = paCand(PA.S); paSolve(); } paRender(); }
 const paieOf = S => paStore()[S];
+const paOldN = S => comRows().filter(r => r.statut === 'attente' && r.date <= S + '-31' && r.date < addMonthYM(S, -4) + '-01' && !r.nan).length;
 const paSeen = S => { const st = paStore(), x = new Set(); Object.keys(st).filter(m => m < S).forEach(m => (st[m].miss || []).forEach(k => x.add(k))); return x; };
 const paDu = (C, S) => { const sn = paSeen(S); return C.filter(r => !sn.has(r.key)).reduce((s, r) => s + (+r.du || 0), 0); };
 function paTog(k) { if (PA.chk.has(k)) PA.chk.delete(k); else PA.chk.add(k); PA.sols = []; paRender(); }
@@ -10967,6 +10969,7 @@ function paRender() {
     ${PA.sols.length > 1 ? `<div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-[13px]"><b>Plusieurs combinaisons donnent ce total.</b> Choisissez la bonne : ${PA.sols.map((m, i) => `<button class="lt-chip ml-1" onclick="paPick(${m})">Choix ${i + 1}</button>`).join('')}</div>` : ''}
     ${!PA.exact ? '<div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-[13px]">Aucune combinaison ne donne exactement ce total : cochez à la main les dossiers payés. Les autres restent « non versés ».</div>' : ''}
     <div class="overflow-x-auto"><table class="w-full text-[13.5px]"><thead><tr class="text-left text-slate-500 text-[11px] uppercase"><th class="py-1.5 w-10"></th><th>Dossier</th><th>Type</th><th class="text-right">Dû contrat</th><th class="text-right">Versé retenu</th><th>État</th></tr></thead><tbody>${C.map(r => { const on = PA.chk.has(r.key); return `<tr class="border-t border-slate-100"><td class="py-2"><input type="checkbox" class="w-4 h-4 accent-emerald-700" ${on ? 'checked' : ''} onchange="paTog('${r.key}')"></td><td>${esc(r.c.pharma)}</td><td>${tk(r)}</td><td class="text-right tabular-nums">${eur2(r.du)}</td><td class="text-right tabular-nums">${on ? eur2(r.verse) : eur2(0)}</td><td>${on ? (r.statut === 'paye' ? '<span class="pill" style="background:#E8F5EE;color:#14603F">✓ Déjà pointé</span>' : '<span class="pill" style="background:#E8F5EE;color:#14603F">À pointer</span>') : `<span class="pill" style="background:#FDECEC;color:#9B1C1C">${seen.has(r.key) ? 'Déjà signalé un mois précédent' : 'Non versé · ' + paE(-r.du)}</span>`}</td></tr>`; }).join('') || '<tr><td colspan="6" class="py-4 text-muted">Aucune commission à pointer pour ce mois.</td></tr>'}</tbody></table></div>
+    <div class="text-[12.5px] text-muted">${PA.old ? 'Toutes les commissions non payées sont affichées.' : paOldN(S) + ' commission' + (paOldN(S) > 1 ? 's' : '') + ' plus ancienne' + (paOldN(S) > 1 ? 's' : '') + ' (plus de 4 mois) masquée' + (paOldN(S) > 1 ? 's' : '') + '.'} <button class="underline font-bold" onclick="PA.old=!PA.old;paSet('S',PA.S)">${PA.old ? 'Masquer les anciennes' : 'Les afficher'}</button></div>
     <div class="text-[13px] text-muted">Cochés : ${sel.length} dossier${sel.length > 1 ? 's' : ''} · ${eur2(vers)} · reste ${paE(T - vers)} par rapport à la fiche.</div>
     <div class="flex flex-wrap gap-2"><button class="btn btn-p !bg-emerald-700 !border-emerald-700" onclick="paValid()"><i class="fas fa-check"></i>Valider ${fmtMonth(S)}${saved ? ' (déjà validé : mettre à jour)' : ''}</button></div>` : '<p class="text-muted text-[13.5px]">Déposez la fiche de paie ou saisissez le montant des commissions pour commencer.</p>'}</section>
   <section class="card p-5"><h2 class="h2 mb-3">Écarts par mois</h2>${ms.length ? `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-3">${kp('Dû selon contrat', eur(tD))}${kp('Versé', eur(tV))}${kp('Écart cumulé', paE(tV - tD), tV - tD < -0.004 ? '#9B1C1C' : '#14603F')}${kp('Mois validés', ms.length)}</div>
