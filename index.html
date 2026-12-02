@@ -1651,7 +1651,7 @@ body.lt .chipd,body.lt #mb-route,body.lt #f-coord-view a[href*="google.com/maps"
   <div id="aide-nav" class="px-5 py-2 border-b flex gap-2 overflow-x-auto text-[12.5px] whitespace-nowrap"></div>
   <div id="aide-body" class="aide px-5 pb-6 overflow-y-auto" style="max-height:min(74vh,820px)"></div>
 </dialog>
-<template id="doc-mode-tpl"><h2 id="m-ecran">1. Se repérer dans le dashboard</h2>
+<template id="doc-mode-tpl"><h2>Version Light : pointer la paie</h2><p>Page <b>Paie</b> : choisissez le mois, déposez la fiche de paie (lue sur votre appareil) ou tapez le montant des commissions. Cochez les dossiers payés. Le tableau montre pour chacun le dû, le versé (modifiable) et l’<b>écart</b>. Un bandeau rouge signale les écarts et les commissions non payées en retard. À la validation, l’écart est noté sur la fiche et ajouté au récapitulatif litige. Une commission est exigible à la signature, ou à la levée de réserve si le robot avait des réserves.</p><h2 id="m-ecran">1. Se repérer dans le dashboard</h2>
 <p>L'écran d'accueil réunit trois zones :</p>
 <ul>
 <li><b>Ventes</b> : le chiffre d'affaires signé, l'avancement vers l'objectif et les <b>potentiel à signer</b> (carte jaune « Ce mois-ci » et carte « période au choix »).</li>
@@ -1694,6 +1694,8 @@ body.lt .chipd,body.lt #mb-route,body.lt #f-coord-view a[href*="google.com/maps"
 <li><b>V4.17.1</b> : <b>Secteur plus lisible</b> : robots signés en petits points verts (l'icône du modèle apparaît en zoomant), numéros affichés seulement pour les départements du secteur, carte plus haute, et liste « Robots signés » sous la carte (clic = zoom sur la pharmacie).</li>
 <li><b>V4.17.2</b> : <b>correction d'affichage</b> : le cadre « Potentiel à signer » (accueil, Ventes) s'affichait en désordre, avec du texte superposé à gauche. Il est de nouveau normal.</li>
 <li><b>V4.17.3</b> : <b>sauts de page de la synthèse PDF</b> : « Votre offre chiffrée » tient maintenant sur la même page que l'en-tête de l'offre et les indicateurs clés quand il manque très peu de place (au lieu de passer sur la page suivante en laissant la moitié de la page vide). La page suivante est ainsi mieux remplie.</li>
+<li><b>Light 1.3.0</b> : page Paie : exigibilité à la levée de réserve (une levée récente est proposée au pointage, un robot sous réserve ne l’est pas) ; <b>alertes d’écart</b> : bandeau rouge, colonnes Versé / Écart modifiables, écart noté sur la fiche et au récapitulatif litige, pastilles « Écarts » et « En retard » sur l’accueil.</li>
+<li><b>Light 1.2.2</b> : page Paie : les commissions réclamées dans le litige (écart importé) restent toujours affichées, même anciennes, sans fausser l’écart du mois.</li>
 <li><b>Light 1.2.1</b> : page Paie : seules les commissions des 4 derniers mois sont proposées au pointage (les plus anciennes sont masquées, avec un lien pour les afficher).</li>
 <li><b>Light 1.2.0</b> : page Paie, bouton <b>Importer l’historique (Excel)</b> : reprend le fichier de pointage du litige (écarts, financements leasing, points à clarifier), marque payés les autres robots et ventes additionnelles jusqu’à une date choisie (mois estimé, noté « estimé »), avec aperçu avant d’appliquer et bouton « Annuler cet import ».</li>
 <li><b>Light 1.1.1</b> : GPS et mode visite retirés ; page Pharmacies avec recherche et filtre par département (liste vide à l’ouverture, bouton Appeler) ; nouvelle page <b>Paie</b> : dépôt de la fiche de paie (lue sur l’appareil), recherche des dossiers qui forment le total des commissions, pointage validé mois par mois, suivi des écarts, récapitulatif PDF et Excel.</li>
@@ -2561,7 +2563,7 @@ const lc1 = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 const addr = c => [c.rue, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 const depOf = c => { const cp = String(c.cp || '').trim(); if (/^\d{5}$/.test(cp)) return cp.slice(0, 2); const d = String(c.dep || '').trim().toUpperCase(); return /^(\d{2,3}|2[AB])$/.test(d) ? d.padStart(2, '0') : ''; };
 const enc = encodeURIComponent;
-const APP_VERSION = 'Light 1.2.1';
+const APP_VERSION = 'Light 1.3.0';
 const __boot = (() => { const g = k => { try { return localStorage.getItem(k); } catch { return null; } }; return {d: g('ptk_clients_v2'), s: g('ptk_user_settings'), v: g('ptk_app_version')}; })();
 const store = {
   load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -10695,6 +10697,8 @@ function ltHome() {
   res.forEach(c => it.push(`<div class="lt-it"><span class="pill" style="background:#FDECEC;color:#9B1C1C"><i class="fas fa-lock"></i>Réserves</span><b>${esc(c.pharma)}</b><span class="text-muted text-[13px]">${c.levSent ? 'levée envoyée le ' + fmtD(c.levSent) : 'levée en attente'}</span><button class="btn btn-g ml-auto" onclick="openClient(${c.id})">Levée de réserves</button></div>`));
   apt.forEach(r => it.push(`<div class="lt-it"><span class="pill" style="background:#FEF6E4;color:#6B4607"><i class="fas fa-coins"></i>À pointer</span><b>${esc(r.c.pharma)}</b><span class="text-muted text-[13px]">${r.nan ? 'financement NANCEO' : 'robot'} · ${eur2(r.com)}</span><button class="btn btn-g ml-auto" onclick="openClient(${r.c.id})">Ouvrir</button></div>`));
   nanV.forEach(r => it.push(`<div class="lt-it"><span class="pill" style="background:#CFFAFE;color:#155E75"><i class="fas fa-handshake"></i>NANCEO</span><b>${esc(r.c.pharma)}</b><span class="text-muted text-[13px]">${r.inst ? 'installation le ' + fmtD(r.inst) : 'date d’installation à renseigner'} · ${eur2(r.com)}</span><button class="btn btn-g ml-auto" onclick="openClient(${r.c.id})">Ouvrir</button></div>`));
+  { const ec = rows.filter(r => r.statut === 'paye' && !r.nan && (r.duSaisi || r.verseSaisi) && r.du - r.verse > 0.004); if (ec.length) it.unshift(`<div class="lt-it"><span class="pill" style="background:#FDECEC;color:#9B1C1C"><i class="fas fa-triangle-exclamation"></i>Écarts</span><b>${ec.length} commission${ec.length > 1 ? 's' : ''} mal payée${ec.length > 1 ? 's' : ''}</b><span class="text-muted text-[13px]">− ${eur2(ec.reduce((s, r) => s + r.du - r.verse, 0))} par rapport au contrat</span><button class="btn btn-g ml-auto" onclick="ltGo('paie')">Voir</button></div>`);
+    const rt = rows.filter(r => r.statut === 'attente' && !r.nan && !(r.duSaisi || r.verseSaisi) && isoDay(TODAY).slice(0, 7) > addMonthYM(exigOf(r).slice(0, 7), 1) && exigOf(r) >= addMonthYM(isoDay(TODAY).slice(0, 7), -4) + '-01'); if (rt.length) it.push(`<div class="lt-it"><span class="pill" style="background:#FEF6E4;color:#6B4607"><i class="fas fa-clock"></i>En retard</span><b>${rt.length} commission${rt.length > 1 ? 's' : ''} non payée${rt.length > 1 ? 's' : ''}</b><span class="text-muted text-[13px]">exigible${rt.length > 1 ? 's' : ''} depuis plus d’un mois</span><button class="btn btn-g ml-auto" onclick="ltGo('paie')">Voir</button></div>`); }
   $('view-light').innerHTML = `<div class="flex flex-col gap-5">
     <div><h1 class="text-[28px] font-extrabold tracking-tight">Bonjour ${esc(settings.prenom || '')}</h1><p class="text-muted text-[14px] mt-1">${new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})} · version Light : pharmacies, commissions, devis, extractions</p></div>
     <div class="lt-tiles">${ltTile('phie', 'fa-prescription-bottle-medical', '#2F5BD8', 'Pharmacies', ltOpen().length, 'Coordonnées, dossier, levée de réserves')}${ltTile('com', 'fa-coins', '#0E7A4A', 'Commissions', apt.length ? apt.length + ' à pointer' : 'À jour', 'Pointage mensuel, NANCEO, écarts')}${ltTile('devis', 'fa-file-lines', '#E8561A', 'Devis', dv.length ? dv.length + ' en cours' : 'Nouveau', 'Créer et générer le PDF du devis')}${ltTile('ext', 'fa-file-export', '#7C3AED', 'Extractions', 'Excel · PDF', 'Synthèse des ventes et stocks')}</div>
@@ -10905,12 +10909,15 @@ function exRes() {
   }
 }
 /* ================= PAIE : pointage des commissions avec la fiche de paie ================= */
-const PA = {old: false, S: '', total: '', cand: [], chk: new Set(), sols: [], read: '', fname: ''};
+const PA = {amt: {}, old: false, S: '', total: '', cand: [], chk: new Set(), sols: [], read: '', fname: ''};
+const exigOf = r => { if (r.nan) return r.inst || r.date; const lv = r.c.hasReserves && r.c.leveeDate ? String(r.c.leveeDate).slice(0, 10) : ''; return lv && lv > r.date ? lv : r.date; };
 const paStore = () => (settings.paie = settings.paie || {});
 const paMonths = () => { const o = [], p = prevMonth(); for (let k = 0; k < 14; k++) o.push(addMonthYM(p, -k)); return o; };
 function paCand(S) {
-  const end = S + '-31', from = PA.old ? '0000' : addMonthYM(S, -4) + '-01';
-  return comRows().filter(r => (r.statut === 'attente' && r.date <= end && (r.date >= from || (r.nan && r.phase === 'apointer')) && !(r.nan && r.phase === 'avenir')) || (r.statut === 'paye' && r.sal === S)).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 20);
+  const end = S + '-31', from = PA.old ? '0000' : addMonthYM(S, -4) + '-01', old0 = addMonthYM(S, -4) + '-01';
+  return comRows().map(r => { r.exig = exigOf(r); r.lit = r.statut === 'attente' && !r.nan && r.exig < old0 && (r.duSaisi || r.verseSaisi) && (r.du - r.verse) > 0.004; return r; })
+    .filter(r => (r.statut === 'attente' && r.exig <= end && (r.exig >= from || r.lit || (r.nan && r.phase === 'apointer')) && !(r.nan && r.phase === 'avenir')) || (r.statut === 'paye' && r.sal === S))
+    .sort((a, b) => a.exig.localeCompare(b.exig)).slice(0, 24);
 }
 function paSolve() {
   const C = PA.cand, T = Math.round((+String(PA.total).replace(',', '.') || 0) * 100), v = C.map(r => Math.round((+r.verse || 0) * 100)), n = C.length; PA.sols = []; let best = null, bd = 1e12;
@@ -10918,11 +10925,14 @@ function paSolve() {
   for (let m = 1; m < (1 << n); m++) { let s = 0; for (let i = 0; i < n; i++) if (m & (1 << i)) s += v[i]; const d = Math.abs(s - T); if (d <= 1 && PA.sols.length < 6) PA.sols.push(m); if (d < bd) { bd = d; best = m; } }
   const pick = PA.sols.length ? PA.sols[0] : best; PA.chk = new Set(C.filter((r, i) => pick & (1 << i)).map(r => r.key)); PA.exact = PA.sols.length > 0;
 }
-function paSet(f, v) { PA[f] = v; if (f === 'S') { PA.cand = paCand(v); PA.chk = new Set(); PA.sols = []; PA.total = (paieOf(v) || {}).total ?? ''; } if (f === 'total') { PA.cand = paCand(PA.S); paSolve(); } paRender(); }
+function paSet(f, v) { PA[f] = v; if (f === 'S') { PA.amt = {}; PA.cand = paCand(v); PA.chk = new Set(); PA.sols = []; PA.total = (paieOf(v) || {}).total ?? ''; } if (f === 'total') { PA.cand = paCand(PA.S); paSolve(); } paRender(); }
 const paieOf = S => paStore()[S];
-const paOldN = S => comRows().filter(r => r.statut === 'attente' && r.date <= S + '-31' && r.date < addMonthYM(S, -4) + '-01' && !r.nan).length;
+const paOldN = S => comRows().filter(r => r.statut === 'attente' && !r.nan && exigOf(r) <= S + '-31' && exigOf(r) < addMonthYM(S, -4) + '-01' && !((r.duSaisi || r.verseSaisi) && (r.du - r.verse) > 0.004)).length;
 const paSeen = S => { const st = paStore(), x = new Set(); Object.keys(st).filter(m => m < S).forEach(m => (st[m].miss || []).forEach(k => x.add(k))); return x; };
-const paDu = (C, S) => { const sn = paSeen(S); return C.filter(r => !sn.has(r.key)).reduce((s, r) => s + (+r.du || 0), 0); };
+const paDu = (C, S) => { const sn = paSeen(S); return C.filter(r => !sn.has(r.key) && !r.lit).reduce((s, r) => s + (+r.du || 0), 0); };
+const paAmt = r => PA.amt[r.key] != null ? PA.amt[r.key] : (+r.verse || 0);
+function paAmtSet(k, v) { const n = parseFloat(String(v).replace(/\s/g, '').replace(',', '.')); if (isNaN(n)) delete PA.amt[k]; else PA.amt[k] = n; paRender(); }
+function paEc(C) { const L = []; C.forEach(r => { if (PA.chk.has(r.key)) { const e = Math.round((paAmt(r) - r.du) * 100) / 100; if (Math.abs(e) > 0.004) L.push({r, e, k: 'moins'}); } else if (r.statut === 'attente' && !r.lit && !(r.nan && r.phase === 'avenir') && isoDay(TODAY).slice(0, 7) > addMonthYM(r.exig.slice(0, 7), 1)) L.push({r, e: -r.du, k: 'retard'}); }); return L; }
 function paTog(k) { if (PA.chk.has(k)) PA.chk.delete(k); else PA.chk.add(k); PA.sols = []; paRender(); }
 function paPick(m) { PA.chk = new Set(PA.cand.filter((r, i) => m & (1 << i)).map(r => r.key)); paRender(); }
 async function paLoadPdfJs() {
@@ -10947,14 +10957,14 @@ async function paFile(inp) {
 function paLine(i) { const x = PA.lines[i]; if (!x) return; const lab = x.l.replace(/[\d\s.,-]+$/g, '').trim(); if (lab.length > 3) { settings.paieLbl = lab; saveSet(); } const v = parseFloat(x.m[x.m.length - 1].replace(/[ \u00a0]/g, '').replace(',', '.')) || 0; PA.lines = null; PA.read = x.l; paSet('total', v.toFixed(2).replace('.', ',')); toast('Libellé « ' + lab + ' » mémorisé pour les prochains mois'); }
 function paValid() {
   const S = PA.S, T = +String(PA.total).replace(',', '.') || 0, C = PA.cand; if (!S || !T) return toast('Choisissez le mois et le montant.', true);
-  let n = 0; C.forEach(r => { if (!PA.chk.has(r.key) || r.statut === 'paye') return; const {c, a} = comRef(r.key); if (!c) return; const t = a || c; t.commissionPaid = addMonthYM(S, 1); t.commissionSalary = S; if (r.nan) t.tauxFige = +settings.com.nanceo || 0; try { log(c, 'Commission pointée avec la fiche de paie', fmtMonth(S)); } catch (e) { } n++; });
+  let n = 0, ne = 0; C.forEach(r => { if (!PA.chk.has(r.key) || r.statut === 'paye') return; const {c, a} = comRef(r.key); if (!c) return; const t = a || c; t.commissionPaid = addMonthYM(S, 1); t.commissionSalary = S; { const am = paAmt(r); if (Math.abs(am - r.du) > 0.004) { t.comDu = r.du; t.comPercu = am; const nt = `Écart constaté sur la fiche de ${fmtMonth(S)} : ${eur2(am)} versés au lieu de ${eur2(r.du)}.`; if (!String(t.comNote || '').includes(nt)) t.comNote = (t.comNote ? t.comNote + '\n' : '') + nt; ne++; } } if (r.nan) t.tauxFige = +settings.com.nanceo || 0; try { log(c, 'Commission pointée avec la fiche de paie', fmtMonth(S)); } catch (e) { } n++; });
   const du = Math.round(paDu(C, S) * 100) / 100; paStore()[S] = {total: T, du, at: isoDay(TODAY), keys: [...PA.chk], n: PA.chk.size, miss: C.filter(r => !PA.chk.has(r.key)).map(r => r.key)};
-  save(); saveSet(); toast(`${fmtMonth(S)} validé : ${n} commission${n > 1 ? 's' : ''} pointée${n > 1 ? 's' : ''}`); PA.cand = paCand(S); paRender();
+  save(); saveSet(); toast(`${fmtMonth(S)} validé : ${n} commission${n > 1 ? 's' : ''} pointée${n > 1 ? 's' : ''}${ne ? ` · ${ne} écart${ne > 1 ? 's' : ''} noté${ne > 1 ? 's' : ''}` : ''}`); PA.cand = paCand(S); paRender();
 }
 const paE = v => (v > 0.004 ? '+ ' : v < -0.004 ? '− ' : '') + eur2(Math.abs(v));
 function paRender() {
   const el = $('view-light'); if (!el) return; if (!PA.S) { PA.S = prevMonth(); PA.cand = paCand(PA.S); PA.total = (paieOf(PA.S) || {}).total ?? ''; }
-  const S = PA.S, T = +String(PA.total).replace(',', '.') || 0, C = PA.cand, sel = C.filter(r => PA.chk.has(r.key)), vers = sel.reduce((s, r) => s + (+r.verse || 0), 0), du = paDu(C, S), seen = paSeen(S), saved = paieOf(S);
+  const S = PA.S, T = +String(PA.total).replace(',', '.') || 0, C = PA.cand, sel = C.filter(r => PA.chk.has(r.key)), vers = sel.reduce((s, r) => s + paAmt(r), 0), ecs = paEc(C), ecT = ecs.reduce((s, x) => s + x.e, 0), du = paDu(C, S), seen = paSeen(S), saved = paieOf(S);
   const tk = r => (r.nan ? 'NANCEO' : r.a ? 'Add-on' : 'Robot ' + (r.f || ''));
   const store = paStore(), ms = Object.keys(store).sort().reverse(), tD = ms.reduce((s, m) => s + store[m].du, 0), tV = ms.reduce((s, m) => s + store[m].total, 0);
   const kp = (l, v, col) => `<div class="rounded-xl border border-slate-200 p-3"><span class="text-muted text-[12px]">${l}</span><b class="block text-[22px] tabular-nums" ${col ? `style="color:${col}"` : ''}>${v}</b></div>`;
@@ -10968,8 +10978,10 @@ function paRender() {
     ${T ? `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">${kp('Commissions sur la fiche', eur2(T))}${kp('Dû selon le contrat', eur2(du))}${kp('Écart', paE(T - du), T - du < -0.004 ? '#9B1C1C' : '#14603F')}${kp('Combinaison', PA.exact ? (PA.sols.length > 1 ? PA.sols.length + ' possibles' : '1 seule ✓') : 'aucune exacte', PA.exact ? '#14603F' : '#B45309')}</div>
     ${PA.sols.length > 1 ? `<div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-[13px]"><b>Plusieurs combinaisons donnent ce total.</b> Choisissez la bonne : ${PA.sols.map((m, i) => `<button class="lt-chip ml-1" onclick="paPick(${m})">Choix ${i + 1}</button>`).join('')}</div>` : ''}
     ${!PA.exact ? '<div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-[13px]">Aucune combinaison ne donne exactement ce total : cochez à la main les dossiers payés. Les autres restent « non versés ».</div>' : ''}
-    <div class="overflow-x-auto"><table class="w-full text-[13.5px]"><thead><tr class="text-left text-slate-500 text-[11px] uppercase"><th class="py-1.5 w-10"></th><th>Dossier</th><th>Type</th><th class="text-right">Dû contrat</th><th class="text-right">Versé retenu</th><th>État</th></tr></thead><tbody>${C.map(r => { const on = PA.chk.has(r.key); return `<tr class="border-t border-slate-100"><td class="py-2"><input type="checkbox" class="w-4 h-4 accent-emerald-700" ${on ? 'checked' : ''} onchange="paTog('${r.key}')"></td><td>${esc(r.c.pharma)}</td><td>${tk(r)}</td><td class="text-right tabular-nums">${eur2(r.du)}</td><td class="text-right tabular-nums">${on ? eur2(r.verse) : eur2(0)}</td><td>${on ? (r.statut === 'paye' ? '<span class="pill" style="background:#E8F5EE;color:#14603F">✓ Déjà pointé</span>' : '<span class="pill" style="background:#E8F5EE;color:#14603F">À pointer</span>') : `<span class="pill" style="background:#FDECEC;color:#9B1C1C">${seen.has(r.key) ? 'Déjà signalé un mois précédent' : 'Non versé · ' + paE(-r.du)}</span>`}</td></tr>`; }).join('') || '<tr><td colspan="6" class="py-4 text-muted">Aucune commission à pointer pour ce mois.</td></tr>'}</tbody></table></div>
+    ${ecs.length ? `<div class="rounded-xl p-3.5" style="background:#FDECEC;border:1px solid #F5B5B5;border-left:6px solid #C62828"><b style="color:#9B1C1C;font-size:15px"><i class="fas fa-triangle-exclamation mr-1.5"></i>${ecs.length} écart${ecs.length > 1 ? 's' : ''} détecté${ecs.length > 1 ? 's' : ''} sur ce pointage · total ${paE(ecT)} par rapport au contrat</b><div class="text-[12.5px] mt-1" style="color:#7F1D1D">À la validation, les écarts seront notés sur les fiches et ajoutés au récapitulatif litige.</div></div>` : ''}
+    <div class="overflow-x-auto"><table class="w-full text-[13.5px]"><thead><tr class="text-left text-slate-500 text-[11px] uppercase"><th class="py-1.5 w-10"></th><th>Dossier</th><th>Type</th><th>Exigible</th><th class="text-right">Dû contrat</th><th class="text-right">Versé</th><th class="text-right">Écart</th><th>État</th></tr></thead><tbody>${C.map(r => { const on = PA.chk.has(r.key); return `<tr class="border-t border-slate-100"><td class="py-2"><input type="checkbox" class="w-4 h-4 accent-emerald-700" ${on ? 'checked' : ''} onchange="paTog('${r.key}')"></td><td>${esc(r.c.pharma)}</td><td>${tk(r)}</td><td class="text-muted">${fmtD(r.exig)}${r.c.hasReserves && r.c.leveeDate && !r.nan ? '<div class="text-[11px]">levée de réserve</div>' : ''}</td><td class="text-right tabular-nums">${eur2(r.du)}</td><td class="text-right tabular-nums">${on ? `<input class="inp !w-28 text-right" inputmode="decimal" value="${String(Math.round(paAmt(r) * 100) / 100).replace('.', ',')}" onchange="paAmtSet('${r.key}',this.value)" aria-label="Montant versé">` : eur2(0)}</td><td class="text-right tabular-nums font-bold" style="color:${(on ? paAmt(r) - r.du : -r.du) < -0.004 ? '#9B1C1C' : '#14603F'}">${on ? (Math.abs(paAmt(r) - r.du) < 0.005 ? '<span class="pill" style="background:#E8F5EE;color:#14603F">Conforme</span>' : paE(paAmt(r) - r.du)) : ''}</td><td>${on ? (r.statut === 'paye' ? '<span class="pill" style="background:#E8F5EE;color:#14603F">✓ Déjà pointé</span>' : '<span class="pill" style="background:#E8F5EE;color:#14603F">À pointer</span>') : `<span class="pill" style="background:#FDECEC;color:#9B1C1C">${r.lit ? 'Réclamé dans le litige · ' + paE(-(r.du - r.verse)) : seen.has(r.key) ? 'Déjà signalé un mois précédent' : (ecs.some(x => x.r.key === r.key) ? 'Non payée, en retard · ' : 'Non versé · ') + paE(-r.du)}</span>`}</td></tr>`; }).join('') || '<tr><td colspan="8" class="py-4 text-muted">Aucune commission à pointer pour ce mois.</td></tr>'}</tbody></table></div>
     <div class="text-[12.5px] text-muted">${PA.old ? 'Toutes les commissions non payées sont affichées.' : paOldN(S) + ' commission' + (paOldN(S) > 1 ? 's' : '') + ' plus ancienne' + (paOldN(S) > 1 ? 's' : '') + ' (plus de 4 mois) masquée' + (paOldN(S) > 1 ? 's' : '') + '.'} <button class="underline font-bold" onclick="PA.old=!PA.old;paSet('S',PA.S)">${PA.old ? 'Masquer les anciennes' : 'Les afficher'}</button></div>
+    ${(n => n ? `<div class="text-[12.5px] text-muted"><i class="fas fa-lock mr-1"></i>${n} robot${n > 1 ? 's' : ''} encore sous réserve : commission non exigible tant que la levée n’est pas faite.</div>` : '')(comRows().filter(r => r.statut === 'bloque').length)}
     <div class="text-[13px] text-muted">Cochés : ${sel.length} dossier${sel.length > 1 ? 's' : ''} · ${eur2(vers)} · reste ${paE(T - vers)} par rapport à la fiche.</div>
     <div class="flex flex-wrap gap-2"><button class="btn btn-p !bg-emerald-700 !border-emerald-700" onclick="paValid()"><i class="fas fa-check"></i>Valider ${fmtMonth(S)}${saved ? ' (déjà validé : mettre à jour)' : ''}</button></div>` : '<p class="text-muted text-[13.5px]">Déposez la fiche de paie ou saisissez le montant des commissions pour commencer.</p>'}</section>
   <section class="card p-5"><h2 class="h2 mb-3">Écarts par mois</h2>${ms.length ? `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-3">${kp('Dû selon contrat', eur(tD))}${kp('Versé', eur(tV))}${kp('Écart cumulé', paE(tV - tD), tV - tD < -0.004 ? '#9B1C1C' : '#14603F')}${kp('Mois validés', ms.length)}</div>
@@ -11020,7 +11032,7 @@ async function phFile(inp) {
 }
 function phConformes() {
   const ecNo = new Set((HI.d ? HI.d.ec : []).filter(x => x.c && !x.fin && x.recu === 0).map(x => 'c' + x.c.id));
-  return comRows().filter(r => !r.nan && r.statut === 'attente' && r.date <= HI.cutoff && !ecNo.has(r.key));
+  return comRows().filter(r => !r.nan && r.statut === 'attente' && exigOf(r) <= HI.cutoff && !ecNo.has(r.key));
 }
 function phHtml() {
   const D = HI.d, undo = HI.undo; let h = '';
@@ -11041,7 +11053,7 @@ function phApply() {
   const F = ['commissionPaid', 'commissionSalary', 'commissionEst', 'comPercu', 'comDu', 'comNote'], save0 = (c, t, a) => { const s = keep(c); if (a) { s.add[a.id] = s.add[a.id] || Object.fromEntries(F.map(k => [k, a[k]])); } else if (!('c0' in s)) { s.c0 = 1; F.forEach(k => s.c[k] = c[k]); } };
   const est = sigDate => { const sal = addMonthYM(String(sigDate).slice(0, 7), 1); return [sal, addMonthYM(sal, 1)]; };
   // 3 · conformes d'abord (les écarts reprennent la main ensuite)
-  if (HI.est) phConformes().forEach(r => { const {c, a} = comRef(r.key); if (!c) return; const t = a || c; save0(c, t, a); const [sal, pm] = est(r.date); t.commissionSalary = sal; t.commissionPaid = pm; t.commissionEst = true; });
+  if (HI.est) phConformes().forEach(r => { const {c, a} = comRef(r.key); if (!c) return; const t = a || c; save0(c, t, a); const [sal, pm] = est(exigOf(r)); t.commissionSalary = sal; t.commissionPaid = pm; t.commissionEst = true; });
   // 1 · écarts
   D.ec.filter(x => x.c && !x.non).forEach(x => {
     const c = x.c, nanT = x.fin; let t = c, a = null;
