@@ -863,6 +863,7 @@ body.lt #nav-dashboard,body.lt #gs-btn,body.lt #chk-pill,body.lt #vm-bar{display
 body.lt #view-client .fz:not([data-zone="4"]){display:none!important}
 body.lt #f-steps,body.lt #f-stage,body.lt #f-stage-m,body.lt #f-tabs,body.lt #f-secnav,body.lt #f-todo,body.lt #f-crcard,body.lt #f-nextcard,body.lt #f-rap,body.lt #f-actban,body.lt #mb-act,body.lt #mb-teams{display:none!important}
 #lt-fbar{margin-bottom:12px}
+body.lt .chipd,body.lt #mb-route,body.lt #f-coord-view a[href*="google.com/maps"],body.lt #f-tools [onclick*="vmOpen"]{display:none!important}
 @media(max-width:1023px){body.lt #mb-nav button{font-size:10.5px}}
 </style>
 </head>
@@ -1693,6 +1694,7 @@ body.lt #f-steps,body.lt #f-stage,body.lt #f-stage-m,body.lt #f-tabs,body.lt #f-
 <li><b>V4.17.1</b> : <b>Secteur plus lisible</b> : robots signés en petits points verts (l'icône du modèle apparaît en zoomant), numéros affichés seulement pour les départements du secteur, carte plus haute, et liste « Robots signés » sous la carte (clic = zoom sur la pharmacie).</li>
 <li><b>V4.17.2</b> : <b>correction d'affichage</b> : le cadre « Potentiel à signer » (accueil, Ventes) s'affichait en désordre, avec du texte superposé à gauche. Il est de nouveau normal.</li>
 <li><b>V4.17.3</b> : <b>sauts de page de la synthèse PDF</b> : « Votre offre chiffrée » tient maintenant sur la même page que l'en-tête de l'offre et les indicateurs clés quand il manque très peu de place (au lieu de passer sur la page suivante en laissant la moitié de la page vide). La page suivante est ainsi mieux remplie.</li>
+<li><b>Light 1.1.0</b> : GPS et mode visite retirés ; page Pharmacies avec recherche et filtre par département (liste vide à l’ouverture, bouton Appeler) ; nouvelle page <b>Paie</b> : dépôt de la fiche de paie (lue sur l’appareil), recherche des dossiers qui forment le total des commissions, pointage validé mois par mois, suivi des écarts, récapitulatif PDF et Excel.</li>
 <li><b>Light 1.0.0</b> : <b>version Light</b> du dashboard, sur les mêmes données et la même synchronisation : accueil (pharmacies, commissions, devis, extractions), fiches pharmacie (coordonnées, levée de réserves, NANCEO, commission), pointage des commissions, création du devis, et <b>Extractions</b> : import d’un fichier EXPROD, tri automatique des médicaments remboursables (TVA 2,10 %) sans stupéfiants, réfrigérés, orthopédie, accès libre ni substituts nicotiniques, simulation Top 10 / 20 / 50 cochable, synthèse PDF de 3 pages et Excel à 3 onglets. Sans outil de relance.</li>
 <li><b>V4.17.4</b> : le bouton <b>Jour</b> du menu du bas ouvre maintenant « Ma journée » (rendez-vous, retards et actions du jour) ; avant, il ne faisait rien visible quand on était déjà en haut de l'accueil. Il se met aussi bien en surbrillance après « Dossiers ».</li>
 <li><b>V4.10.0</b> : (1) <b>Bloc 4 « Document pour le client »</b> réorganisé : choix de l'offre en deux grandes cartes (Personnalisée / Synthétique), deux boutons alignés « 1 · Préparer » et « 2 · Remettre », « Aperçu rapide », et <b>Réglages avancés</b> repliés (Contenu, Textes, Noms, Implantation) ; (2) <b>Relecture des textes</b> refaite : les priorités s'affichent côte à côte, trois phrases par priorité (constat, réponse, au quotidien), un seul texte à l'écran, « Autres formulations » pour le remplacer par une variante, une note explicative ; textes par défaut réécrits et adaptés à la fiche (option Euclid3D ou Pharmaload citée seulement si elle est retenue, gain de temps calculé) ; (3) <b>Historique</b> filtré : onglets Essentiel / Documents / Tout, détails regroupés (« 3 fois »), rien n'est supprimé.</li>
@@ -2557,7 +2559,7 @@ const lc1 = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 const addr = c => [c.rue, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 const depOf = c => { const cp = String(c.cp || '').trim(); if (/^\d{5}$/.test(cp)) return cp.slice(0, 2); const d = String(c.dep || '').trim().toUpperCase(); return /^(\d{2,3}|2[AB])$/.test(d) ? d.padStart(2, '0') : ''; };
 const enc = encodeURIComponent;
-const APP_VERSION = 'Light 1.0.0';
+const APP_VERSION = 'Light 1.1.0';
 const __boot = (() => { const g = k => { try { return localStorage.getItem(k); } catch { return null; } }; return {d: g('ptk_clients_v2'), s: g('ptk_user_settings'), v: g('ptk_app_version')}; })();
 const store = {
   load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -2730,7 +2732,7 @@ const K_DATA = 'ptk_clients_v2', K_SET = 'ptk_user_settings';
 const ANN_DEF = () => ({dest: [{n: 'Administration des ventes', e: '', on: true}, {n: 'Direction', e: '', on: true}], dem: {prise: true, valid: true, pharmagest: true}, subj: 'Signature de contrat · [Pharmacie] ([Ville]) · [Date]', rappel: true, since: ''});
 const settings = mergeDeep(DEFAULTS(), store.load(K_SET, {}));
 if (settings.mail && typeof settings.mail.body === 'string') settings.mail.body = settings.mail.body.replace(/Bien cordialement,?\s*\n\{prenom\}[\s\S]*$/, 'Bien cordialement');
-const opt = k => k === 'qual' ? false : settings.opt[k] !== false;   /* check-list R1 supprimée en V1.5 */
+const opt = k => k === 'qual' || (typeof LIGHT !== 'undefined' && k === 'gps') ? false : settings.opt[k] !== false;   /* check-list R1 supprimée en V1.5 */
 settings.operations = settings.operations || [];
 (settings.challenges || []).forEach(ch => { if (ch.op) { if (ch.op.on) settings.operations.push({id: ch.id + 1e6, nom: ch.op.nom, du: ch.du, au: ch.au, remise: ch.op.remise, pct: ch.op.pct, maintRem: ch.op.maintRem, maint: ch.op.maint, mpct: ch.op.mpct, mmois: ch.op.mmois, mprix: null, com: ch.op.com}); delete ch.op; } });
 if (!store.load('ptk_v9_soc', false)) { const D = DEFAULTS().social; for (const k in D) if (!settings.social[k]) settings.social[k] = D[k]; store.save(K_SET, settings); store.save('ptk_v9_soc', true); }
@@ -9625,7 +9627,7 @@ mig412();
 
 /* ================= V4.13.0 : MODE VISITE · RAPPEL E-MAIL · DOSSIER ABSENT · ALERTES D'ENREGISTREMENT ================= */
 const VM = {id: null, edit: false, snap: null, focus: ''};
-const vmBtn = c => `<button type="button" class="btn btn-p" onclick="vmOpen(${c.id})"><i class="fas fa-handshake"></i>Mode visite</button>`;
+const vmBtn = c => (typeof LIGHT !== "undefined") ? "" : `<button type="button" class="btn btn-p" onclick="vmOpen(${c.id})"><i class="fas fa-handshake"></i>Mode visite</button>`;
 const vmQb = c => `<button type="button" class="qb" onclick="vmOpen(${c.id})" aria-label="Mode visite" title="Mode visite"><i class="fas fa-handshake text-ptkd"></i></button>`;
 const vmEmailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim());
 const vmNum = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) && n >= 0 ? n : ''; };
@@ -10654,8 +10656,8 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigat
 setTimeout(() => { try { const n = rgpdDue().length; if (n) toast(`${n} fiche${n > 1 ? 's' : ''} à réviser (RGPD) : Mon profil › Conservation des données`); } catch { } }, 4500);
 /* ================= V1 LIGHT : pharmacies, commissions, devis, extractions ================= */
 var LIGHT = true;
-const LT = {pg: 'home', q: '', f: 'tous'};
-const LT_PAGES = [['home', 'fa-house', 'Accueil'], ['phie', 'fa-prescription-bottle-medical', 'Pharmacies'], ['com', 'fa-coins', 'Commissions'], ['devis', 'fa-file-lines', 'Devis'], ['ext', 'fa-file-export', 'Extractions']];
+const LT = {pg: 'home', q: '', f: 'tous', dep: ''};
+const LT_PAGES = [['home', 'fa-house', 'Accueil'], ['phie', 'fa-prescription-bottle-medical', 'Pharmacies'], ['com', 'fa-coins', 'Commissions'], ['devis', 'fa-file-lines', 'Devis'], ['paie', 'fa-file-invoice-dollar', 'Paie'], ['ext', 'fa-file-export', 'Extractions']];
 (function () { const keep = ['profil', 'objectifs', 'sync', 'sauv', 'options', 'docs']; for (let i = PTABS.length - 1; i >= 0; i--) if (!keep.includes(PTABS[i][0])) PTABS.splice(i, 1); const o = PTABS.find(t => t[0] === 'objectifs'); if (o) o[2] = 'Commissions'; })();
 function ltGo(p) {
   LT.pg = p;
@@ -10702,22 +10704,23 @@ function ltHome() {
         <div class="flex flex-wrap gap-2 mt-3 text-[13px] font-bold"><span class="pill" style="background:#E8F5EE;color:#14603F">Pointées ${eur(paid)}</span><span class="pill" style="background:#FEF6E4;color:#6B4607">À pointer ${eur(wait)}</span><span class="pill" style="background:#FDECEC;color:#9B1C1C">Bloquées ${eur(blk)}</span></div></section>
     </div></div>`;
 }
+const ltDep = c => { const m = String(c.cp || '').match(/^(\d{2})/); return m ? m[1] : ''; };
 function ltPhie() {
-  const q = norm(LT.q || ''), F = LT.f;
-  let L = ltOpen().filter(c => F === 'tous' || (F === 'sig' && c.step === 'Signé') || (F === 'dev' && c.offre));
-  if (q) L = L.filter(c => norm([c.pharma, c.ville, c.nom, c.prenom, c.cp, c.numDossier].filter(Boolean).join(' ')).includes(q));
-  L.sort((a, b) => String(a.pharma).localeCompare(String(b.pharma), 'fr'));
-  const chip = (k, l) => `<button class="lt-chip ${F === k ? 'on' : ''}" onclick="LT.f='${k}';ltRender()">${l}</button>`;
-  $('view-light').innerHTML = `<div class="flex flex-col gap-4"><div class="flex flex-wrap items-center gap-3"><h1 class="text-[26px] font-extrabold tracking-tight">Pharmacies</h1><span class="text-muted">${L.length} fiche${L.length > 1 ? 's' : ''}</span><button class="btn btn-p ml-auto" onclick="newClient()"><i class="fas fa-plus"></i>Nouvelle pharmacie</button></div>
-    <div class="flex flex-wrap gap-2 items-center"><input id="lt-q" class="inp !w-full sm:!w-80" placeholder="Pharmacie, ville, titulaire, n° de dossier…" value="${esc(LT.q || '')}" oninput="LT.q=this.value;ltPhieList()">${chip('tous', 'Toutes')}${chip('sig', 'Robots signés')}${chip('dev', 'Avec devis')}</div>
+  const F = LT.f, deps = [...new Set(ltOpen().map(ltDep).filter(Boolean))].sort();
+  const chip = (k, l) => `<button class="lt-chip ${F === k ? 'on' : ''}" onclick="LT.f='${k}';ltPhieList(true)">${l}</button>`;
+  $('view-light').innerHTML = `<div class="flex flex-col gap-4"><div class="flex flex-wrap items-center gap-3"><h1 class="text-[26px] font-extrabold tracking-tight">Pharmacies</h1><span id="lt-n" class="text-muted"></span><button class="btn btn-p ml-auto" onclick="newClient()"><i class="fas fa-plus"></i>Nouvelle pharmacie</button></div>
+    <div class="flex flex-wrap gap-2 items-center"><input id="lt-q" class="inp !w-full sm:!w-80" placeholder="Pharmacie, ville, titulaire, n° de dossier…" value="${esc(LT.q || '')}" oninput="LT.q=this.value;ltPhieList()"><select id="lt-dep" class="inp !w-44" onchange="LT.dep=this.value;ltPhieList()"><option value="">Département : tous</option>${deps.map(d => `<option value="${d}" ${LT.dep === d ? 'selected' : ''}>${d}</option>`).join('')}</select><span id="lt-chips" class="flex gap-2">${chip('tous', 'Toutes')}${chip('sig', 'Robots signés')}${chip('dev', 'Avec devis')}</span></div>
     <div id="lt-list" class="card divide-y divide-slate-100"></div></div>`;
   ltPhieList();
 }
-function ltPhieList() {
-  const q = norm(LT.q || ''), F = LT.f; let L = ltOpen().filter(c => F === 'tous' || (F === 'sig' && c.step === 'Signé') || (F === 'dev' && c.offre));
+function ltPhieList(chips) {
+  if (chips) { const F = LT.f; document.querySelectorAll('#lt-chips .lt-chip').forEach((b, i) => b.classList.toggle('on', ['tous', 'sig', 'dev'][i] === F)); }
+  const q = norm(LT.q || ''), F = LT.f, D = LT.dep, el = $('lt-list'); if (!el) return;
+  if (!q && !D) { $('lt-n').textContent = ''; el.innerHTML = '<div class="p-10 text-center text-muted"><i class="fas fa-magnifying-glass text-3xl mb-2"></i><p class="font-bold text-ink">Tapez un nom ou choisissez un département</p><p class="text-[13px]">La liste s’affiche dès que vous cherchez.</p></div>'; return; }
+  let L = ltOpen().filter(c => (F === 'tous' || (F === 'sig' && c.step === 'Signé') || (F === 'dev' && c.offre)) && (!D || ltDep(c) === D));
   if (q) L = L.filter(c => norm([c.pharma, c.ville, c.nom, c.prenom, c.cp, c.numDossier].filter(Boolean).join(' ')).includes(q));
-  L.sort((a, b) => String(a.pharma).localeCompare(String(b.pharma), 'fr'));
-  $('lt-list').innerHTML = L.slice(0, 200).map(c => { const sg = c.step === 'Signé', rs = sg && c.hasReserves && !c.leveeDate; return `<button type="button" class="lt-row" onclick="openClient(${c.id})"><span class="min-w-0 flex-1 text-left"><b class="block truncate">${esc(c.pharma || '(sans nom)')}</b><span class="text-muted text-[13px] truncate block">${esc([c.cp, c.ville].filter(Boolean).join(' '))}${c.nom ? ' · ' + esc(((c.prenom || '') + ' ' + c.nom).trim()) : ''}</span></span>${sg ? '<span class="pill" style="background:#E8F5EE;color:#14603F"><i class="fas fa-check"></i>Robot signé</span>' : `<span class="pill bg-slate-100 text-slate-600">${esc(c.step || '')}</span>`}${rs ? '<span class="pill" style="background:#FDECEC;color:#9B1C1C"><i class="fas fa-lock"></i>Réserves</span>' : ''}${c.nanceo && c.nanceo.on ? '<span class="pill" style="background:#CFFAFE;color:#155E75">NANCEO</span>' : ''}${c.montant ? `<b class="tabular-nums text-[13.5px] hidden sm:block w-24 text-right">${eur(c.montant)}</b>` : ''}<i class="fas fa-chevron-right text-slate-300"></i></button>`; }).join('') || '<p class="p-6 text-center text-muted">Aucune pharmacie.</p>';
+  L.sort((a, b) => String(a.pharma).localeCompare(String(b.pharma), 'fr')); $('lt-n').textContent = L.length + ' fiche' + (L.length > 1 ? 's' : '');
+  el.innerHTML = L.slice(0, 200).map(c => { const sg = c.step === 'Signé', rs = sg && c.hasReserves && !c.leveeDate, tel = c.telPort || c.telFixe; return `<div role="button" tabindex="0" class="lt-row cursor-pointer" onclick="openClient(${c.id})"><span class="min-w-0 flex-1 text-left"><b class="block truncate">${esc(c.pharma || '(sans nom)')}</b><span class="text-muted text-[13px] truncate block">${esc([c.cp, c.ville].filter(Boolean).join(' '))}${c.nom ? ' · ' + esc(((c.prenom || '') + ' ' + c.nom).trim()) : ''}</span></span>${sg ? '<span class="pill" style="background:#E8F5EE;color:#14603F"><i class="fas fa-check"></i>Robot signé</span>' : `<span class="pill bg-slate-100 text-slate-600">${esc(c.step || '')}</span>`}${rs ? '<span class="pill" style="background:#FDECEC;color:#9B1C1C"><i class="fas fa-lock"></i>Réserves</span>' : ''}${c.nanceo && c.nanceo.on ? '<span class="pill" style="background:#CFFAFE;color:#155E75">NANCEO</span>' : ''}${tel ? `<a class="btn btn-g !h-9 !px-3" href="${telUrl(c)}" onclick="event.stopPropagation()"><i class="fas fa-phone"></i><span class="hidden sm:inline">Appeler</span></a>` : ''}</div>`; }).join('') || '<p class="p-6 text-center text-muted">Aucune pharmacie.</p>';
 }
 function ltDevis() {
   const L = ltDevisList(), q = norm(LT.dq || '');
@@ -10732,7 +10735,7 @@ function ltDevisPick() {
 }
 function ltRender() {
   ltMark();
-  if (LT.pg === 'phie') ltPhie(); else if (LT.pg === 'devis') ltDevis(); else if (LT.pg === 'ext') exRender(); else ltHome();
+  if (LT.pg === 'phie') ltPhie(); else if (LT.pg === 'devis') ltDevis(); else if (LT.pg === 'ext') exRender(); else if (LT.pg === 'paie') paRender(); else ltHome();
 }
 /* barre d'actions Light en haut de la fiche */
 function ltFbar() {
@@ -10898,6 +10901,90 @@ function exRes() {
     r.innerHTML = `<section class="card p-4"><div class="flex flex-wrap gap-2 items-center mb-2"><h2 class="h2">${inn ? 'Références dans le robot' : 'Hors robot'}</h2><span class="text-muted text-[13px]">${LL.length} référence${LL.length > 1 ? 's' : ''}</span><input class="inp !w-56 ml-auto" placeholder="Rechercher…" value="${esc(EX.q)}" oninput="EX.q=this.value;exRes();this.focus()"><select class="inp !w-44" onchange="EX.sort=this.value;exRes()"><option value="v" ${EX.sort === 'v' ? 'selected' : ''}>Tri : ventes</option><option value="s" ${EX.sort === 's' ? 'selected' : ''}>Tri : stock</option><option value="n" ${EX.sort === 'n' ? 'selected' : ''}>Tri : nom</option></select></div>
     <div class="overflow-x-auto max-h-[60vh]"><table class="w-full text-[12.5px]"><thead class="sticky top-0 bg-white"><tr class="text-left text-slate-500 text-[11px] uppercase"><th class="py-1.5">CIP</th><th>Désignation</th>${inn ? '<th>Forme</th>' : ''}<th class="text-right">Ventes 12 m</th><th class="text-right">/ mois</th><th class="text-right">Stock</th>${inn ? '<th class="text-right">Couv. (j)</th>' : '<th>Motif</th>'}</tr></thead><tbody>${LL.slice(0, 400).map(i => `<tr class="border-t border-slate-100"><td class="py-1 font-mono text-[11.5px]">${esc(i.cip)}</td><td class="truncate max-w-[320px]">${esc(i.des)}</td>${inn ? `<td class="text-muted truncate max-w-[140px]">${esc(i.forme)}</td>` : ''}<td class="text-right tabular-nums">${fN(i.v12)}</td><td class="text-right tabular-nums">${fN1(i.v12 / 12)}</td><td class="text-right tabular-nums">${fN(i.stock)}</td>${inn ? `<td class="text-right tabular-nums">${i.v12 > 0 ? fN(i.stock / (i.v12 / C.jours)) : '—'}</td>` : `<td class="text-muted">${esc(i.reason)}</td>`}</tr>`).join('')}</tbody></table>${LL.length > 400 ? '<p class="text-[12px] text-muted p-2">400 premières lignes affichées : la liste complète est dans l’Excel.</p>' : ''}</div></section>`;
   }
+}
+/* ================= PAIE : pointage des commissions avec la fiche de paie ================= */
+const PA = {S: '', total: '', cand: [], chk: new Set(), sols: [], read: '', fname: ''};
+const paStore = () => (settings.paie = settings.paie || {});
+const paMonths = () => { const o = [], p = prevMonth(); for (let k = 0; k < 14; k++) o.push(addMonthYM(p, -k)); return o; };
+function paCand(S) {
+  const end = S + '-31';
+  return comRows().filter(r => (r.statut === 'attente' && r.date <= end && !(r.nan && r.phase === 'avenir')) || (r.statut === 'paye' && r.sal === S)).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 20);
+}
+function paSolve() {
+  const C = PA.cand, T = Math.round((+String(PA.total).replace(',', '.') || 0) * 100), v = C.map(r => Math.round((+r.verse || 0) * 100)), n = C.length; PA.sols = []; let best = null, bd = 1e12;
+  if (!T || !n) { PA.chk = new Set(); return; }
+  for (let m = 1; m < (1 << n); m++) { let s = 0; for (let i = 0; i < n; i++) if (m & (1 << i)) s += v[i]; const d = Math.abs(s - T); if (d <= 1 && PA.sols.length < 6) PA.sols.push(m); if (d < bd) { bd = d; best = m; } }
+  const pick = PA.sols.length ? PA.sols[0] : best; PA.chk = new Set(C.filter((r, i) => pick & (1 << i)).map(r => r.key)); PA.exact = PA.sols.length > 0;
+}
+function paSet(f, v) { PA[f] = v; if (f === 'S') { PA.cand = paCand(v); PA.chk = new Set(); PA.sols = []; PA.total = (paieOf(v) || {}).total ?? ''; } if (f === 'total') { PA.cand = paCand(PA.S); paSolve(); } paRender(); }
+const paieOf = S => paStore()[S];
+const paSeen = S => { const st = paStore(), x = new Set(); Object.keys(st).filter(m => m < S).forEach(m => (st[m].miss || []).forEach(k => x.add(k))); return x; };
+const paDu = (C, S) => { const sn = paSeen(S); return C.filter(r => !sn.has(r.key)).reduce((s, r) => s + (+r.du || 0), 0); };
+function paTog(k) { if (PA.chk.has(k)) PA.chk.delete(k); else PA.chk.add(k); PA.sols = []; paRender(); }
+function paPick(m) { PA.chk = new Set(PA.cand.filter((r, i) => m & (1 << i)).map(r => r.key)); paRender(); }
+async function paLoadPdfJs() {
+  if (window.pdfjsLib) return window.pdfjsLib;
+  await new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'; s.onload = ok; s.onerror = () => ko(new Error('pdf.js')); document.head.appendChild(s); });
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; return pdfjsLib;
+}
+async function paFile(inp) {
+  const f = inp.files[0]; if (!f) return; inp.value = '';
+  try {
+    const lib = await paLoadPdfJs(), doc = await lib.getDocument({data: await f.arrayBuffer()}).promise, lines = [];
+    for (let p = 1; p <= doc.numPages; p++) { const tc = await (await doc.getPage(p)).getTextContent(), rows = {}; tc.items.forEach(it => { const y = Math.round(it.transform[5] / 3); (rows[y] = rows[y] || []).push(it); }); Object.keys(rows).sort((a, b) => b - a).forEach(y => lines.push(rows[y].sort((a, b) => a.transform[4] - b.transform[4]).map(i => i.str).join(' '))); }
+    const num = /-?\d{1,3}(?:[  .]\d{3})*,\d{2}/g, hit = lines.filter(l => /commission/i.test(l)).map(l => ({l, m: l.match(num)})).filter(x => x.m);
+    if (!hit.length) { PA.read = ''; PA.fname = f.name; toast('Aucune ligne « commission » trouvée : saisissez le montant à la main.', true); return paRender(); }
+    const tot = hit.reduce((s, x) => s + (parseFloat(x.m[x.m.length - 1].replace(/[  .]/g, '').replace(',', '.')) || 0), 0);
+    PA.read = hit.map(x => x.l.replace(/\s+/g, ' ').trim()).join(' | '); PA.fname = f.name; paSet('total', (Math.round(tot * 100) / 100).toFixed(2).replace('.', ','));
+  } catch (e) { toast('Lecture du PDF impossible : saisissez le montant à la main.', true); }
+}
+function paValid() {
+  const S = PA.S, T = +String(PA.total).replace(',', '.') || 0, C = PA.cand; if (!S || !T) return toast('Choisissez le mois et le montant.', true);
+  let n = 0; C.forEach(r => { if (!PA.chk.has(r.key) || r.statut === 'paye') return; const {c, a} = comRef(r.key); if (!c) return; const t = a || c; t.commissionPaid = addMonthYM(S, 1); t.commissionSalary = S; if (r.nan) t.tauxFige = +settings.com.nanceo || 0; try { log(c, 'Commission pointée avec la fiche de paie', fmtMonth(S)); } catch (e) { } n++; });
+  const du = Math.round(paDu(C, S) * 100) / 100; paStore()[S] = {total: T, du, at: isoDay(TODAY), keys: [...PA.chk], n: PA.chk.size, miss: C.filter(r => !PA.chk.has(r.key)).map(r => r.key)};
+  save(); saveSet(); toast(`${fmtMonth(S)} validé : ${n} commission${n > 1 ? 's' : ''} pointée${n > 1 ? 's' : ''}`); PA.cand = paCand(S); paRender();
+}
+const paE = v => (v > 0.004 ? '+ ' : v < -0.004 ? '− ' : '') + eur2(Math.abs(v));
+function paRender() {
+  const el = $('view-light'); if (!el) return; if (!PA.S) { PA.S = prevMonth(); PA.cand = paCand(PA.S); PA.total = (paieOf(PA.S) || {}).total ?? ''; }
+  const S = PA.S, T = +String(PA.total).replace(',', '.') || 0, C = PA.cand, sel = C.filter(r => PA.chk.has(r.key)), vers = sel.reduce((s, r) => s + (+r.verse || 0), 0), du = paDu(C, S), seen = paSeen(S), saved = paieOf(S);
+  const tk = r => (r.nan ? 'NANCEO' : r.a ? 'Add-on' : 'Robot ' + (r.f || ''));
+  const store = paStore(), ms = Object.keys(store).sort().reverse(), tD = ms.reduce((s, m) => s + store[m].du, 0), tV = ms.reduce((s, m) => s + store[m].total, 0);
+  const kp = (l, v, col) => `<div class="rounded-xl border border-slate-200 p-3"><span class="text-muted text-[12px]">${l}</span><b class="block text-[22px] tabular-nums" ${col ? `style="color:${col}"` : ''}>${v}</b></div>`;
+  el.innerHTML = `<div class="flex flex-col gap-5"><div class="flex flex-wrap items-center gap-3"><h1 class="text-[26px] font-extrabold tracking-tight">Paie</h1><span class="text-muted">Pointer les commissions avec la fiche de paie</span></div>
+  <section class="card p-5 flex flex-col gap-3"><div class="flex flex-wrap gap-3 items-end"><div><label class="lbl" for="pa-s">Mois de la fiche de paie</label><select id="pa-s" class="inp !w-52" onchange="paSet('S',this.value)">${paMonths().map(m => `<option value="${m}" ${m === S ? 'selected' : ''}>${fmtMonth(m)}${store[m] ? ' ✓' : ''}</option>`).join('')}</select></div>
+    <label class="btn btn-g cursor-pointer"><i class="fas fa-file-pdf text-red-600"></i>Déposer la fiche de paie (PDF)<input type="file" accept="application/pdf" class="hidden" onchange="paFile(this)"></label>
+    <div><label class="lbl" for="pa-t">Commissions sur la fiche (€)</label><input id="pa-t" class="inp !w-44" inputmode="decimal" value="${esc(PA.total)}" onchange="paSet('total',this.value)" placeholder="ex. 6212,50"></div></div>
+    <p class="text-[12.5px] text-muted"><i class="fas fa-lock mr-1"></i>La fiche est lue sur votre appareil : rien n’est envoyé sur Internet, et le PDF n’est pas conservé.${PA.read ? ` Lignes lues : <i>${esc(PA.read.slice(0, 160))}</i>` : ''}</p>
+    ${T ? `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">${kp('Commissions sur la fiche', eur2(T))}${kp('Dû selon le contrat', eur2(du))}${kp('Écart', paE(T - du), T - du < -0.004 ? '#9B1C1C' : '#14603F')}${kp('Combinaison', PA.exact ? (PA.sols.length > 1 ? PA.sols.length + ' possibles' : '1 seule ✓') : 'aucune exacte', PA.exact ? '#14603F' : '#B45309')}</div>
+    ${PA.sols.length > 1 ? `<div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-[13px]"><b>Plusieurs combinaisons donnent ce total.</b> Choisissez la bonne : ${PA.sols.map((m, i) => `<button class="lt-chip ml-1" onclick="paPick(${m})">Choix ${i + 1}</button>`).join('')}</div>` : ''}
+    ${!PA.exact ? '<div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-[13px]">Aucune combinaison ne donne exactement ce total : cochez à la main les dossiers payés. Les autres restent « non versés ».</div>' : ''}
+    <div class="overflow-x-auto"><table class="w-full text-[13.5px]"><thead><tr class="text-left text-slate-500 text-[11px] uppercase"><th class="py-1.5 w-10"></th><th>Dossier</th><th>Type</th><th class="text-right">Dû contrat</th><th class="text-right">Versé retenu</th><th>État</th></tr></thead><tbody>${C.map(r => { const on = PA.chk.has(r.key); return `<tr class="border-t border-slate-100"><td class="py-2"><input type="checkbox" class="w-4 h-4 accent-emerald-700" ${on ? 'checked' : ''} onchange="paTog('${r.key}')"></td><td>${esc(r.c.pharma)}</td><td>${tk(r)}</td><td class="text-right tabular-nums">${eur2(r.du)}</td><td class="text-right tabular-nums">${on ? eur2(r.verse) : eur2(0)}</td><td>${on ? (r.statut === 'paye' ? '<span class="pill" style="background:#E8F5EE;color:#14603F">✓ Déjà pointé</span>' : '<span class="pill" style="background:#E8F5EE;color:#14603F">À pointer</span>') : `<span class="pill" style="background:#FDECEC;color:#9B1C1C">${seen.has(r.key) ? 'Déjà signalé un mois précédent' : 'Non versé · ' + paE(-r.du)}</span>`}</td></tr>`; }).join('') || '<tr><td colspan="6" class="py-4 text-muted">Aucune commission à pointer pour ce mois.</td></tr>'}</tbody></table></div>
+    <div class="text-[13px] text-muted">Cochés : ${sel.length} dossier${sel.length > 1 ? 's' : ''} · ${eur2(vers)} · reste ${paE(T - vers)} par rapport à la fiche.</div>
+    <div class="flex flex-wrap gap-2"><button class="btn btn-p !bg-emerald-700 !border-emerald-700" onclick="paValid()"><i class="fas fa-check"></i>Valider ${fmtMonth(S)}${saved ? ' (déjà validé : mettre à jour)' : ''}</button></div>` : '<p class="text-muted text-[13.5px]">Déposez la fiche de paie ou saisissez le montant des commissions pour commencer.</p>'}</section>
+  <section class="card p-5"><h2 class="h2 mb-3">Écarts par mois</h2>${ms.length ? `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-3">${kp('Dû selon contrat', eur(tD))}${kp('Versé', eur(tV))}${kp('Écart cumulé', paE(tV - tD), tV - tD < -0.004 ? '#9B1C1C' : '#14603F')}${kp('Mois validés', ms.length)}</div>
+    <table class="w-full text-[13.5px]"><thead><tr class="text-left text-slate-500 text-[11px] uppercase"><th class="py-1.5">Mois</th><th class="text-right">Dû</th><th class="text-right">Versé</th><th class="text-right">Écart</th><th>Statut</th></tr></thead><tbody>${ms.map(m => { const x = store[m], e = x.total - x.du; return `<tr class="border-t border-slate-100 cursor-pointer" onclick="paSet('S','${m}')"><td class="py-2">${fmtMonth(m)}</td><td class="text-right tabular-nums">${eur2(x.du)}</td><td class="text-right tabular-nums">${eur2(x.total)}</td><td class="text-right tabular-nums" style="color:${e < -0.004 ? '#9B1C1C' : '#14603F'}">${paE(e)}</td><td>${Math.abs(e) < 0.01 ? '<span class="pill" style="background:#E8F5EE;color:#14603F">Conforme</span>' : e < 0 ? '<span class="pill" style="background:#FDECEC;color:#9B1C1C">Écart</span>' : '<span class="pill" style="background:#FEF6E4;color:#6B4607">Trop-perçu</span>'}</td></tr>`; }).join('')}</tbody></table>
+    <div class="flex flex-wrap gap-2 mt-3"><button class="btn btn-p" onclick="paPdf()"><i class="fas fa-file-pdf"></i>Récapitulatif litige (PDF)</button><button class="btn btn-g" onclick="paXlsx()"><i class="fas fa-file-excel text-emerald-700"></i>Excel par dossier</button></div>` : '<p class="text-muted text-[13.5px]">Aucun mois validé pour le moment.</p>'}</section></div>`;
+}
+const paUnpaid = () => comRows().filter(r => r.statut === 'attente' && !(r.nan && r.phase === 'avenir')).sort((a, b) => a.date.localeCompare(b.date));
+async function paXlsx() {
+  if (!window.ExcelJS) return toast('Générateur Excel indisponible (connexion Internet requise au premier chargement).', true);
+  const wb = new ExcelJS.Workbook(), st = paStore(), w1 = wb.addWorksheet('Par mois'); w1.columns = [{header: 'Mois', width: 20}, {header: 'Dû selon contrat', width: 18}, {header: 'Versé (fiche de paie)', width: 22}, {header: 'Écart', width: 14}];
+  Object.keys(st).sort().forEach(m => w1.addRow([fmtMonth(m), st[m].du, st[m].total, Math.round((st[m].total - st[m].du) * 100) / 100]));
+  const w2 = wb.addWorksheet('Non versés à ce jour'); w2.columns = [{header: 'Pharmacie', width: 34}, {header: 'Type', width: 18}, {header: 'Date de signature', width: 18}, {header: 'Dû selon contrat', width: 18}, {header: 'Versé', width: 12}];
+  paUnpaid().forEach(r => w2.addRow([r.c.pharma, r.nan ? 'NANCEO' : r.a ? 'Add-on' : 'Robot ' + r.f, fmtD(r.date), r.du, 0]));
+  [w1, w2].forEach(w => { w.getRow(1).font = {bold: true}; });
+  download('Recapitulatif_commissions.xlsx', await wb.xlsx.writeBuffer(), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); toast('Excel généré');
+}
+function paPdf() {
+  if (!window.jspdf) return toast('Générateur PDF indisponible (connexion Internet requise au premier chargement).', true);
+  const K = pdfKit('Récapitulatif des commissions'), doc = K.doc, st = paStore(), ms = Object.keys(st).sort(); K.head(); K.y = 44;
+  K.h1('Commissions', 'Récapitulatif des commissions : dû et versé', [{t: `Établi le ${fmtD(isoDay(TODAY))} · ${settings.prenom} ${settings.nom}`}]);
+  K.h2('Écarts par mois'); K.font(9, 'bold', PK.mut); K.t('Mois', K.M, K.y); K.t('Dû', 100, K.y, {align: 'right'}); K.t('Versé', 135, K.y, {align: 'right'}); K.t('Écart', 170, K.y, {align: 'right'}); K.y += 5;
+  let tD = 0, tV = 0; ms.forEach(m => { K.need(7); const x = st[m]; tD += x.du; tV += x.total; K.font(9.5, 'normal', PK.ink); K.t(fmtMonth(m), K.M, K.y); K.t(eur2(x.du), 100, K.y, {align: 'right'}); K.t(eur2(x.total), 135, K.y, {align: 'right'}); K.font(9.5, 'bold', x.total - x.du < -0.004 ? [155, 28, 28] : PK.ink); K.t(paE(x.total - x.du), 170, K.y, {align: 'right'}); K.y += 5.5; });
+  K.font(10, 'bold', PK.ink); K.t('Total', K.M, K.y + 2); K.t(eur2(tD), 100, K.y + 2, {align: 'right'}); K.t(eur2(tV), 135, K.y + 2, {align: 'right'}); K.t(paE(tV - tD), 170, K.y + 2, {align: 'right'}); K.y += 10;
+  K.h2('Commissions non versées à ce jour', 10); paUnpaid().forEach(r => { K.need(6); K.font(9, 'normal', PK.ink); K.t((r.c.pharma || '').slice(0, 44), K.M, K.y); K.t(r.nan ? 'NANCEO' : r.a ? 'Add-on' : 'Robot ' + r.f, 100, K.y); K.t('signé le ' + fmtD(r.date), 125, K.y); K.t(eur2(r.du), 190, K.y, {align: 'right'}); K.y += 5; });
+  K.foot(); K.save ? K.save() : doc.save('Recapitulatif_commissions.pdf'); toast('PDF généré');
 }
 /* ----- Excel ----- */
 async function exXlsx() {
