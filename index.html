@@ -865,6 +865,18 @@ body.lt #f-steps,body.lt #f-stage,body.lt #f-stage-m,body.lt #f-tabs,body.lt #f-
 #lt-fbar{margin-bottom:12px}
 body.lt .chipd,body.lt #mb-route,body.lt #f-coord-view a[href*="google.com/maps"],body.lt #f-tools [onclick*="vmOpen"]{display:none!important}
 @media(max-width:1023px){body.lt #mb-nav button{font-size:10.5px}}
+body.lt .lt-old{display:none!important}
+body.lt #lt-qr{display:grid;grid-template-columns:1fr 1fr;gap:18px;border:1px solid #E5E7EB;border-radius:14px;padding:12px;background:#fff}
+@media(max-width:900px){body.lt #lt-qr{grid-template-columns:1fr}}
+body.lt .lt-qs{background:#FFF5EC;color:#C2410C;font-weight:800;font-size:11px;letter-spacing:.04em;padding:4px 8px;border-radius:6px;margin-bottom:2px}
+body.lt .lt-qr-r{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;gap:8px;align-items:center;border-top:1px solid #F1F5F9;padding:4px 2px}
+body.lt .lt-ql{font-size:13px;font-weight:600}.lt-qa{display:flex;align-items:center;gap:6px;justify-content:flex-end;flex-wrap:wrap}.lt-qu{font-size:12px;color:#6B7280}
+body.lt .lt-qa input[type=number],body.lt .lt-qa select{height:34px!important;width:92px!important;font-size:13px;padding:0 8px}
+body.lt .lt-qa input[type=range]{width:110px}.lt-qt{display:flex;justify-content:center;font-size:11.5px}
+body.lt #f-sit-box,body.lt #f-type-box{padding:8px 10px!important;margin:0!important}
+body.lt #f-impl-box{display:none!important}
+body.lt .lt-wide{grid-template-columns:1fr!important}body.lt .lt-wide .lt-qa{justify-content:flex-start}body.lt .lt-qr-r{grid-template-columns:minmax(110px,1fr) auto 58px}
+body.lt .lt-qt span{display:none!important}body.lt .lt-qt{width:58px}
 </style>
 </head>
 <body class="min-h-screen font-sans antialiased">
@@ -1694,6 +1706,7 @@ body.lt .chipd,body.lt #mb-route,body.lt #f-coord-view a[href*="google.com/maps"
 <li><b>V4.17.1</b> : <b>Secteur plus lisible</b> : robots signés en petits points verts (l'icône du modèle apparaît en zoomant), numéros affichés seulement pour les départements du secteur, carte plus haute, et liste « Robots signés » sous la carte (clic = zoom sur la pharmacie).</li>
 <li><b>V4.17.2</b> : <b>correction d'affichage</b> : le cadre « Potentiel à signer » (accueil, Ventes) s'affichait en désordre, avec du texte superposé à gauche. Il est de nouveau normal.</li>
 <li><b>V4.17.3</b> : <b>sauts de page de la synthèse PDF</b> : « Votre offre chiffrée » tient maintenant sur la même page que l'en-tête de l'offre et les indicateurs clés quand il manque très peu de place (au lieu de passer sur la page suivante en laissant la moitié de la page vide). La page suivante est ainsi mieux remplie.</li>
+<li><b>Light 1.5.0</b> : fiche d’un projet en cours : toutes les informations de l’officine (activité, temps de délivrance, déplacements, réception des commandes) sont regroupées dans un seul tableau compact sur deux colonnes, avec un interrupteur « pris en compte » par ligne ; ligne « compatibilité avec le robot » supprimée.</li>
 <li><b>Light 1.4.1</b> : fiches des projets en cours : retour du LGO, du nombre de postes, des dossiers par jour, des boîtes et du stock. Page Paie : l’écart d’arrondi (moins de 1 €) entre le total de la fiche et les dossiers cochés est corrigé automatiquement sur le dossier qui a déjà un écart.</li>
 <li><b>Light 1.4.0</b> : commission des ventes additionnelles calculée automatiquement (taux du palier du robot d’origine) : indicateur dans la fenêtre de création de l’add-on, sur la fiche, et colonne Taux dans la page Paie.</li>
 <li><b>Light 1.3.0</b> : page Paie : exigibilité à la levée de réserve (une levée récente est proposée au pointage, un robot sous réserve ne l’est pas) ; <b>alertes d’écart</b> : bandeau rouge, colonnes Versé / Écart modifiables, écart noté sur la fiche et au récapitulatif litige, pastilles « Écarts » et « En retard » sur l’accueil.</li>
@@ -2565,7 +2578,7 @@ const lc1 = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 const addr = c => [c.rue, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 const depOf = c => { const cp = String(c.cp || '').trim(); if (/^\d{5}$/.test(cp)) return cp.slice(0, 2); const d = String(c.dep || '').trim().toUpperCase(); return /^(\d{2,3}|2[AB])$/.test(d) ? d.padStart(2, '0') : ''; };
 const enc = encodeURIComponent;
-const APP_VERSION = 'Light 1.4.1';
+const APP_VERSION = 'Light 1.5.0';
 const __boot = (() => { const g = k => { try { return localStorage.getItem(k); } catch { return null; } }; return {d: g('ptk_clients_v2'), s: g('ptk_user_settings'), v: g('ptk_app_version')}; })();
 const store = {
   load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -11113,6 +11126,27 @@ openAddon = function (cid) {
   const up = () => { const x = adInfo(ui.addonCid ? byId(ui.addonCid) : c, inp.value); b.innerHTML = `<b><i class="fas fa-coins mr-1"></i>Votre commission :</b> ${inp.value ? '<b>' + eur2(x.com) + '</b>' : '—'} · taux automatique ${esc(x.lab)} <span style="opacity:.8">(indicatif, palier du robot d’origine)</span>`; };
   inp.oninput = up; up();
 };
+
+/* ===== Fiche : tableau compact questions-réponses (Light 1.5.0) ===== */
+function ltQrBuild() {
+  const box = $('f-det-box'); if (!box || $('lt-qr') || !$('f-postes') || !$('f-dc') || !$('f-det-res')) return;
+  const t = document.createElement('div'); t.id = 'lt-qr';
+  const col = () => { const d = document.createElement('div'); d.className = 'lt-qrc'; return d; };
+  const cL = col(), cR = col(); t.append(cL, cR);
+  const sec = (c, l) => { const d = document.createElement('div'); d.className = 'lt-qs'; d.textContent = l; c.append(d); };
+  const row = (c, q, els, tog, unit) => { const r = document.createElement('div'); r.className = 'lt-qr-r' + (/^(Position|Parcours)/.test(q) ? ' lt-wide' : ''); const a = document.createElement('div'); a.className = 'lt-qa'; els.filter(Boolean).forEach(e => a.append(e)); if (unit) { const u = document.createElement('span'); u.className = 'lt-qu'; u.textContent = unit; a.append(u); }
+    const g = document.createElement('div'); g.className = 'lt-qt'; if (tog) g.append(tog); const l = document.createElement('div'); l.className = 'lt-ql'; l.textContent = q; r.append(l, a, g); c.append(r); };
+  const tg = k => { const u = $('u-' + k); return u ? (u.closest('label') || u) : null; };
+  const pos = document.querySelector('input[name=f-pos]'), posBox = pos ? (pos.closest('label') || pos).parentElement : null;
+  sec(cL, 'ACTIVITÉ'); row(cL, 'Postes de vente', [$('f-postes')], tg('postes'), 'postes'); row(cL, 'Dossiers par jour', [$('f-dossiers')], tg('dossiers')); row(cL, 'Boîtes délivrées / jour', [$('f-boites')], tg('boites')); row(cL, 'Stock actuel (boîtes)', [$('f-stock')], tg('stock'));
+  row(cL, 'Délivrance actuelle (min)', [$('f-dm'), $('f-dm-v')]); row(cL, 'Temps gagné avec le robot', [$('f-gp'), $('f-gp-v')]);
+  sec(cR, 'DÉPLACEMENTS'); row(cR, 'Distance comptoirs → back-office', [$('f-dc')], null, 'm'); row(cR, 'Longueur d’un pas', [$('f-pasl')], null, 'm'); row(cR, 'Parcours par jour', [$('f-pas'), $('f-dist')], null, 'pas · m'); row(cR, 'Position du robot', [posBox]);
+  sec(cR, 'RÉCEPTION DES COMMANDES'); row(cR, 'Livraisons par jour', [$('f-rec-liv')]); row(cR, 'Boîtes reçues par jour', [$('f-rec-box')]); row(cR, 'Réception manuelle (h/jour)', [$('f-rec-h')], tg('rec')); row(cR, 'Gain avec le chargeur', [$('f-rec-tx')], null, '%');
+  const inn = $('f-det-res').parentElement; [...inn.children].forEach(ch => { if (!['det-ban', 'f-det-res'].includes(ch.id)) ch.classList.add('lt-old'); });
+  inn.insertBefore(t, $('f-det-res'));
+}
+function ltQrObs() { const box = $('f-det-box'); if (!box) return; new MutationObserver(() => { if (!$('lt-qr')) { try { ltQrBuild(); } catch (e) { console.error(e); } } }).observe(box, {childList: true}); }
+setTimeout(ltQrObs, 0);
 /* ----- Excel ----- */
 async function exXlsx() {
   if (!window.ExcelJS) return toast('Générateur Excel indisponible (connexion Internet requise au premier chargement).', true);
