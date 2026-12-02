@@ -1694,7 +1694,7 @@ body.lt .chipd,body.lt #mb-route,body.lt #f-coord-view a[href*="google.com/maps"
 <li><b>V4.17.1</b> : <b>Secteur plus lisible</b> : robots signés en petits points verts (l'icône du modèle apparaît en zoomant), numéros affichés seulement pour les départements du secteur, carte plus haute, et liste « Robots signés » sous la carte (clic = zoom sur la pharmacie).</li>
 <li><b>V4.17.2</b> : <b>correction d'affichage</b> : le cadre « Potentiel à signer » (accueil, Ventes) s'affichait en désordre, avec du texte superposé à gauche. Il est de nouveau normal.</li>
 <li><b>V4.17.3</b> : <b>sauts de page de la synthèse PDF</b> : « Votre offre chiffrée » tient maintenant sur la même page que l'en-tête de l'offre et les indicateurs clés quand il manque très peu de place (au lieu de passer sur la page suivante en laissant la moitié de la page vide). La page suivante est ainsi mieux remplie.</li>
-<li><b>Light 1.1.0</b> : GPS et mode visite retirés ; page Pharmacies avec recherche et filtre par département (liste vide à l’ouverture, bouton Appeler) ; nouvelle page <b>Paie</b> : dépôt de la fiche de paie (lue sur l’appareil), recherche des dossiers qui forment le total des commissions, pointage validé mois par mois, suivi des écarts, récapitulatif PDF et Excel.</li>
+<li><b>Light 1.1.1</b> : GPS et mode visite retirés ; page Pharmacies avec recherche et filtre par département (liste vide à l’ouverture, bouton Appeler) ; nouvelle page <b>Paie</b> : dépôt de la fiche de paie (lue sur l’appareil), recherche des dossiers qui forment le total des commissions, pointage validé mois par mois, suivi des écarts, récapitulatif PDF et Excel.</li>
 <li><b>Light 1.0.0</b> : <b>version Light</b> du dashboard, sur les mêmes données et la même synchronisation : accueil (pharmacies, commissions, devis, extractions), fiches pharmacie (coordonnées, levée de réserves, NANCEO, commission), pointage des commissions, création du devis, et <b>Extractions</b> : import d’un fichier EXPROD, tri automatique des médicaments remboursables (TVA 2,10 %) sans stupéfiants, réfrigérés, orthopédie, accès libre ni substituts nicotiniques, simulation Top 10 / 20 / 50 cochable, synthèse PDF de 3 pages et Excel à 3 onglets. Sans outil de relance.</li>
 <li><b>V4.17.4</b> : le bouton <b>Jour</b> du menu du bas ouvre maintenant « Ma journée » (rendez-vous, retards et actions du jour) ; avant, il ne faisait rien visible quand on était déjà en haut de l'accueil. Il se met aussi bien en surbrillance après « Dossiers ».</li>
 <li><b>V4.10.0</b> : (1) <b>Bloc 4 « Document pour le client »</b> réorganisé : choix de l'offre en deux grandes cartes (Personnalisée / Synthétique), deux boutons alignés « 1 · Préparer » et « 2 · Remettre », « Aperçu rapide », et <b>Réglages avancés</b> repliés (Contenu, Textes, Noms, Implantation) ; (2) <b>Relecture des textes</b> refaite : les priorités s'affichent côte à côte, trois phrases par priorité (constat, réponse, au quotidien), un seul texte à l'écran, « Autres formulations » pour le remplacer par une variante, une note explicative ; textes par défaut réécrits et adaptés à la fiche (option Euclid3D ou Pharmaload citée seulement si elle est retenue, gain de temps calculé) ; (3) <b>Historique</b> filtré : onglets Essentiel / Documents / Tout, détails regroupés (« 3 fois »), rien n'est supprimé.</li>
@@ -2559,7 +2559,7 @@ const lc1 = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 const addr = c => [c.rue, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 const depOf = c => { const cp = String(c.cp || '').trim(); if (/^\d{5}$/.test(cp)) return cp.slice(0, 2); const d = String(c.dep || '').trim().toUpperCase(); return /^(\d{2,3}|2[AB])$/.test(d) ? d.padStart(2, '0') : ''; };
 const enc = encodeURIComponent;
-const APP_VERSION = 'Light 1.1.0';
+const APP_VERSION = 'Light 1.1.1';
 const __boot = (() => { const g = k => { try { return localStorage.getItem(k); } catch { return null; } }; return {d: g('ptk_clients_v2'), s: g('ptk_user_settings'), v: g('ptk_app_version')}; })();
 const store = {
   load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -10932,12 +10932,16 @@ async function paFile(inp) {
   try {
     const lib = await paLoadPdfJs(), doc = await lib.getDocument({data: await f.arrayBuffer()}).promise, lines = [];
     for (let p = 1; p <= doc.numPages; p++) { const tc = await (await doc.getPage(p)).getTextContent(), rows = {}; tc.items.forEach(it => { const y = Math.round(it.transform[5] / 3); (rows[y] = rows[y] || []).push(it); }); Object.keys(rows).sort((a, b) => b - a).forEach(y => lines.push(rows[y].sort((a, b) => a.transform[4] - b.transform[4]).map(i => i.str).join(' '))); }
-    const num = /-?\d{1,3}(?:[  .]\d{3})*,\d{2}/g, hit = lines.filter(l => /commission/i.test(l)).map(l => ({l, m: l.match(num)})).filter(x => x.m);
-    if (!hit.length) { PA.read = ''; PA.fname = f.name; toast('Aucune ligne « commission » trouvée : saisissez le montant à la main.', true); return paRender(); }
-    const tot = hit.reduce((s, x) => s + (parseFloat(x.m[x.m.length - 1].replace(/[  .]/g, '').replace(',', '.')) || 0), 0);
-    PA.read = hit.map(x => x.l.replace(/\s+/g, ' ').trim()).join(' | '); PA.fname = f.name; paSet('total', (Math.round(tot * 100) / 100).toFixed(2).replace('.', ','));
+    const num = /-?\d{1,3}(?:[ \u00a0]\d{3})+[.,]\d{2}(?!\d)|-?\d+[.,]\d{2}(?!\d)/g, val = s => parseFloat(s.replace(/[ \u00a0]/g, '').replace(',', '.')) || 0;
+    const all = lines.map(l => ({l: l.replace(/\s+/g, ' ').trim(), m: l.match(num)})).filter(x => x.m);
+    const lbl = (settings.paieLbl || '').toLowerCase(), isCom = l => lbl ? l.toLowerCase().includes(lbl) : /^\s*commissions?\b/i.test(l) && !/indemnit|cong|cp\b/i.test(l);
+    const hit = all.filter(x => isCom(x.l)); PA.lines = all.slice(0, 40); PA.fname = f.name;
+    if (!hit.length) { PA.read = ''; toast('Ligne « Commissions » non trouvée : cliquez sur la bonne ligne ci-dessous.', true); return paRender(); }
+    const tot = hit.reduce((s, x) => s + val(x.m[x.m.length - 1]), 0); PA.lines = null;
+    PA.read = hit.map(x => x.l).join(' | '); paSet('total', (Math.round(tot * 100) / 100).toFixed(2).replace('.', ','));
   } catch (e) { toast('Lecture du PDF impossible : saisissez le montant à la main.', true); }
 }
+function paLine(i) { const x = PA.lines[i]; if (!x) return; const lab = x.l.replace(/[\d\s.,-]+$/g, '').trim(); if (lab.length > 3) { settings.paieLbl = lab; saveSet(); } const v = parseFloat(x.m[x.m.length - 1].replace(/[ \u00a0]/g, '').replace(',', '.')) || 0; PA.lines = null; PA.read = x.l; paSet('total', v.toFixed(2).replace('.', ',')); toast('Libellé « ' + lab + ' » mémorisé pour les prochains mois'); }
 function paValid() {
   const S = PA.S, T = +String(PA.total).replace(',', '.') || 0, C = PA.cand; if (!S || !T) return toast('Choisissez le mois et le montant.', true);
   let n = 0; C.forEach(r => { if (!PA.chk.has(r.key) || r.statut === 'paye') return; const {c, a} = comRef(r.key); if (!c) return; const t = a || c; t.commissionPaid = addMonthYM(S, 1); t.commissionSalary = S; if (r.nan) t.tauxFige = +settings.com.nanceo || 0; try { log(c, 'Commission pointée avec la fiche de paie', fmtMonth(S)); } catch (e) { } n++; });
@@ -10956,6 +10960,7 @@ function paRender() {
     <label class="btn btn-g cursor-pointer"><i class="fas fa-file-pdf text-red-600"></i>Déposer la fiche de paie (PDF)<input type="file" accept="application/pdf" class="hidden" onchange="paFile(this)"></label>
     <div><label class="lbl" for="pa-t">Commissions sur la fiche (€)</label><input id="pa-t" class="inp !w-44" inputmode="decimal" value="${esc(PA.total)}" onchange="paSet('total',this.value)" placeholder="ex. 6212,50"></div></div>
     <p class="text-[12.5px] text-muted"><i class="fas fa-lock mr-1"></i>La fiche est lue sur votre appareil : rien n’est envoyé sur Internet, et le PDF n’est pas conservé.${PA.read ? ` Lignes lues : <i>${esc(PA.read.slice(0, 160))}</i>` : ''}</p>
+    ${PA.lines ? `<div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-[13px]"><b>Cliquez sur la ligne des commissions :</b><div class="flex flex-col gap-1 mt-2 max-h-60 overflow-y-auto">${PA.lines.map((x, i) => `<button class="text-left px-2 py-1 rounded hover:bg-amber-100" onclick="paLine(${i})">${esc(x.l.slice(0, 110))}</button>`).join('')}</div></div>` : ''}
     ${T ? `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">${kp('Commissions sur la fiche', eur2(T))}${kp('Dû selon le contrat', eur2(du))}${kp('Écart', paE(T - du), T - du < -0.004 ? '#9B1C1C' : '#14603F')}${kp('Combinaison', PA.exact ? (PA.sols.length > 1 ? PA.sols.length + ' possibles' : '1 seule ✓') : 'aucune exacte', PA.exact ? '#14603F' : '#B45309')}</div>
     ${PA.sols.length > 1 ? `<div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-[13px]"><b>Plusieurs combinaisons donnent ce total.</b> Choisissez la bonne : ${PA.sols.map((m, i) => `<button class="lt-chip ml-1" onclick="paPick(${m})">Choix ${i + 1}</button>`).join('')}</div>` : ''}
     ${!PA.exact ? '<div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-[13px]">Aucune combinaison ne donne exactement ce total : cochez à la main les dossiers payés. Les autres restent « non versés ».</div>' : ''}
