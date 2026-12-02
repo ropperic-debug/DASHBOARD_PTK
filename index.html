@@ -1694,6 +1694,7 @@ body.lt .chipd,body.lt #mb-route,body.lt #f-coord-view a[href*="google.com/maps"
 <li><b>V4.17.1</b> : <b>Secteur plus lisible</b> : robots signés en petits points verts (l'icône du modèle apparaît en zoomant), numéros affichés seulement pour les départements du secteur, carte plus haute, et liste « Robots signés » sous la carte (clic = zoom sur la pharmacie).</li>
 <li><b>V4.17.2</b> : <b>correction d'affichage</b> : le cadre « Potentiel à signer » (accueil, Ventes) s'affichait en désordre, avec du texte superposé à gauche. Il est de nouveau normal.</li>
 <li><b>V4.17.3</b> : <b>sauts de page de la synthèse PDF</b> : « Votre offre chiffrée » tient maintenant sur la même page que l'en-tête de l'offre et les indicateurs clés quand il manque très peu de place (au lieu de passer sur la page suivante en laissant la moitié de la page vide). La page suivante est ainsi mieux remplie.</li>
+<li><b>Light 1.2.0</b> : page Paie, bouton <b>Importer l’historique (Excel)</b> : reprend le fichier de pointage du litige (écarts, financements leasing, points à clarifier), marque payés les autres robots et ventes additionnelles jusqu’à une date choisie (mois estimé, noté « estimé »), avec aperçu avant d’appliquer et bouton « Annuler cet import ».</li>
 <li><b>Light 1.1.1</b> : GPS et mode visite retirés ; page Pharmacies avec recherche et filtre par département (liste vide à l’ouverture, bouton Appeler) ; nouvelle page <b>Paie</b> : dépôt de la fiche de paie (lue sur l’appareil), recherche des dossiers qui forment le total des commissions, pointage validé mois par mois, suivi des écarts, récapitulatif PDF et Excel.</li>
 <li><b>Light 1.0.0</b> : <b>version Light</b> du dashboard, sur les mêmes données et la même synchronisation : accueil (pharmacies, commissions, devis, extractions), fiches pharmacie (coordonnées, levée de réserves, NANCEO, commission), pointage des commissions, création du devis, et <b>Extractions</b> : import d’un fichier EXPROD, tri automatique des médicaments remboursables (TVA 2,10 %) sans stupéfiants, réfrigérés, orthopédie, accès libre ni substituts nicotiniques, simulation Top 10 / 20 / 50 cochable, synthèse PDF de 3 pages et Excel à 3 onglets. Sans outil de relance.</li>
 <li><b>V4.17.4</b> : le bouton <b>Jour</b> du menu du bas ouvre maintenant « Ma journée » (rendez-vous, retards et actions du jour) ; avant, il ne faisait rien visible quand on était déjà en haut de l'accueil. Il se met aussi bien en surbrillance après « Dossiers ».</li>
@@ -2559,7 +2560,7 @@ const lc1 = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 const addr = c => [c.rue, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 const depOf = c => { const cp = String(c.cp || '').trim(); if (/^\d{5}$/.test(cp)) return cp.slice(0, 2); const d = String(c.dep || '').trim().toUpperCase(); return /^(\d{2,3}|2[AB])$/.test(d) ? d.padStart(2, '0') : ''; };
 const enc = encodeURIComponent;
-const APP_VERSION = 'Light 1.1.1';
+const APP_VERSION = 'Light 1.2.0';
 const __boot = (() => { const g = k => { try { return localStorage.getItem(k); } catch { return null; } }; return {d: g('ptk_clients_v2'), s: g('ptk_user_settings'), v: g('ptk_app_version')}; })();
 const store = {
   load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -10955,7 +10956,8 @@ function paRender() {
   const tk = r => (r.nan ? 'NANCEO' : r.a ? 'Add-on' : 'Robot ' + (r.f || ''));
   const store = paStore(), ms = Object.keys(store).sort().reverse(), tD = ms.reduce((s, m) => s + store[m].du, 0), tV = ms.reduce((s, m) => s + store[m].total, 0);
   const kp = (l, v, col) => `<div class="rounded-xl border border-slate-200 p-3"><span class="text-muted text-[12px]">${l}</span><b class="block text-[22px] tabular-nums" ${col ? `style="color:${col}"` : ''}>${v}</b></div>`;
-  el.innerHTML = `<div class="flex flex-col gap-5"><div class="flex flex-wrap items-center gap-3"><h1 class="text-[26px] font-extrabold tracking-tight">Paie</h1><span class="text-muted">Pointer les commissions avec la fiche de paie</span></div>
+  el.innerHTML = `<div class="flex flex-col gap-5"><div class="flex flex-wrap items-center gap-3"><h1 class="text-[26px] font-extrabold tracking-tight">Paie</h1><span class="text-muted">Pointer les commissions avec la fiche de paie</span><label class="btn btn-g ml-auto cursor-pointer"><i class="fas fa-file-import"></i>Importer l’historique (Excel)<input type="file" accept=".xlsx" class="hidden" onchange="phFile(this)"></label></div>
+  ${phHtml()}
   <section class="card p-5 flex flex-col gap-3"><div class="flex flex-wrap gap-3 items-end"><div><label class="lbl" for="pa-s">Mois de la fiche de paie</label><select id="pa-s" class="inp !w-52" onchange="paSet('S',this.value)">${paMonths().map(m => `<option value="${m}" ${m === S ? 'selected' : ''}>${fmtMonth(m)}${store[m] ? ' ✓' : ''}</option>`).join('')}</select></div>
     <label class="btn btn-g cursor-pointer"><i class="fas fa-file-pdf text-red-600"></i>Déposer la fiche de paie (PDF)<input type="file" accept="application/pdf" class="hidden" onchange="paFile(this)"></label>
     <div><label class="lbl" for="pa-t">Commissions sur la fiche (€)</label><input id="pa-t" class="inp !w-44" inputmode="decimal" value="${esc(PA.total)}" onchange="paSet('total',this.value)" placeholder="ex. 6212,50"></div></div>
@@ -10990,6 +10992,77 @@ function paPdf() {
   K.font(10, 'bold', PK.ink); K.t('Total', K.M, K.y + 2); K.t(eur2(tD), 100, K.y + 2, {align: 'right'}); K.t(eur2(tV), 135, K.y + 2, {align: 'right'}); K.t(paE(tV - tD), 170, K.y + 2, {align: 'right'}); K.y += 10;
   K.h2('Commissions non versées à ce jour', 10); paUnpaid().forEach(r => { K.need(6); K.font(9, 'normal', PK.ink); K.t((r.c.pharma || '').slice(0, 44), K.M, K.y); K.t(r.nan ? 'NANCEO' : r.a ? 'Add-on' : 'Robot ' + r.f, 100, K.y); K.t('signé le ' + fmtD(r.date), 125, K.y); K.t(eur2(r.du), 190, K.y, {align: 'right'}); K.y += 5; });
   K.foot(); K.save ? K.save() : doc.save('Recapitulatif_commissions.pdf'); toast('PDF généré');
+}
+/* ================= IMPORT DE L'HISTORIQUE (fichier de pointage Excel) ================= */
+const HI = {d: null, cutoff: '2026-09-30', est: true, undo: null};
+try { HI.undo = JSON.parse(localStorage.getItem('ptk_hist_undo') || 'null'); } catch (e) { }
+const phTxt = c => { const v = c && c.value; if (v == null) return ''; if (v instanceof Date) return v.toISOString().slice(0, 10); if (typeof v === 'object') return String(c.text || v.result || (v.richText || []).map(x => x.text).join('') || '').trim(); return String(v).trim(); };
+const phNum = s => { const v = parseFloat(String(s).replace(/[\s €]/g, '').replace(',', '.')); return isFinite(v) ? v : null; };
+const phDate = s => { s = String(s || '').trim(); let m = s.match(/(\d{2})\/(\d{2})\/(\d{4})/); if (m) return `${m[3]}-${m[2]}-${m[1]}`; m = s.match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[0] : ''; };
+const phMonth = s => { s = String(s || '').trim(); let m = s.match(/^(\d{1,2})\/(\d{4})$/); if (m) return `${m[2]}-${String(m[1]).padStart(2, '0')}`; m = s.match(/^(\d{4})-(\d{2})/); return m ? `${m[1]}-${m[2]}` : ''; };
+const phFind = cip => { cip = String(cip || '').replace(/\D/g, '').slice(-7); return cip ? clients.find(c => String(c.cip || '').replace(/\D/g, '').slice(-7) === cip) : null; };
+async function phFile(inp) {
+  const f = inp.files[0]; if (!f) return; inp.value = '';
+  if (!window.ExcelJS) return toast('Lecteur Excel indisponible (connexion Internet requise au premier chargement).', true);
+  try {
+    const wb = new ExcelJS.Workbook(); await wb.xlsx.load(await f.arrayBuffer());
+    const sh = k => wb.worksheets.find(w => norm(w.name).includes(k)), rows = (w, fn) => { const o = []; if (w) w.eachRow(r => { const v = []; for (let i = 1; i <= 10; i++) v.push(phTxt(r.getCell(i))); const x = fn(v); if (x) o.push(x); }); return o; };
+    const isCip = s => /^\d{6,7}$/.test(s);
+    const ec = rows(sh('ecarts'), v => isCip(v[0]) && v[3] !== '' && phNum(v[5]) != null && phNum(v[6]) != null ? {cip: v[0], ph: v[1], nat: v[2], recu: phNum(v[5]), att: phNum(v[6]), ecart: phNum(v[7]), expl: v[8], fin: /financement/i.test(v[2]), non: /non\s*r[ée]clam/i.test(v[2])} : null);
+    const fi = rows(sh('financement'), v => isCip(v[0]) && phNum(v[4]) ? {cip: v[0], ph: v[1], loueur: v[2], dos: v[3], fin: phNum(v[4]), com: phNum(v[5]), pv: phDate(v[6]), bul: phMonth(v[7]), recu: phNum(v[8]) || 0, sit: v[9]} : null);
+    const pc = rows(sh('clarifier'), v => isCip(v[0]) ? {cip: v[0], ph: v[1], obj: v[2], mt: v[3], q: v[4]} : null);
+    HI.d = {name: f.name, ec: ec.map(x => Object.assign(x, {c: phFind(x.cip)})), fi: fi.map(x => Object.assign(x, {c: phFind(x.cip)})), pc: pc.map(x => Object.assign(x, {c: phFind(x.cip)}))};
+    paRender();
+  } catch (e) { toast('Fichier illisible : ' + (e.message || e), true); }
+}
+function phConformes() {
+  const ecNo = new Set((HI.d ? HI.d.ec : []).filter(x => x.c && !x.fin && x.recu === 0).map(x => 'c' + x.c.id));
+  return comRows().filter(r => !r.nan && r.statut === 'attente' && r.date <= HI.cutoff && !ecNo.has(r.key));
+}
+function phHtml() {
+  const D = HI.d, undo = HI.undo; let h = '';
+  if (undo) h += `<div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-[13px] flex flex-wrap items-center gap-2"><i class="fas fa-circle-check text-emerald-700"></i>Historique importé le ${esc(undo.at)} (${undo.n} fiches modifiées).<button class="btn btn-g ml-auto" onclick="phUndo()"><i class="fas fa-rotate-left"></i>Annuler cet import</button></div>`;
+  if (!D) return h;
+  const ok = a => a.filter(x => x.c).length, lst = (a, f) => a.map(x => `<tr class="border-t border-slate-100"><td class="py-1.5">${esc(x.ph)}</td><td>${f(x)}</td><td>${x.c ? '<span class="pill" style="background:#E8F5EE;color:#14603F">Fiche trouvée</span>' : '<span class="pill" style="background:#FDECEC;color:#9B1C1C">Introuvable</span>'}</td></tr>`).join('');
+  const conf = phConformes();
+  h += `<section class="card p-5 flex flex-col gap-3"><div class="flex flex-wrap items-center gap-2"><h2 class="h2">Importer l’historique : aperçu</h2><span class="text-muted text-[13px]">${esc(D.name)}</span><button class="btn btn-g ml-auto" onclick="HI.d=null;paRender()">Fermer</button></div>
+  <div><b>1 · Écarts constatés</b> <span class="pill" style="background:#E8F5EE;color:#14603F">${ok(D.ec)} / ${D.ec.length} reconnus</span><table class="w-full text-[13px] mt-1"><tbody>${lst(D.ec, x => `${esc(x.nat.slice(0, 50))} · versé ${eur2(x.recu)} / attendu ${eur2(x.att)}`)}</tbody></table></div>
+  <div><b>2 · Financements leasing</b> <span class="pill" style="background:#E8F5EE;color:#14603F">${ok(D.fi)} / ${D.fi.length} reconnus</span><table class="w-full text-[13px] mt-1"><tbody>${lst(D.fi, x => `${esc(x.loueur)} · bulletin ${esc(x.bul)} · reçu ${eur2(x.recu)}`)}</tbody></table></div>
+  <div><b>3 · Points à clarifier</b> <span class="pill" style="background:#FEF6E4;color:#6B4607">${D.pc.length}</span> <span class="text-muted text-[13px]">repris dans l’historique des fiches</span></div>
+  <div class="rounded-xl bg-orange-50 border border-orange-200 p-3 text-[13.5px]"><b>4 · Tous les autres robots et ventes additionnelles</b><label class="flex items-center gap-2 mt-2 cursor-pointer"><input type="checkbox" class="w-4 h-4 accent-orange-600" ${HI.est ? 'checked' : ''} onchange="HI.est=this.checked;paRender()">Les marquer « payés » (mois estimé : signature + 1, noté « estimé ») pour les signatures jusqu’au <input type="date" class="inp !w-44 !h-8" value="${HI.cutoff}" onchange="HI.cutoff=this.value;paRender()"></label><p class="text-[12.5px] text-muted mt-1">${HI.est ? conf.length + ' commission' + (conf.length > 1 ? 's' : '') + ' seront marquées payées.' : 'Aucune ne sera marquée.'}</p></div>
+  <div class="flex gap-2"><button class="btn btn-p !bg-emerald-700 !border-emerald-700" onclick="phApply()"><i class="fas fa-check"></i>Appliquer l’import</button><button class="btn btn-g" onclick="HI.d=null;paRender()">Annuler</button></div></section>`;
+  return h;
+}
+function phApply() {
+  const D = HI.d; if (!D) return; const snap = {}, keep = c => { if (!snap[c.id]) snap[c.id] = {id: c.id, c: {}, nan: c.nanceo === undefined ? null : JSON.parse(JSON.stringify(c.nanceo)), add: {}}; return snap[c.id]; };
+  const F = ['commissionPaid', 'commissionSalary', 'commissionEst', 'comPercu', 'comDu', 'comNote'], save0 = (c, t, a) => { const s = keep(c); if (a) { s.add[a.id] = s.add[a.id] || Object.fromEntries(F.map(k => [k, a[k]])); } else if (!('c0' in s)) { s.c0 = 1; F.forEach(k => s.c[k] = c[k]); } };
+  const est = sigDate => { const sal = addMonthYM(String(sigDate).slice(0, 7), 1); return [sal, addMonthYM(sal, 1)]; };
+  // 3 · conformes d'abord (les écarts reprennent la main ensuite)
+  if (HI.est) phConformes().forEach(r => { const {c, a} = comRef(r.key); if (!c) return; const t = a || c; save0(c, t, a); const [sal, pm] = est(r.date); t.commissionSalary = sal; t.commissionPaid = pm; t.commissionEst = true; });
+  // 1 · écarts
+  D.ec.filter(x => x.c && !x.non).forEach(x => {
+    const c = x.c, nanT = x.fin; let t = c, a = null;
+    if (nanT) { c.nanceo = c.nanceo || {on: true}; a = c.nanceo; t = a; keep(c); } else { const r = comRows().find(r0 => r0.c.id === c.id && !r0.a); if (!r) return; save0(c, c, null); }
+    t.comPercu = x.recu; t.comDu = x.att; t.comNote = x.expl;
+    if (!nanT && x.recu > 0 && !t.commissionPaid) { const [sal, pm] = est(c.signatureDate || isoDay(TODAY)); t.commissionSalary = sal; t.commissionPaid = pm; t.commissionEst = true; }
+    if (!nanT && x.recu === 0) { t.commissionPaid = ''; t.commissionSalary = ''; }
+    log(c, 'Écart de commission repris du fichier de pointage', `versé ${eur2(x.recu)} · attendu ${eur2(x.att)}`);
+  });
+  // 2 · financements
+  D.fi.filter(x => x.c).forEach(x => {
+    const c = x.c; keep(c); const n = c.nanceo = c.nanceo || {}, got = /re[çc]ue/i.test(x.sit) && !/non/i.test(x.sit);
+    Object.assign(n, {on: true, instReel: x.pv || n.instReel || '', montantFinance: x.fin, loueur: x.loueur, dossierFin: x.dos});
+    if (got && x.bul) { n.commissionSalary = x.bul; n.commissionPaid = addMonthYM(x.bul, 1); n.tauxFige = +settings.com.nanceo || 0.806; n.comPercu = x.recu; }
+    log(c, 'Financement repris du fichier de pointage', `${x.loueur} · ${eur2(x.com)}${got ? ' · reçu au bulletin ' + x.bul : ''}`);
+  });
+  D.pc.filter(x => x.c).forEach(x => { keep(x.c); log(x.c, 'Point à clarifier (litige commissions)', `${x.obj} · ${x.mt} € · ${x.q}`); });
+  HI.undo = {at: isoDay(TODAY), n: Object.keys(snap).length, snap: Object.values(snap)}; try { localStorage.setItem('ptk_hist_undo', JSON.stringify(HI.undo)); } catch (e) { }
+  HI.d = null; save(); toast(`Historique importé : ${HI.undo.n} fiches mises à jour`); paRender();
+}
+function phUndo() {
+  const u = HI.undo; if (!u) return;
+  u.snap.forEach(s => { const c = byId(s.id); if (!c) return; Object.keys(s.c).forEach(k => { if (s.c[k] === undefined) delete c[k]; else c[k] = s.c[k]; }); if (s.nan === null) delete c.nanceo; else c.nanceo = s.nan; (c.addons || []).forEach(a => { const p = s.add[a.id]; if (p) Object.keys(p).forEach(k => { if (p[k] === undefined) delete a[k]; else a[k] = p[k]; }); }); log(c, 'Import d’historique annulé'); });
+  HI.undo = null; try { localStorage.removeItem('ptk_hist_undo'); } catch (e) { } save(); toast('Import annulé'); paRender();
 }
 /* ----- Excel ----- */
 async function exXlsx() {
