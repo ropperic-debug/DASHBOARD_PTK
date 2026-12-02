@@ -1723,6 +1723,7 @@ body.lt .lt-qt span{display:none!important}body.lt .lt-qt{width:58px}
 <li><b>V4.17.1</b> : <b>Secteur plus lisible</b> : robots signés en petits points verts (l'icône du modèle apparaît en zoomant), numéros affichés seulement pour les départements du secteur, carte plus haute, et liste « Robots signés » sous la carte (clic = zoom sur la pharmacie).</li>
 <li><b>V4.17.2</b> : <b>correction d'affichage</b> : le cadre « Potentiel à signer » (accueil, Ventes) s'affichait en désordre, avec du texte superposé à gauche. Il est de nouveau normal.</li>
 <li><b>V4.17.3</b> : <b>sauts de page de la synthèse PDF</b> : « Votre offre chiffrée » tient maintenant sur la même page que l'en-tête de l'offre et les indicateurs clés quand il manque très peu de place (au lieu de passer sur la page suivante en laissant la moitié de la page vide). La page suivante est ainsi mieux remplie.</li>
+<li><b>Light 1.6.1</b> : Extractions : le choix de la pharmacie ne propose plus que les projets en cours (ni signées ni perdues), avec filtre par département, par étape et recherche par nom ; la liste reste vide tant qu’aucun filtre n’est choisi.</li>
 <li><b>Light 1.6.0</b> : <b>nouvel accueil</b> (tuiles arrondies, « À surveiller », « Réserves à lever », « Commissions à pointer » limitées aux 4 derniers mois, recherche de pharmacie) ; <b>synthèse des extractions</b> : nom et coordonnées de la pharmacie (adresse, CIP, groupement, LGO, titulaire) sur le PDF et l’Excel, pied de page personnalisé, <b>hit-parade</b> des références les plus vendues au choix (10, 15 ou 20) avec médailles.</li>
 <li><b>Light 1.5.0</b> : fiche d’un projet en cours : toutes les informations de l’officine (activité, temps de délivrance, déplacements, réception des commandes) sont regroupées dans un seul tableau compact sur deux colonnes, avec un interrupteur « pris en compte » par ligne ; ligne « compatibilité avec le robot » supprimée.</li>
 <li><b>Light 1.4.1</b> : fiches des projets en cours : retour du LGO, du nombre de postes, des dossiers par jour, des boîtes et du stock. Page Paie : l’écart d’arrondi (moins de 1 €) entre le total de la fiche et les dossiers cochés est corrigé automatiquement sur le dossier qui a déjà un écart.</li>
@@ -2596,7 +2597,7 @@ const lc1 = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 const addr = c => [c.rue, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 const depOf = c => { const cp = String(c.cp || '').trim(); if (/^\d{5}$/.test(cp)) return cp.slice(0, 2); const d = String(c.dep || '').trim().toUpperCase(); return /^(\d{2,3}|2[AB])$/.test(d) ? d.padStart(2, '0') : ''; };
 const enc = encodeURIComponent;
-const APP_VERSION = 'Light 1.6.0';
+const APP_VERSION = 'Light 1.6.1';
 const __boot = (() => { const g = k => { try { return localStorage.getItem(k); } catch { return null; } }; return {d: g('ptk_clients_v2'), s: g('ptk_user_settings'), v: g('ptk_app_version')}; })();
 const store = {
   load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -10894,6 +10895,21 @@ function exFile(inp) {
   inp.value = '';
 }
 function exCapOf(c) { const s = c && c.offre && c.offre.tech && c.offre.tech.capacite || ''; return parseInt(String(s).replace(/[\s  .]/g, '').match(/\d+/)?.[0] || '', 10) || 0; }
+const exOpenL = () => clients.filter(c => c.step !== 'Signé' && c.step !== 'Perdu');
+function exPickHtml() {
+  const I2 = exId();
+  if (EX.clientId) return `<label class="lbl">Pharmacie concernée</label><div class="rounded-xl p-3 text-[13px] flex flex-wrap items-start gap-2" style="background:#FFF7F1;border-left:4px solid #E8561A"><div><b>${esc(I2.nm)}</b> <span class="text-muted">· ces coordonnées figureront sur la synthèse (PDF et Excel)</span><div class="text-muted mt-0.5">${I2.l.map(esc).join('<br>')}</div></div><button class="btn ml-auto" onclick="EX.clientId=null;exRender()">Changer</button></div>`;
+  const L = exOpenL(), deps = [...new Set(L.map(ltDep).filter(Boolean))].sort(), steps = [...new Set(L.map(c => c.step))];
+  return `<label class="lbl">Pharmacie concernée <span class="font-normal text-muted">· projets en cours uniquement</span></label><div class="flex flex-wrap gap-2 items-center"><select id="ex-dep" class="inp !w-44" onchange="EX.dep=this.value;exList()"><option value="">Département</option>${deps.map(d => `<option value="${d}" ${EX.dep === d ? 'selected' : ''}>${d} (${L.filter(c => ltDep(c) === d).length})</option>`).join('')}</select><input id="ex-q" class="inp !w-full sm:!w-72" placeholder="Nom, ville…" value="${esc(EX.q2 || '')}" oninput="EX.q2=this.value;exList()">${steps.length > 1 ? `<span class="flex gap-1.5"><button class="lt-chip ${!EX.et ? 'on' : ''}" onclick="EX.et='';exPickRe()">Toutes les étapes</button>${steps.map(s => `<button class="lt-chip ${EX.et === s ? 'on' : ''}" onclick="EX.et='${esc(s)}';exPickRe()">${esc(s)}</button>`).join('')}</span>` : ''}</div><div id="ex-list" class="mt-2"></div>`;
+}
+function exPickRe() { const e = $('ex-pick'); if (e) { e.innerHTML = exPickHtml(); exList(); } }
+function exList() {
+  const el = $('ex-list'); if (!el) return; const q = norm(EX.q2 || ''), D = EX.dep || '';
+  if (!q && !D) { el.innerHTML = '<p class="text-muted text-[13px]">Choisissez un département ou tapez un nom pour voir les projets en cours.</p>'; return; }
+  let L = exOpenL().filter(c => (!D || ltDep(c) === D) && (!EX.et || c.step === EX.et)); if (q) L = L.filter(c => norm([c.pharma, c.ville, c.nom, c.cp].filter(Boolean).join(' ')).includes(q));
+  L.sort((a, b) => String(a.pharma).localeCompare(String(b.pharma), 'fr'));
+  el.innerHTML = L.length ? `<div class="rounded-xl border border-slate-200 divide-y divide-slate-100 max-h-72 overflow-y-auto">${L.slice(0, 40).map(c => `<button type="button" class="w-full text-left px-3 py-2 flex items-center gap-2 hover:bg-orange-50" onclick="exPick(${c.id})"><b>${esc(c.pharma)}</b><span class="text-muted text-[12.5px]">${esc(c.ville || '')}${c.cp ? ' · ' + esc(c.cp) : ''}</span><span class="ml-auto pill" style="background:#EEF2FF;color:#3730A3">${esc(c.step)}</span></button>`).join('')}</div>${L.length > 40 ? `<p class="text-muted text-[12.5px] mt-1">${L.length - 40} autres : affinez avec le département ou le nom.</p>` : ''}` : '<p class="text-muted text-[13px]">Aucun projet en cours ne correspond.</p>';
+}
 function exPick(id) { const c = byId(+id); EX.clientId = c ? c.id : null; EX.pharma = c ? c.pharma : EX.pharma; if (c) { const k = exCapOf(c); if (k) EX.cap = k; } exRender(); }
 const exSet = (k, v) => { EX[k] = k === 'cap' ? (+v || 0) : v; exRender(); };
 function exTog(cip) { if (EX.off.has(cip)) EX.off.delete(cip); else EX.off.add(cip); exRes(); }
@@ -10912,8 +10928,7 @@ function exRender() {
   const cl = ltOpen().sort((a, b) => String(a.pharma).localeCompare(String(b.pharma), 'fr')), cfg = exCfg(), I = EX.bdInfo;
   const head = `<div class="flex flex-col gap-4"><div class="flex flex-wrap items-center gap-3"><h1 class="text-[26px] font-extrabold tracking-tight">Extractions</h1><span class="text-muted">Stock EXPROD → synthèse des ventes et stocks</span></div>
   <section class="card p-4 flex flex-col gap-3"><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
-    <div class="lg:col-span-2"><label class="lbl" for="ex-cl">Pharmacie concernée</label><select id="ex-cl" class="inp" onchange="exPick(this.value)"><option value="">— choisir (ou saisir le nom ci-contre) —</option>${cl.map(c => `<option value="${c.id}" ${EX.clientId === c.id ? 'selected' : ''}>${esc(c.pharma)} · ${esc(c.ville || '')}</option>`).join('')}</select></div>
-    ${(I2 => EX.clientId && I2.l.length ? `<div class="lg:col-span-4 rounded-xl p-3 text-[13px]" style="background:#FFF7F1;border-left:4px solid #E8561A"><b>${esc(I2.nm)}</b> <span class="text-muted">· ces coordonnées figureront sur la synthèse (PDF et Excel)</span><div class="text-muted mt-0.5">${I2.l.map(esc).join('<br>')}</div></div>` : '')(exId())}
+    <div class="lg:col-span-4" id="ex-pick">${exPickHtml()}</div>
     <div><label class="lbl" for="ex-nm">Nom sur la synthèse</label><input id="ex-nm" class="inp" value="${esc(EX.pharma)}" onchange="exSet('pharma',this.value)"></div>
     <div><label class="lbl" for="ex-dt">Extraction du</label><input id="ex-dt" type="date" class="inp" value="${esc(EX.date)}" onchange="exSet('date',this.value);if(EX.items)exRender()"></div>
     <div><label class="lbl" for="ex-cap">Capacité du robot (boîtes)</label><input id="ex-cap" type="number" class="inp" value="${EX.cap || ''}" placeholder="auto depuis le devis" onchange="exSet('cap',this.value)"></div>
@@ -11174,6 +11189,7 @@ function ltQrBuild() {
 }
 function ltQrObs() { const box = $('f-det-box'); if (!box) return; new MutationObserver(() => { if (!$('lt-qr')) { try { ltQrBuild(); } catch (e) { console.error(e); } } }).observe(box, {childList: true}); }
 setTimeout(ltQrObs, 0);
+const _exR = exRender; exRender = function () { if (LT.exFor) { const c = byId(LT.exFor); LT.exFor = null; if (c) { EX.clientId = c.id; EX.pharma = c.pharma; const k = exCapOf(c); if (k) EX.cap = k; } } _exR(); exList(); };
 /* ----- Excel ----- */
 async function exXlsx() {
   if (!window.ExcelJS) return toast('Générateur Excel indisponible (connexion Internet requise au premier chargement).', true);
