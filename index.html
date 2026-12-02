@@ -1723,7 +1723,7 @@ body.lt .lt-qt span{display:none!important}body.lt .lt-qt{width:58px}
 <li><b>V4.17.1</b> : <b>Secteur plus lisible</b> : robots signés en petits points verts (l'icône du modèle apparaît en zoomant), numéros affichés seulement pour les départements du secteur, carte plus haute, et liste « Robots signés » sous la carte (clic = zoom sur la pharmacie).</li>
 <li><b>V4.17.2</b> : <b>correction d'affichage</b> : le cadre « Potentiel à signer » (accueil, Ventes) s'affichait en désordre, avec du texte superposé à gauche. Il est de nouveau normal.</li>
 <li><b>V4.17.3</b> : <b>sauts de page de la synthèse PDF</b> : « Votre offre chiffrée » tient maintenant sur la même page que l'en-tête de l'offre et les indicateurs clés quand il manque très peu de place (au lieu de passer sur la page suivante en laissant la moitié de la page vide). La page suivante est ainsi mieux remplie.</li>
-<li><b>Light 1.6.2</b> : Extractions : accepte aussi un fichier TXT ou PDF contenant des codes CIP et des quantités (analyse du stock seul) ; lecture du CSV plus tolérante ; la fenêtre de choix n’est plus filtrée.</li><li><b>Light 1.6.1</b> : Extractions : le choix de la pharmacie ne propose plus que les projets en cours (ni signées ni perdues), avec filtre par département, par étape et recherche par nom ; la liste reste vide tant qu’aucun filtre n’est choisi.</li>
+<li><b>Light 1.6.3</b> : Extractions : accepte aussi un fichier Excel (.xlsx), un TXT ou PDF contenant des codes CIP et des quantités (analyse du stock seul) ; lecture du CSV plus tolérante ; la fenêtre de choix n’est plus filtrée.</li><li><b>Light 1.6.2</b> : lecture plus tolérante du CSV EXPROD.</li><li><b>Light 1.6.1</b> : Extractions : le choix de la pharmacie ne propose plus que les projets en cours (ni signées ni perdues), avec filtre par département, par étape et recherche par nom ; la liste reste vide tant qu’aucun filtre n’est choisi.</li>
 <li><b>Light 1.6.0</b> : <b>nouvel accueil</b> (tuiles arrondies, « À surveiller », « Réserves à lever », « Commissions à pointer » limitées aux 4 derniers mois, recherche de pharmacie) ; <b>synthèse des extractions</b> : nom et coordonnées de la pharmacie (adresse, CIP, groupement, LGO, titulaire) sur le PDF et l’Excel, pied de page personnalisé, <b>hit-parade</b> des références les plus vendues au choix (10, 15 ou 20) avec médailles.</li>
 <li><b>Light 1.5.0</b> : fiche d’un projet en cours : toutes les informations de l’officine (activité, temps de délivrance, déplacements, réception des commandes) sont regroupées dans un seul tableau compact sur deux colonnes, avec un interrupteur « pris en compte » par ligne ; ligne « compatibilité avec le robot » supprimée.</li>
 <li><b>Light 1.4.1</b> : fiches des projets en cours : retour du LGO, du nombre de postes, des dossiers par jour, des boîtes et du stock. Page Paie : l’écart d’arrondi (moins de 1 €) entre le total de la fiche et les dossiers cochés est corrigé automatiquement sur le dossier qui a déjà un écart.</li>
@@ -2597,7 +2597,7 @@ const lc1 = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 const addr = c => [c.rue, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 const depOf = c => { const cp = String(c.cp || '').trim(); if (/^\d{5}$/.test(cp)) return cp.slice(0, 2); const d = String(c.dep || '').trim().toUpperCase(); return /^(\d{2,3}|2[AB])$/.test(d) ? d.padStart(2, '0') : ''; };
 const enc = encodeURIComponent;
-const APP_VERSION = 'Light 1.6.2';
+const APP_VERSION = 'Light 1.6.3';
 const __boot = (() => { const g = k => { try { return localStorage.getItem(k); } catch { return null; } }; return {d: g('ptk_clients_v2'), s: g('ptk_user_settings'), v: g('ptk_app_version')}; })();
 const store = {
   load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -10901,13 +10901,22 @@ function exLoose(text) {
   EX.nIgn = 0; EX.simple = true; return Object.values(m);
 }
 async function exAny(f) {
-  const buf = await f.arrayBuffer();
+  const buf = await f.arrayBuffer(), u8 = new Uint8Array(buf.slice(0, 4));
+  if (/\.xls[xm]?$/i.test(f.name) || (u8[0] === 0x50 && u8[1] === 0x4B)) {
+    if (/\.xls$/i.test(f.name)) throw new Error('Ancien format .xls : ouvrez-le dans Excel puis « Enregistrer sous » .xlsx ou .csv');
+    if (!window.ExcelJS) throw new Error('Lecture Excel indisponible (pas de connexion internet). Enregistrez le fichier en .csv.');
+    const wb = new ExcelJS.Workbook(); await wb.xlsx.load(buf); const ws = wb.worksheets[0]; if (!ws) throw new Error('Fichier Excel vide');
+    const cv = v => { if (v == null) return ''; if (v instanceof Date) return v.toISOString().slice(0, 10); if (typeof v === 'object') { if (v.richText) return v.richText.map(r => r.text).join(''); if ('result' in v) return cv(v.result); if (v.text != null) return String(v.text); return ''; } return String(v).replace(/[;\r\n]+/g, ' '); };
+    const L = []; let hd = null; ws.eachRow({includeEmpty: false}, row => { const a = []; for (let c = 1; c <= row.cellCount; c++) a.push(cv(row.getCell(c).value)); if (!hd && a.some(x => /^CODECIP$/i.test(x.trim()))) { hd = 1; let pre = '', k = 0; for (let c = 0; c < a.length; c++) { const x = a[c].trim().toUpperCase(); if (x === 'VENTE_13_DM') { pre = 'VTE_M_'; k = 13; a[c] = 'VENTE12DM'; continue; } if (x === 'ACHAT_13_DM') { pre = 'ACH_M_'; k = 13; continue; } if (pre && k >= 0 && (/^\d{4}-\d{2}-\d{2}$/.test(x) || /^\d+$/.test(x) || x === '')) { if (x !== '' || k >= 0) a[c] = pre + k; k--; if (k < 0) pre = ''; continue; } pre = ''; } } L.push(a.join(';')); });
+    EX.simple = false; const t = L.join('\n');
+    if (/CODECIP/i.test(t.slice(0, 20000)) && /VTE_M_1/i.test(t.slice(0, 20000))) return exParse(t); return exLoose(t);
+  }
   if (/\.pdf$/i.test(f.name) || String.fromCharCode(...new Uint8Array(buf.slice(0, 4))) === '%PDF') {
     const L = await pdfLines(buf, await loadPdfJs()); EX.simple = false;
     const t = L.join('\n'); if (/CODECIP/i.test(t) && /VTE_M_1/i.test(t)) return exParse(t); return exLoose(t);
   }
   const t = exDecode(buf); EX.simple = false;
-  if (/CODECIP/i.test(t.slice(0, 3000)) && /VTE_M_1/i.test(t.slice(0, 3000))) return exParse(t);
+  if (/CODECIP/i.test(t.slice(0, 20000)) && /VTE_M_1/i.test(t.slice(0, 20000))) return exParse(t);
   return exLoose(t);
 }
 function exFile(inp) {
@@ -10959,7 +10968,7 @@ function exRender() {
     <div><label class="lbl" for="ex-dt">Extraction du</label><input id="ex-dt" type="date" class="inp" value="${esc(EX.date)}" onchange="exSet('date',this.value);if(EX.items)exRender()"></div>
     <div><label class="lbl" for="ex-cap">Capacité du robot (boîtes)</label><input id="ex-cap" type="number" class="inp" value="${EX.cap || ''}" placeholder="auto depuis le devis" onchange="exSet('cap',this.value)"></div>
     <div><label class="lbl" for="ex-j">Jours d’ouverture / an</label><input id="ex-j" type="number" class="inp" value="${cfg.jours}" onchange="{const c=exCfg();c.jours=+this.value||303;exCfgSave(c);exRender()}"></div>
-    <div class="lg:col-span-2 flex flex-wrap gap-2"><label class="btn btn-p cursor-pointer"><i class="fas fa-file-csv"></i>Choisir un fichier (EXPROD .csv, TXT ou PDF de CIP)<input type="file" accept=".csv,.txt,.pdf,.tsv,text/*,application/pdf,*/*" class="hidden" onchange="exFile(this)"></label>${EX.items ? `<span class="text-[13px] text-muted self-center">${esc(EX.name)}</span>` : ''}</div></div>
+    <div class="lg:col-span-2 flex flex-wrap gap-2"><label class="btn btn-p cursor-pointer"><i class="fas fa-file-csv"></i>Choisir un fichier (EXPROD .csv/.xlsx, TXT ou PDF de CIP)<input type="file" accept=".csv,.txt,.pdf,.tsv,.xlsx,.xlsm,text/*,application/pdf,*/*" class="hidden" onchange="exFile(this)"></label>${EX.items ? `<span class="text-[13px] text-muted self-center">${esc(EX.name)}</span>` : ''}</div></div>
     <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex flex-wrap items-center gap-2 text-[13px]"><i class="fas fa-database text-slate-500"></i><span class="flex-1 min-w-[220px]">${I ? `Base BDPM du <b>${fmtD(I.date)}</b> · ${fN(I.n)} présentations${I.cpd ? '' : ' · sans conditions de prescription'}` : 'Base BDPM non chargée : le tri s’appuie seulement sur la TVA, les zones et les mots-clés.'}</span><button id="ex-bd-up" class="btn btn-g" onclick="exBdUpdate()"><i class="fas fa-rotate"></i>Mettre à jour</button><label class="btn btn-g cursor-pointer"><i class="fas fa-folder-open"></i>Charger les fichiers BDPM<input type="file" multiple class="hidden" onchange="exBdFiles(this)" accept=".txt"></label></div>
     <details class="text-[13px]"><summary class="cursor-pointer font-bold">Règles de tri (modifiables)</summary><div class="grid sm:grid-cols-2 gap-3 mt-3">${EX_FAM.map(([k, l]) => `<div><label class="lbl">${l} · mots de la zone</label><input class="inp" value="${esc(cfg.z[k])}" onchange="{const c=exCfg();c.z.${k}=this.value;exCfgSave(c);exReclass()}"></div>`).join('')}<div><label class="lbl">Mots de la désignation écartés</label><input class="inp" value="${esc(cfg.des)}" onchange="{const c=exCfg();c.des=this.value;exCfgSave(c);exReclass()}"></div><div><label class="lbl">Antidouleurs conservés (accès libre)</label><input class="inp" value="${esc(cfg.keep)}" onchange="{const c=exCfg();c.keep=this.value;exCfgSave(c);exReclass()}"></div><div><label class="lbl">Formes galéniques écartées (BDPM)</label><input class="inp" value="${esc(cfg.formes)}" onchange="{const c=exCfg();c.formes=this.value;exCfgSave(c);exReclass()}"></div><div><label class="lbl">Conditions de prescription écartées (BDPM)</label><input class="inp" value="${esc(cfg.cond)}" onchange="{const c=exCfg();c.cond=this.value;exCfgSave(c);exReclass()}"></div></div><p class="text-muted mt-2">Séparer les mots par une virgule. Aucune intelligence artificielle : règles fixes + base publique des médicaments.</p></details></section>`;
   el.innerHTML = head + `<div id="ex-body"></div></div>`; exBody();
