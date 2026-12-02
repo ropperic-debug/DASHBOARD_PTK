@@ -877,6 +877,23 @@ body.lt #f-sit-box,body.lt #f-type-box{padding:8px 10px!important;margin:0!impor
 body.lt #f-impl-box{display:none!important}
 body.lt .lt-wide{grid-template-columns:1fr!important}body.lt .lt-wide .lt-qa{justify-content:flex-start}body.lt .lt-qr-r{grid-template-columns:minmax(110px,1fr) auto 58px}
 body.lt .lt-qt span{display:none!important}body.lt .lt-qt{width:58px}
+.lt-tl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:900px){.lt-tl{grid-template-columns:1fr 1fr}}
+.lt-t2{background:#fff;border-radius:110px 110px 26px 26px;padding:24px 14px 18px;text-align:center;box-shadow:0 8px 24px -14px rgba(15,23,42,.35);cursor:pointer;transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column;align-items:center}.lt-t2:hover{transform:translateY(-3px);box-shadow:0 14px 28px -14px rgba(15,23,42,.45)}.lt-t2.srch{cursor:default}
+.lt-c2{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;margin-bottom:12px}
+.lt-t2 b{font-size:16px}.lt-t2>span{font-size:12.5px;color:#64748B;margin-top:3px}.lt-t2 em{font-style:normal;font-weight:800;font-size:13px;background:#F1F5F9;border-radius:99px;padding:4px 12px;margin-top:10px}
+.lt-hq{margin-top:10px;width:100%;border:1px solid #D7DEEA;border-radius:99px;padding:6px 12px;font-size:13px;background:#F8FAFD;text-align:center}
+.lt-pls{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;justify-content:center}.lt-pl{font-style:normal;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 9px}.lt-pl.r{background:#FDE8E8;color:#C62828}.lt-pl.a{background:#FEF0D5;color:#B45309}
+.lt-h2{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:12px}.lt-h2 i{width:8px;height:8px;border-radius:50%;background:#E8561A;display:inline-block}
+.lt-al{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.lt-ac{background:#fff;border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 16px -8px rgba(15,23,42,.25);border:1px solid #EEF1F6}
+.lt-an{width:52px;height:52px;border-radius:16px;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}.lt-ac.red .lt-an{background:#FDE8E8;color:#C62828}.lt-ac.amb .lt-an{background:#FEF0D5;color:#B45309}
+.lt-ac b{font-size:15px;display:block}.lt-ac span{font-size:12.5px;color:#64748B}.lt-go{margin-left:auto;background:#0F172A;color:#fff;border-radius:12px;padding:8px 14px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.lt-sc{background:#fff;border-radius:22px;padding:18px 20px;box-shadow:0 4px 16px -8px rgba(15,23,42,.2);border:1px solid #EEF1F6}
+.lt-rw{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #F1F4F9}.lt-rw:first-of-type{border-top:0}
+.lt-av{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}.lt-rw b{font-size:14.5px;display:block}.lt-d{color:#64748B;font-size:12.5px;display:block}
+.lt-amt{margin-left:auto;font-weight:800;font-size:15px;white-space:nowrap}.lt-chp{margin-left:auto;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:700}
+.lt-bt{border:1px solid #E2E8F0;border-radius:11px;padding:7px 13px;font-weight:700;font-size:12.5px;background:#fff;margin-left:10px;white-space:nowrap}.lt-bt:hover{background:#F8FAFC}
+.lt-old2{background:linear-gradient(90deg,#F1F5F9,#F8FAFC);border-radius:14px;padding:11px 15px;font-size:13px;color:#475569;margin-top:8px}.lt-old2 button{font-weight:700;color:#C2410C;margin-left:8px}
 </style>
 </head>
 <body class="min-h-screen font-sans antialiased">
@@ -1706,6 +1723,7 @@ body.lt .lt-qt span{display:none!important}body.lt .lt-qt{width:58px}
 <li><b>V4.17.1</b> : <b>Secteur plus lisible</b> : robots signés en petits points verts (l'icône du modèle apparaît en zoomant), numéros affichés seulement pour les départements du secteur, carte plus haute, et liste « Robots signés » sous la carte (clic = zoom sur la pharmacie).</li>
 <li><b>V4.17.2</b> : <b>correction d'affichage</b> : le cadre « Potentiel à signer » (accueil, Ventes) s'affichait en désordre, avec du texte superposé à gauche. Il est de nouveau normal.</li>
 <li><b>V4.17.3</b> : <b>sauts de page de la synthèse PDF</b> : « Votre offre chiffrée » tient maintenant sur la même page que l'en-tête de l'offre et les indicateurs clés quand il manque très peu de place (au lieu de passer sur la page suivante en laissant la moitié de la page vide). La page suivante est ainsi mieux remplie.</li>
+<li><b>Light 1.6.0</b> : <b>nouvel accueil</b> (tuiles arrondies, « À surveiller », « Réserves à lever », « Commissions à pointer » limitées aux 4 derniers mois, recherche de pharmacie) ; <b>synthèse des extractions</b> : nom et coordonnées de la pharmacie (adresse, CIP, groupement, LGO, titulaire) sur le PDF et l’Excel, pied de page personnalisé, <b>hit-parade</b> des références les plus vendues au choix (10, 15 ou 20) avec médailles.</li>
 <li><b>Light 1.5.0</b> : fiche d’un projet en cours : toutes les informations de l’officine (activité, temps de délivrance, déplacements, réception des commandes) sont regroupées dans un seul tableau compact sur deux colonnes, avec un interrupteur « pris en compte » par ligne ; ligne « compatibilité avec le robot » supprimée.</li>
 <li><b>Light 1.4.1</b> : fiches des projets en cours : retour du LGO, du nombre de postes, des dossiers par jour, des boîtes et du stock. Page Paie : l’écart d’arrondi (moins de 1 €) entre le total de la fiche et les dossiers cochés est corrigé automatiquement sur le dossier qui a déjà un écart.</li>
 <li><b>Light 1.4.0</b> : commission des ventes additionnelles calculée automatiquement (taux du palier du robot d’origine) : indicateur dans la fenêtre de création de l’add-on, sur la fiche, et colonne Taux dans la page Paie.</li>
@@ -2578,7 +2596,7 @@ const lc1 = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 const addr = c => [c.rue, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 const depOf = c => { const cp = String(c.cp || '').trim(); if (/^\d{5}$/.test(cp)) return cp.slice(0, 2); const d = String(c.dep || '').trim().toUpperCase(); return /^(\d{2,3}|2[AB])$/.test(d) ? d.padStart(2, '0') : ''; };
 const enc = encodeURIComponent;
-const APP_VERSION = 'Light 1.5.0';
+const APP_VERSION = 'Light 1.6.0';
 const __boot = (() => { const g = k => { try { return localStorage.getItem(k); } catch { return null; } }; return {d: g('ptk_clients_v2'), s: g('ptk_user_settings'), v: g('ptk_app_version')}; })();
 const store = {
   load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -10699,31 +10717,39 @@ const ltSig = () => clients.filter(c => c.step === 'Signé');
 const ltOpen = () => clients.filter(c => c.step !== 'Perdu');
 const ltDevisList = () => clients.filter(c => c.offre && c.step !== 'Perdu').sort((a, b) => String(b.offre.date || '').localeCompare(String(a.offre.date || '')));
 const ltTile = (k, ic, col, t, big, sub) => `<button type="button" class="lt-tile" onclick="ltGo('${k}')"><span class="lt-ico" style="background:${col}"><i class="fas ${ic}"></i></span><b class="lt-tt">${t}</b><span class="lt-big">${big}</span><span class="lt-sub">${sub}</span></button>`;
+function ltHq(e, el) { if (e.key === 'Enter') { LT.q = el.value; LT.dep = ''; ltGo('phie'); } }
+const ltBt = (k, c1, c2, ic, t, sub, em, extra) => `<div class="lt-t2 ${k === 'phie' ? 'srch' : ''}" ${k === 'phie' ? '' : `onclick="ltGo('${k}')"`}><div class="lt-c2" style="background:linear-gradient(135deg,${c1},${c2})"><i class="fas ${ic}"></i></div><b>${t}</b><span>${sub}</span>${em}${extra || ''}</div>`;
 function ltHome() {
-  const rows = comRows(), Y = new Date().getFullYear(), ry = rows.filter(r => r.y === Y);
-  const apt = rows.filter(r => r.statut === 'attente' && (!r.nan || r.phase === 'apointer'));
-  const nanV = rows.filter(r => r.nan && r.statut === 'attente' && r.phase !== 'apointer');
+  const rows = comRows(), Y = new Date().getFullYear(), ry = rows.filter(r => r.y === Y), curM = isoDay(TODAY).slice(0, 7), cut = addMonthYM(curM, -4) + '-01';
+  const apt0 = rows.filter(r => r.statut === 'attente' && (!r.nan || r.phase === 'apointer'));
+  const apt = apt0.filter(r => exigOf(r) >= cut), aptOld = apt0.length - apt.length;
   const res = ltSig().filter(c => c.hasReserves && !c.leveeDate);
   const dv = ltDevisList().filter(c => c.step !== 'Signé');
+  const ec = rows.filter(r => r.statut === 'paye' && !r.nan && (r.duSaisi || r.verseSaisi) && r.du - r.verse > 0.004);
+  const rt = rows.filter(r => r.statut === 'attente' && !r.nan && !(r.duSaisi || r.verseSaisi) && curM > addMonthYM(exigOf(r).slice(0, 7), 1) && exigOf(r) >= cut);
   const sum = (a, f) => Math.round(a.reduce((s, r) => s + (+f(r) || 0), 0));
   const paid = sum(ry.filter(r => r.statut === 'paye'), r => r.verse), wait = sum(ry.filter(r => r.statut === 'attente'), r => r.com), blk = sum(ry.filter(r => r.statut === 'bloque'), r => r.com), tot = paid + wait + blk;
   const nS = ry.filter(r => !r.a && r.f === 'SINTESI').length, nR = ry.filter(r => !r.a).length;
-  const it = [];
-  res.forEach(c => it.push(`<div class="lt-it"><span class="pill" style="background:#FDECEC;color:#9B1C1C"><i class="fas fa-lock"></i>Réserves</span><b>${esc(c.pharma)}</b><span class="text-muted text-[13px]">${c.levSent ? 'levée envoyée le ' + fmtD(c.levSent) : 'levée en attente'}</span><button class="btn btn-g ml-auto" onclick="openClient(${c.id})">Levée de réserves</button></div>`));
-  apt.forEach(r => it.push(`<div class="lt-it"><span class="pill" style="background:#FEF6E4;color:#6B4607"><i class="fas fa-coins"></i>À pointer</span><b>${esc(r.c.pharma)}</b><span class="text-muted text-[13px]">${r.nan ? 'financement NANCEO' : 'robot'} · ${eur2(r.com)}</span><button class="btn btn-g ml-auto" onclick="openClient(${r.c.id})">Ouvrir</button></div>`));
-  nanV.forEach(r => it.push(`<div class="lt-it"><span class="pill" style="background:#CFFAFE;color:#155E75"><i class="fas fa-handshake"></i>NANCEO</span><b>${esc(r.c.pharma)}</b><span class="text-muted text-[13px]">${r.inst ? 'installation le ' + fmtD(r.inst) : 'date d’installation à renseigner'} · ${eur2(r.com)}</span><button class="btn btn-g ml-auto" onclick="openClient(${r.c.id})">Ouvrir</button></div>`));
-  { const ec = rows.filter(r => r.statut === 'paye' && !r.nan && (r.duSaisi || r.verseSaisi) && r.du - r.verse > 0.004); if (ec.length) it.unshift(`<div class="lt-it"><span class="pill" style="background:#FDECEC;color:#9B1C1C"><i class="fas fa-triangle-exclamation"></i>Écarts</span><b>${ec.length} commission${ec.length > 1 ? 's' : ''} mal payée${ec.length > 1 ? 's' : ''}</b><span class="text-muted text-[13px]">− ${eur2(ec.reduce((s, r) => s + r.du - r.verse, 0))} par rapport au contrat</span><button class="btn btn-g ml-auto" onclick="ltGo('paie')">Voir</button></div>`);
-    const rt = rows.filter(r => r.statut === 'attente' && !r.nan && !(r.duSaisi || r.verseSaisi) && isoDay(TODAY).slice(0, 7) > addMonthYM(exigOf(r).slice(0, 7), 1) && exigOf(r) >= addMonthYM(isoDay(TODAY).slice(0, 7), -4) + '-01'); if (rt.length) it.push(`<div class="lt-it"><span class="pill" style="background:#FEF6E4;color:#6B4607"><i class="fas fa-clock"></i>En retard</span><b>${rt.length} commission${rt.length > 1 ? 's' : ''} non payée${rt.length > 1 ? 's' : ''}</b><span class="text-muted text-[13px]">exigible${rt.length > 1 ? 's' : ''} depuis plus d’un mois</span><button class="btn btn-g ml-auto" onclick="ltGo('paie')">Voir</button></div>`); }
+  const ecT = ec.reduce((s, r) => s + r.du - r.verse, 0);
+  const pl = (n, s, p) => n + ' ' + (n > 1 ? p : s);
+  const alert = (cls, n, t, d) => `<div class="lt-ac ${cls}"><div class="lt-an">${n}</div><div><b>${t}</b><span>${d}</span></div><button class="lt-go" onclick="ltGo('paie')">Voir le détail</button></div>`;
+  const alerts = (ec.length ? alert('red', ec.length, pl(ec.length, 'commission en écart', 'commissions en écart'), '− ' + eur2(ecT) + ' par rapport au contrat') : '') + (rt.length ? alert('amb', rt.length, pl(rt.length, 'commission en retard de paiement', 'commissions en retard de paiement'), 'exigible depuis plus d’un mois') : '');
+  const rrow = (ic, bg, t, d, chip, chipC, btn) => `<div class="lt-rw"><div class="lt-av" style="background:${bg}">${ic}</div><div class="min-w-0"><b>${t}</b><span class="lt-d">${d}</span></div>${chip ? `<span class="lt-chp" style="background:${chipC[0]};color:${chipC[1]}">${chip}</span>` : ''}${btn}</div>`;
+  const resH = res.map(c => rrow(c.levSent ? '✉️' : '🔒', c.levSent ? '#FEF0D5' : '#FDE8E8', esc(c.pharma), c.levSent ? 'levée envoyée le ' + fmtD(c.levSent) : 'en attente de la levée du client', c.levSent ? 'Envoyée' : 'En attente', c.levSent ? ['#FEF0D5', '#B45309'] : ['#FDE8E8', '#C62828'], `<button class="lt-bt" onclick="openClient(${c.id})">Levée de réserves</button>`)).join('');
+  const aptH = apt.map(r => rrow(r.nan ? '🏦' : '🤖', r.nan ? '#E0F2FE' : '#E6F6EE', esc(r.c.pharma), r.nan ? 'Financement NANCEO · installé' + (r.inst ? ' le ' + fmtD(r.inst) : '') : 'Robot · ' + (r.c.hasReserves && r.c.leveeDate ? 'levée de réserve le ' + fmtD(String(r.c.leveeDate).slice(0, 10)) : 'signé le ' + fmtD(r.date)), '', null, `<span class="lt-amt">${eur2(r.com)}</span><button class="lt-bt" onclick="openClient(${r.c.id})">Ouvrir</button>`)).join('');
+  const hq = `<input id="lt-hq" class="lt-hq" placeholder="Nom, ville, CIP…" onkeydown="ltHq(event,this)" aria-label="Rechercher une pharmacie">`;
+  const com2 = (ec.length ? `<i class="lt-pl r">${pl(ec.length, 'écart', 'écarts')}</i>` : '') + (rt.length ? `<i class="lt-pl a">${pl(rt.length, 'retard', 'retards')}</i>` : '');
   $('view-light').innerHTML = `<div class="flex flex-col gap-5">
-    <div><h1 class="text-[28px] font-extrabold tracking-tight">Bonjour ${esc(settings.prenom || '')}</h1><p class="text-muted text-[14px] mt-1">${new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})} · version Light : pharmacies, commissions, devis, extractions</p></div>
-    <div class="lt-tiles">${ltTile('phie', 'fa-prescription-bottle-medical', '#2F5BD8', 'Pharmacies', ltOpen().length, 'Coordonnées, dossier, levée de réserves')}${ltTile('com', 'fa-coins', '#0E7A4A', 'Commissions', apt.length ? apt.length + ' à pointer' : 'À jour', 'Pointage mensuel, NANCEO, écarts')}${ltTile('devis', 'fa-file-lines', '#E8561A', 'Devis', dv.length ? dv.length + ' en cours' : 'Nouveau', 'Créer et générer le PDF du devis')}${ltTile('ext', 'fa-file-export', '#7C3AED', 'Extractions', 'Excel · PDF', 'Synthèse des ventes et stocks')}</div>
-    <div class="grid lg:grid-cols-[1.25fr_1fr] gap-5">
-      <section class="card p-5"><h2 class="h2 mb-3"><i class="fas fa-bell text-orange-600 mr-2"></i>À traiter</h2>${it.length ? `<div class="flex flex-col">${it.join('')}</div>` : '<p class="text-muted text-[14px] py-4"><i class="fas fa-circle-check text-emerald-600 mr-1.5"></i>Rien à traiter pour le moment.</p>'}</section>
-      <section class="card p-5"><h2 class="h2 mb-2"><i class="fas fa-chart-column text-emerald-700 mr-2"></i>Mes commissions ${Y}</h2>
-        <div class="text-[34px] font-extrabold text-emerald-800 tabular-nums">${eur(tot)}</div><p class="text-muted text-[13px]">calculées · ${nR} robot${nR > 1 ? 's' : ''} signé${nR > 1 ? 's' : ''}${nS ? ' dont ' + nS + ' SINTESI' : ''}</p>
-        <div class="h-2.5 rounded-full bg-slate-200 mt-3 overflow-hidden"><div class="h-full bg-emerald-600" style="width:${tot ? Math.round(paid / tot * 100) : 0}%"></div></div>
-        <div class="flex flex-wrap gap-2 mt-3 text-[13px] font-bold"><span class="pill" style="background:#E8F5EE;color:#14603F">Pointées ${eur(paid)}</span><span class="pill" style="background:#FEF6E4;color:#6B4607">À pointer ${eur(wait)}</span><span class="pill" style="background:#FDECEC;color:#9B1C1C">Bloquées ${eur(blk)}</span></div></section>
-    </div></div>`;
+    <div><h1 class="text-[28px] font-extrabold tracking-tight">Bonjour ${esc(settings.prenom || '')} 👋</h1><p class="text-muted text-[14px] mt-1">${new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})} · voici ce qui demande votre attention</p></div>
+    <div class="lt-tl">${ltBt('phie', '#4F7BFF', '#2B4FD1', 'fa-magnifying-glass', 'Pharmacies', 'Rechercher une officine', '', hq)}${ltBt('paie', '#19B97A', '#0B7A52', 'fa-circle-check', 'Commissions', com2 ? '' : 'Tout est à jour', `<em>${apt.length} à pointer</em>`, com2 ? `<div class="lt-pls">${com2}</div>` : '')}${ltBt('devis', '#FF8A4C', '#E8561A', 'fa-file-lines', 'Devis', 'Créer et envoyer', `<em>${dv.length ? dv.length + ' en cours' : 'Nouveau devis'}</em>`)}${ltBt('ext', '#9A6BFF', '#6A3FD8', 'fa-chart-column', 'Extractions', 'Stock → synthèse', '<em>Déposer un fichier</em>')}</div>
+    ${alerts ? `<section><h2 class="lt-h2"><i></i>À surveiller</h2><div class="lt-al">${alerts}</div></section>` : ''}
+    ${res.length ? `<section class="lt-sc"><h2 class="lt-h2"><i></i>Réserves à lever</h2>${resH}</section>` : ''}
+    <section class="lt-sc"><h2 class="lt-h2"><i></i>Commissions à pointer</h2>${aptH || '<p class="text-muted text-[14px] py-3"><i class="fas fa-circle-check text-emerald-600 mr-1.5"></i>Rien à pointer pour le moment.</p>'}${aptOld ? `<div class="lt-old2">🗂 ${pl(aptOld, 'commission plus ancienne est rangée', 'commissions plus anciennes sont rangées')} dans <b>Paie</b>. <button onclick="ltGo('paie')">Les consulter →</button></div>` : ''}</section>
+    <section class="card p-5"><h2 class="h2 mb-2"><i class="fas fa-chart-column text-emerald-700 mr-2"></i>Mes commissions ${Y}</h2>
+      <div class="text-[34px] font-extrabold text-emerald-800 tabular-nums">${eur(tot)}</div><p class="text-muted text-[13px]">calculées · ${nR} robot${nR > 1 ? 's' : ''} signé${nR > 1 ? 's' : ''}${nS ? ' dont ' + nS + ' SINTESI' : ''}</p>
+      <div class="h-2.5 rounded-full bg-slate-200 mt-3 overflow-hidden"><div class="h-full bg-emerald-600" style="width:${tot ? Math.round(paid / tot * 100) : 0}%"></div></div>
+      <div class="flex flex-wrap gap-2 mt-3 text-[13px] font-bold"><span class="pill" style="background:#E8F5EE;color:#14603F">Pointées ${eur(paid)}</span><span class="pill" style="background:#FEF6E4;color:#6B4607">À pointer ${eur(wait)}</span><span class="pill" style="background:#FDECEC;color:#9B1C1C">Sous réserve ${eur(blk)}</span></div></section>
+    </div>`;
 }
 const ltDep = c => { const m = String(c.cp || '').match(/^(\d{2})/); return m ? m[1] : ''; };
 function ltPhie() {
@@ -10887,6 +10913,7 @@ function exRender() {
   const head = `<div class="flex flex-col gap-4"><div class="flex flex-wrap items-center gap-3"><h1 class="text-[26px] font-extrabold tracking-tight">Extractions</h1><span class="text-muted">Stock EXPROD → synthèse des ventes et stocks</span></div>
   <section class="card p-4 flex flex-col gap-3"><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
     <div class="lg:col-span-2"><label class="lbl" for="ex-cl">Pharmacie concernée</label><select id="ex-cl" class="inp" onchange="exPick(this.value)"><option value="">— choisir (ou saisir le nom ci-contre) —</option>${cl.map(c => `<option value="${c.id}" ${EX.clientId === c.id ? 'selected' : ''}>${esc(c.pharma)} · ${esc(c.ville || '')}</option>`).join('')}</select></div>
+    ${(I2 => EX.clientId && I2.l.length ? `<div class="lg:col-span-4 rounded-xl p-3 text-[13px]" style="background:#FFF7F1;border-left:4px solid #E8561A"><b>${esc(I2.nm)}</b> <span class="text-muted">· ces coordonnées figureront sur la synthèse (PDF et Excel)</span><div class="text-muted mt-0.5">${I2.l.map(esc).join('<br>')}</div></div>` : '')(exId())}
     <div><label class="lbl" for="ex-nm">Nom sur la synthèse</label><input id="ex-nm" class="inp" value="${esc(EX.pharma)}" onchange="exSet('pharma',this.value)"></div>
     <div><label class="lbl" for="ex-dt">Extraction du</label><input id="ex-dt" type="date" class="inp" value="${esc(EX.date)}" onchange="exSet('date',this.value);if(EX.items)exRender()"></div>
     <div><label class="lbl" for="ex-cap">Capacité du robot (boîtes)</label><input id="ex-cap" type="number" class="inp" value="${EX.cap || ''}" placeholder="auto depuis le devis" onchange="exSet('cap',this.value)"></div>
@@ -10901,7 +10928,7 @@ function exBody() {
   const b = $('ex-body'); if (!b) return;
   if (!EX.items) { b.innerHTML = `<section class="card p-8 text-center text-muted"><i class="fas fa-file-export text-3xl text-violet-600 mb-2"></i><p class="font-bold text-ink">Choisissez une extraction EXPROD pour commencer.</p><p class="text-[13px] mt-1">Le tri retient les médicaments remboursables (TVA 2,10 %), puis écarte stupéfiants, réfrigérés, orthopédie, accès libre et substituts nicotiniques.</p></section>`; return; }
   const chk = EX.items.filter(i => i.check).length, tabs = [['syn', 'Synthèse'], ['in', 'Références dans le robot'], ['out', 'Hors robot'], ...(chk ? [['chk', 'À vérifier (' + chk + ')']] : [])];
-  b.innerHTML = `<div class="flex flex-wrap gap-2 mb-3">${tabs.map(([k, l]) => `<button class="lt-chip ${EX.tab === k ? 'on' : ''}" onclick="EX.tab='${k}';exBody()">${l}</button>`).join('')}<span class="ml-auto flex gap-2"><button class="btn btn-g" onclick="exXlsx()"><i class="fas fa-file-excel text-emerald-700"></i>Excel</button><button class="btn btn-p" onclick="exPdf()"><i class="fas fa-file-pdf"></i>PDF synthèse</button></span></div><div id="ex-res"></div>`; exRes();
+  b.innerHTML = `<div class="flex flex-wrap gap-2 mb-3">${tabs.map(([k, l]) => `<button class="lt-chip ${EX.tab === k ? 'on' : ''}" onclick="EX.tab='${k}';exBody()">${l}</button>`).join('')}<span class="flex items-center gap-1.5 text-[12.5px] text-muted ml-2">Hit-parade :${[10, 15, 20].map(n => `<button class="lt-chip ${(EX.hit || 10) === n ? 'on' : ''}" onclick="EX.hit=${n};exBody()">${n}</button>`).join('')}</span><span class="ml-auto flex gap-2"><button class="btn btn-g" onclick="exXlsx()"><i class="fas fa-file-excel text-emerald-700"></i>Excel</button><button class="btn btn-p" onclick="exPdf()"><i class="fas fa-file-pdf"></i>PDF synthèse</button></span></div><div id="ex-res"></div>`; exRes();
 }
 function exRes() {
   const r = $('ex-res'); if (!r) return; const C = exCalc();
@@ -11152,12 +11179,12 @@ async function exXlsx() {
   if (!window.ExcelJS) return toast('Générateur Excel indisponible (connexion Internet requise au premier chargement).', true);
   const C = exCalc(), L = exMonths(), wb = new ExcelJS.Workbook(), OR = 'FFE8561A', hd = ws => { const r = ws.getRow(1); r.font = {bold: true, color: {argb: 'FFFFFFFF'}}; r.fill = {type: 'pattern', pattern: 'solid', fgColor: {argb: OR}}; ws.views = [{state: 'frozen', ySplit: 1}]; };
   const s1 = wb.addWorksheet('Synthèse'); s1.columns = [{width: 34}, {width: 18}, {width: 18}, {width: 18}];
-  s1.addRow(['Synthèse des ventes et stocks · ' + (EX.pharma || '')]).font = {bold: true, size: 14, color: {argb: OR}};
+  s1.addRow(['Synthèse des ventes et stocks · ' + (EX.pharma || '')]).font = {bold: true, size: 14, color: {argb: OR}}; exId().l.forEach(x => s1.addRow([x]));
   s1.addRow(['Extraction du ' + fmtD(EX.date) + ' · période ' + L[0].full + ' à ' + L[11].full]); s1.addRow([]);
   [['Boîtes vendues sur 12 mois', Math.round(C.tot)], ['Moyenne par jour (' + C.jours + ' jours)', Math.round(C.perDay * 10) / 10], ['Références dans le robot', C.refs], ['Références = 80 % des ventes', C.n80], ['Stock à loger (boîtes)', Math.round(C.stock)], ['Couverture (jours)', Math.round(C.cov)], ...(C.cap ? [['Capacité du robot (boîtes)', C.cap], ['Remplissage du robot', Math.round(C.fill * 100) + ' %']] : [])].forEach(r => s1.addRow(r));
   s1.addRow([]); const mh = s1.addRow(['Mois', 'Boîtes', 'Boîtes / jour', 'Écart vs moyenne']); mh.font = {bold: true}; const dm = C.jours / 12;
   C.mo.forEach((v, i) => s1.addRow([L[i].full, Math.round(v), Math.round(v / dm * 10) / 10, C.avg ? Math.round((v / C.avg - 1) * 100) + ' %' : '']));
-  s1.addRow([]); const th = s1.addRow(['Top 10 des références', 'Boîtes / an', '% des ventes', 'Cumul']); th.font = {bold: true}; let cum = 0; C.sorted.slice(0, 10).forEach(i => { cum += i.v12; s1.addRow([i.des, Math.round(i.v12), C.tot ? Math.round(i.v12 / C.tot * 1000) / 10 + ' %' : '', C.tot ? Math.round(cum / C.tot * 1000) / 10 + ' %' : '']); });
+  s1.addRow([]); const th = s1.addRow(['Hit-parade : les ' + (EX.hit || 10) + ' références les plus vendues', 'Boîtes / an', '% des ventes', 'Cumul']); th.font = {bold: true}; let cum = 0; C.sorted.slice(0, EX.hit || 10).forEach(i => { cum += i.v12; s1.addRow([i.des, Math.round(i.v12), C.tot ? Math.round(i.v12 / C.tot * 1000) / 10 + ' %' : '', C.tot ? Math.round(cum / C.tot * 1000) / 10 + ' %' : '']); });
   const s2 = wb.addWorksheet('Références dans le robot'); s2.columns = [{header: 'CIP', width: 16}, {header: 'Désignation', width: 46}, {header: 'Forme', width: 28}, {header: 'Ventes 12 mois', width: 15}, {header: 'Ventes / mois', width: 14}, {header: 'Stock', width: 10}, {header: 'Couverture (jours)', width: 18}]; hd(s2);
   C.sorted.forEach(i => s2.addRow([i.cip, i.des, i.forme, Math.round(i.v12), Math.round(i.v12 / 12 * 10) / 10, Math.round(i.stock), i.v12 > 0 ? Math.round(i.stock / (i.v12 / C.jours)) : '']));
   const s3 = wb.addWorksheet('Hors robot'); s3.columns = [{header: 'CIP', width: 16}, {header: 'Désignation', width: 46}, {header: 'Ventes 12 mois', width: 15}, {header: 'Stock', width: 10}, {header: 'Motif', width: 46}]; hd(s3);
@@ -11166,6 +11193,13 @@ async function exXlsx() {
 }
 /* ----- trace dans la fiche (champ ajouté, rien n'est modifié) ----- */
 function exTrace(C) { const c = EX.clientId && byId(EX.clientId); if (!c) return; c.extraction = {at: isoDay(TODAY), date: EX.date, refs: C.refs, boites: Math.round(C.tot), parJour: Math.round(C.perDay * 10) / 10, stock: Math.round(C.stock)}; try { log(c, 'Extraction EXPROD traitée', `${C.refs} réf. · ${fN(C.tot)} boîtes / 12 mois`); } catch (e) { } save(); }
+/* ----- identité de la pharmacie (fiche) ----- */
+function exId() {
+  const c = EX.clientId && byId(EX.clientId), nm = EX.pharma || 'Pharmacie'; if (!c) return {nm, l: []};
+  const lgo = c.lgo === 'Autre' ? c.lgoAutre : c.lgo, tit = [c.genre, c.prenom, c.nom].filter(Boolean).join(' ');
+  return {nm, l: [[c.rue, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(' · '), [c.cip ? 'CIP ' + c.cip : '', c.groupement, lgo ? 'LGO ' + lgo : ''].filter(Boolean).join(' · '), [tit ? tit + ', titulaire' : '', c.telPort || c.telFixe].filter(Boolean).join(' · ')].filter(Boolean)};
+}
+function exHit(n) { EX.hit = n; exRender(); }
 /* ----- PDF : synthèse en 3 pages ----- */
 function exPdf() {
   if (!window.jspdf) return toast('Générateur PDF indisponible (connexion Internet requise au premier chargement).', true);
@@ -11174,15 +11208,17 @@ function exPdf() {
   const nm = EX.pharma || 'Pharmacie', dt = fmtD(EX.date), per = Lm[0].full + ' à ' + Lm[11].full;
   const fit = (img, x, y, w, h) => { try { const p = doc.getImageProperties(img), r = Math.min(w / p.width, h / p.height), ww = p.width * r, hh = p.height * r; doc.addImage(img, p.fileType || 'JPEG', x + (w - ww) / 2, y + (h - hh) / 2, ww, hh); } catch (e) { } };
   const head = () => { try { doc.addImage(settings.logo || LOGO_PTK, 'PNG', M, 10, 46, 15.7); } catch (e) { } ft(8, 'normal', GR); t(nm + '  ·  Extraction du ' + dt, W - M, 18, {align: 'right'}); doc.setDrawColor(...OR); doc.setLineWidth(.6); doc.line(M, 28, W - M, 28); };
-  const foot = n => { doc.setDrawColor(...LN); doc.setLineWidth(.2); doc.line(M, 284, W - M, 284); ft(7, 'normal', GR); t(PTK_ADDR, M, 288.5); t('Synthèse des ventes et stocks  ·  Page ' + n + ' / 3', W - M, 292, {align: 'right'}); t('Automation Technologies', M, 292); };
+  const foot = n => { doc.setDrawColor(...LN); doc.setLineWidth(.2); doc.line(M, 284, W - M, 284); ft(7, 'normal', GR); t(PTK_ADDR, M, 288.5); t(nm + '  ·  Synthèse des ventes et stocks  ·  Page ' + n + ' / 3', W - M, 292, {align: 'right'}); t('Établie par ' + [settings.prenom, settings.nom].filter(Boolean).join(' ') + '  ·  Pharmathek France', M, 292); };
   const sec = (n, s, y) => { doc.setFillColor(...OR); doc.circle(M + 3.2, y - 1.4, 3.2, 'F'); ft(8.5, 'bold', [255, 255, 255]); t(String(n), M + 3.2, y + .2, {align: 'center'}); ft(12.5, 'bold', DK); t(s, M + 9, y); return y + 6; };
   const kpi = (x, y, w, h, l, v, s, hi) => { doc.setFillColor(...(hi ? OR : [244, 245, 247])); doc.roundedRect(x, y, w, h, 1.6, 1.6, 'F'); ft(6.8, 'bold', hi ? [255, 255, 255] : GR); t(l.toUpperCase(), x + 4, y + 6, {charSpace: .4}); ft(17, 'bold', hi ? [255, 255, 255] : DK); t(v, x + 4, y + 15); ft(7, 'normal', hi ? [255, 230, 215] : GR); t(s, x + 4, y + 20.5); };
   /* page 1 */
   try { doc.addImage(settings.logo || LOGO_PTK, 'PNG', M, 12, 56, 19); } catch (e) { }
   ft(8, 'bold', OR); doc.text('SYNTHESE DES VENTES ET STOCKS', M, 42, {charSpace: 1.2}); ft(24, 'bold', DK); t('Synthèse des ventes et stocks', M, 52); doc.setFillColor(...OR); doc.rect(M, 55, 24, 1.1, 'F'); ft(10.5, 'normal', GR); t('Analyse de vos ventes de médicaments remboursables et du stock à loger dans le robot', M, 63);
-  doc.setFillColor(244, 245, 247); doc.rect(M, 68, CW, 48, 'F'); fit(ROBOT_COVER, M, 68, CW, 48);
-  const idc = [['Pharmacie', nm], ['Extraction du', dt], ['Période analysée', per], ['Ouverture', C.jours + ' jours / an']]; doc.setFillColor(...LO); doc.rect(M, 120, CW, 15, 'F'); doc.setFillColor(...OR); doc.rect(M, 120, 1.1, 15, 'F');
-  idc.forEach(([a, b], i) => { const x = M + 6 + i * 45; ft(6.8, 'bold', GR); t(a.toUpperCase(), x, 126.5); ft(i === 0 ? 8.8 : 9.2, 'bold', DK); t(b, x, 131.8, {maxWidth: 42}); });
+  doc.setFillColor(244, 245, 247); doc.rect(M, 68, CW, 40, 'F'); fit(ROBOT_COVER, M, 68, CW, 40);
+  const ID = exId(), rx = M + 112; doc.setFillColor(...LO); doc.rect(M, 112, CW, 28, 'F'); doc.setFillColor(...OR); doc.rect(M, 112, 1.1, 28, 'F');
+  ft(6.6, 'bold', GR); t('PHARMACIE CONCERNÉE', M + 6, 117.5, {charSpace: .3}); ft(13, 'bold', DK); t(nm, M + 6, 124, {maxWidth: 104}); ft(7.6, 'normal', GR); ID.l.slice(0, 3).forEach((s, k) => t(doc.splitTextToSize(pdfTxt(s), 100)[0], M + 6, 129 + k * 3.7));
+  doc.setDrawColor(...LN); doc.setLineWidth(.2); doc.line(rx - 4, 115, rx - 4, 137);
+  [['Extraction du', dt], ['Période analysée', per], ['Ouverture', C.jours + ' jours / an']].forEach(([a, b], k) => { ft(6.4, 'bold', GR); t(a.toUpperCase(), rx, 118 + k * 8.4); ft(8.6, 'bold', DK); t(b, rx, 122.2 + k * 8.4, {maxWidth: 60}); });
   let y = sec(1, 'Chiffres clés', 146); const kw = (CW - 9) / 4; kpi(M, y, kw, 23, 'Boîtes / 12 mois', fN(C.tot), 'ventes remboursables'); kpi(M + kw + 3, y, kw, 23, 'Références', fN(C.refs), 'dans le robot'); kpi(M + 2 * (kw + 3), y, kw, 23, 'Stock à loger', fN(C.stock), 'boîtes'); kpi(M + 3 * (kw + 3), y, kw, 23, 'Moyenne / jour', fN1(C.perDay), 'boîtes', true);
   y = sec(2, 'Évolution mensuelle des ventes', 184);
   { const x0 = M + 4, x1 = W - M - 4, y0 = y + 4, y1 = y + 46, mx = Math.max(C.mx, 1) * 1.12, X = i => x0 + (x1 - x0) * i / 11, Y = v => y1 - (y1 - y0) * v / mx;
@@ -11203,8 +11239,8 @@ function exPdf() {
   if (C.cap) { ft(9.5, 'bold', DK); t('Remplissage estimé du robot : ' + fN(C.stock) + ' / ' + fN(C.cap) + ' boîtes (' + Math.round(C.fill * 100) + ' %)', M, y); doc.setFillColor(...LN); doc.rect(M, y + 3, CW, 4, 'F'); doc.setFillColor(...OR); doc.rect(M, y + 3, CW * Math.min(1, C.fill), 4, 'F'); y += 12; }
   foot(2);
   /* page 3 */
-  doc.addPage(); head(); y = sec(6, 'Top 10 des références', 40); doc.setFillColor(...OR); doc.rect(M, y, CW, 7, 'F'); ft(7.5, 'bold', [255, 255, 255]); t('#', M + 3, y + 4.8); t('DÉSIGNATION', M + 11, y + 4.8); t('BOÎTES / AN', M + 128, y + 4.8, {align: 'right'}); t('% VENTES', M + 152, y + 4.8, {align: 'right'}); t('CUMUL', M + CW - 3, y + 4.8, {align: 'right'}); y += 7; let cum = 0;
-  C.sorted.slice(0, 10).forEach((i, k) => { cum += i.v12; if (k % 2) { doc.setFillColor(250, 250, 251); doc.rect(M, y, CW, 7.6, 'F'); } ft(8.8, 'bold', OR); t(String(k + 1), M + 3, y + 5.2); ft(8.8, 'normal', DK); t(i.des.length > 52 ? i.des.slice(0, 51) + '...' : i.des, M + 11, y + 5.2); ft(8.8, 'bold', DK); t(fN(i.v12), M + 128, y + 5.2, {align: 'right'}); ft(8.8, 'normal', DK); t(C.tot ? fN1(i.v12 / C.tot * 100) + ' %' : '', M + 152, y + 5.2, {align: 'right'}); t(C.tot ? fN1(cum / C.tot * 100) + ' %' : '', M + CW - 3, y + 5.2, {align: 'right'}); y += 7.6; });
+  const HN = EX.hit || 10, RH = HN <= 10 ? 7.6 : HN <= 15 ? 6.5 : 5.4; doc.addPage(); head(); y = sec(6, 'Hit-parade : les ' + HN + ' références les plus vendues', 40); doc.setFillColor(...OR); doc.rect(M, y, CW, 7, 'F'); ft(7.5, 'bold', [255, 255, 255]); t('#', M + 3, y + 4.8); t('DÉSIGNATION', M + 11, y + 4.8); t('BOÎTES / AN', M + 128, y + 4.8, {align: 'right'}); t('% VENTES', M + 152, y + 4.8, {align: 'right'}); t('CUMUL', M + CW - 3, y + 4.8, {align: 'right'}); y += 7; let cum = 0;
+  C.sorted.slice(0, HN).forEach((i, k) => { cum += i.v12; const yy = y - 7.6 + RH + 0; if (k % 2) { doc.setFillColor(250, 250, 251); doc.rect(M, y, CW, RH, 'F'); } if (k < 3) { doc.setFillColor(...[OR, [240, 138, 87], [244, 176, 138]][k]); doc.circle(M + 4.3, y + RH / 2, 2.6, 'F'); ft(8.4, 'bold', [255, 255, 255]); t(String(k + 1), M + 4.3, y + RH / 2 + 1.2, {align: 'center'}); } else { ft(8.8, 'bold', GR); t(String(k + 1), M + 4.3, y + RH / 2 + 1.4, {align: 'center'}); }  ft(8.8, 'normal', DK); ft(8.8, 'normal', DK); t(i.des.length > 52 ? i.des.slice(0, 51) + '...' : i.des, M + 11, y + RH / 2 + 1.4); ft(8.8, 'bold', DK); t(fN(i.v12), M + 128, y + RH / 2 + 1.4, {align: 'right'}); ft(8.8, 'normal', DK); t(C.tot ? fN1(i.v12 / C.tot * 100) + ' %' : '', M + 152, y + RH / 2 + 1.4, {align: 'right'}); t(C.tot ? fN1(cum / C.tot * 100) + ' %' : '', M + CW - 3, y + RH / 2 + 1.4, {align: 'right'}); y += RH; });
   const nOff = exSel().filter(i => EX.off.has(i.cip)).length; if (nOff) { ft(8, 'normal', GR); t(nOff + ' référence' + (nOff > 1 ? 's' : '') + ' retirée' + (nOff > 1 ? 's' : '') + ' du robot (liste complète dans le fichier Excel).', M, y + 4.5); y += 8; }
   y = sec(7, 'Périmètre du tri', y + 8); const ecart = EX.items.filter(i => i.reason).length;
   doc.setFillColor(244, 245, 247); doc.rect(M, y, CW, 24, 'F'); doc.setFillColor(...OR); doc.rect(M, y, 1.1, 24, 'F'); ft(9, 'normal', DK);
