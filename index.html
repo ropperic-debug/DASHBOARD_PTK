@@ -979,6 +979,32 @@ main{padding-bottom:130px !important}#view-light{padding-bottom:20px}
 .px-cp{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}.px-c{padding:5px 12px;border-radius:99px;border:0;background:#DCFCE7;color:#14532D;font:inherit;font-weight:700;font-size:13px;cursor:pointer}.px-c.on{background:#14532D;color:#fff}
 .px-sel{margin-top:10px;font-size:13px}.px-sel b{background:#CCFBF1;border:1.5px solid #2DD4BF;border-radius:99px;padding:4px 14px}.px-x{border:0;background:none;color:#991B1B;text-decoration:underline;cursor:pointer;font:inherit;font-size:12px}
 @media(max-width:700px){.px-g,.px-k{grid-template-columns:repeat(2,1fr)}.px-2{grid-template-columns:1fr}}
+.px-v{margin-top:8px;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:700}.px-v.ok{background:#DCFCE7;color:#14532D}.px-v.wa{background:#FEF3C7;color:#92400E}.px-v.ko{background:#FEE2E2;color:#991B1B}.px-p.sel{background:#DCFCE7}
+.lh-b{border-radius:8px;padding:9px 14px;font:700 13px inherit;cursor:pointer;margin-right:auto;white-space:nowrap}.lh-red{background:#fff;color:#B91C1C;border:1.5px solid #DC2626}.lh-re{background:#fff;color:#15803D;border:1.5px solid #15803D}.lh-ban{background:#FEE2E2;color:#991B1B;padding:9px 12px;border-radius:8px;font-size:13px;font-weight:700;margin-bottom:10px}.lh-ban small{font-weight:400}
+.ls-2{display:grid;grid-template-columns:1fr 1.4fr;gap:14px}.ls-hb{display:grid;grid-template-columns:170px 1fr 28px;gap:8px;align-items:center;margin:6px 0;font-size:12px;padding:3px 6px;border-radius:6px;cursor:default}.ls-2 .ls-hb[onclick]{cursor:pointer}.ls-hb.on{background:#FEE2E2;font-weight:700}.ls-hb div{height:12px;background:#F1F3F5;border-radius:6px}.ls-hb i{display:block;height:12px;border-radius:6px;background:#DE8344}.ls-hb b{text-align:right}
+.ls-t{font-weight:700;margin-bottom:6px}.ls-px{font-size:11px;color:#6B7280;margin:-2px 0 6px 6px}.ls-tb{width:100%;border-collapse:collapse;margin-top:8px}.ls-tb td,.ls-tb th{font-size:12px;padding:6px 8px;border-top:1px solid #F0F2F4;text-align:left}.ls-tb th{font-size:10px;text-transform:uppercase;color:#6B7280;border:0}.ls-pl{padding:2px 9px;border-radius:99px;background:#FEE2E2;color:#991B1B;font-weight:700;font-size:11px}.ls-lg{display:flex;gap:14px;font-size:11px;margin-top:2px}.ls-lg span:before{content:"";display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle;background:var(--c)}
+.px-k .c5{background:#FFE1E1;border-color:#F29B9B;color:#991B1B}#lt-st{margin-bottom:12px}@media(max-width:800px){.ls-2{grid-template-columns:1fr!important}}
+
+/* ===== 1.21.0 : présentation PC compacte et uniforme ===== */
+#lt-kact{display:flex;flex-wrap:wrap;gap:8px 22px;background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:8px 12px;margin:8px 0}
+#lt-kact .kg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#lt-kact .kg>span{font-size:10px;font-weight:800;letter-spacing:.1em;color:#6B7280;margin-right:2px}
+#lt-kact .ka{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#1F2937;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+#lt-kact .ka i{color:#E8561A;font-size:12px}#lt-kact .ka:hover{background:#FFF4EC;border-color:#F5B58F}#lt-kact .ka.off{opacity:.4;pointer-events:none}
+@media(min-width:1024px){
+ body.lt main,body.lt header>div{max-width:none!important;padding-left:28px!important;padding-right:28px!important}
+ body.lt .lt-tl{grid-template-columns:repeat(5,1fr);gap:10px}
+ body.lt .lt-tile{border-radius:10px;padding:12px 14px;min-height:0;gap:2px}
+ body.lt .lt-tile i,body.lt .lt-tile svg{max-width:26px;max-height:26px}
+ body.lt .lt-hero{padding:8px 12px;border-radius:10px;background:#FFF7F2;color:#1F2937;border:1px solid #F5D9C8}
+ body.lt .lt-hic{width:28px;height:28px;border-radius:8px;background:#E8561A;color:#fff;font-size:13px}
+ body.lt .rq-sec{border-radius:8px;margin:4px 0 10px}
+ body.lt .rq-h{background:#F1F5F9;color:#334155;font-size:11px;padding:5px 12px}
+ body.lt #view-client .card{padding:12px 16px;border-radius:10px}
+ body.lt #view-client .h2{font-size:15px}
+}
+@media(min-width:1024px){#f-mbar{justify-content:flex-end;gap:8px}#f-mbar #lt-lost{margin-right:auto}}
+@media(min-width:1024px){body.lt #lt-fact{display:none!important}}
+#lt-kact .kl{display:none}@media(max-width:1023px){#lt-kact{display:flex;border:0;padding:0;background:none}#lt-kact .kg{display:none}#lt-kact .kl{display:block;width:100%}#lt-lost{display:none!important}}
 </style>
 </head>
 <body class="min-h-screen font-sans antialiased">
@@ -1808,7 +1834,7 @@ main{padding-bottom:130px !important}#view-light{padding-bottom:20px}
 <li><b>V4.17.1</b> : <b>Secteur plus lisible</b> : robots signés en petits points verts (l'icône du modèle apparaît en zoomant), numéros affichés seulement pour les départements du secteur, carte plus haute, et liste « Robots signés » sous la carte (clic = zoom sur la pharmacie).</li>
 <li><b>V4.17.2</b> : <b>correction d'affichage</b> : le cadre « Potentiel à signer » (accueil, Ventes) s'affichait en désordre, avec du texte superposé à gauche. Il est de nouveau normal.</li>
 <li><b>V4.17.3</b> : <b>sauts de page de la synthèse PDF</b> : « Votre offre chiffrée » tient maintenant sur la même page que l'en-tête de l'offre et les indicateurs clés quand il manque très peu de place (au lieu de passer sur la page suivante en laissant la moitié de la page vide). La page suivante est ainsi mieux remplie.</li>
-<li><b>Light 1.20.0</b> : fiche client enrichie : tarif spécial 2026, capacité et poids, prix catalogue Slim 2022, repères client (boîtes, étagères d’exposition) et parties vitrées standard avec leur dessin et leur prix.</li><li><b>Light 1.19.0</b> : fiche refondue (bandeau résumé, « Pourquoi se robotiser », montant issu de l’offre, titres à icônes), scanner de documents, rappel automatique de la prochaine action, voyant « Prêt à chiffrer », alerte « dossier qui dort », barre d’actions mobile.</li><li><b>Light 1.18.0</b> : Accueil : bloc « Prévues sur la paie du mois » ; Paie : mois en cours sélectionnable ; logo Pharmathek = retour Accueil ; carte Pharmacies : un clic ou 2 lettres suffisent (sans Entrée).</li><li><b>Light 1.17.1</b> : mobile : la bande Rappels est toujours visible, même sans rappel (boutons + et micro).</li><li><b>Light 1.17.0</b> : Accueil : cartes dans l’ordre Pharmacies, Devis, Extractions, Commissions, Rappels ; bloc « Mes commissions » retiré ; nouveaux Rappels (tuile, bande jaune sur mobile, création à la voix, alerte avec son et voix).</li><li><b>Light 1.16.0</b> : Paie : « Versé (fiche de paye) », « Prévu par le contrat » et « Écart à expliquer » (étiquette « Non contractuel ou non expliqué »).</li><li><b>Light 1.15.1</b> : fiche : le bloc « Implantation du robot : plans et photos » est maintenant visible dans la fiche, juste sous « Robot à coter » (coller, glisser-déposer, 6 images, légendes, ordre), en plus de l’éditeur d’offre.</li><li><b>Light 1.15.0</b> : offre : retour du bloc « Implantation du robot : plans et photos » (coller, glisser-déposer, 6 images, légendes, ordre) repris dans le PDF client ; rappel « plans d’implantation » dans le bandeau de la fiche ; capacité : avertissements quand la ligne stock / horizon n’apparaîtra pas sur le PDF, case horizon cochée par défaut si une extraction existe, bouton « Faire l’extraction de cette pharmacie », message « le stock dépasse la capacité du robot ».</li><li><b>Light 1.14.0</b> : Paie plus claire : trois cases (versé, écart sur la paie, pas encore payé), états en mots simples (« Pointée, conforme », « Pointée · écart de X € », « En litige », « Pas encore payée »), anciennes commissions « à vérifier » groupées par année avec « Marquer payées » (confirmation + annulation) ; accueil : écarts de la dernière paie seulement ; PDF récapitulatif refait (3 cases, à réclamer, anciennes à part, sans saut de page au milieu d’un tableau) ; marge en bas des pages (barre de navigation).</li><li><b>Light 1.13.0</b> : offre : bloc « Capacité du robot » : champ stock actuel (repris de l’extraction, modifiable), curseur d’horizon de vente 6 à 30 jours, besoin en boîtes, à commander, remplissage, horizon maximum du robot ; ligne optionnelle sur le PDF client.</li><li><b>Light 1.12.0</b> : fiche : pastille orange « Offre(s) » en haut à droite, avec le numéro de chaque offre et une liste au clic (changer d’offre, nouvelle offre, 3 maximum) ; bouton « Offre » retiré de la barre du bas.</li><li><b>Light 1.11.0</b> : fiche : bandeau orange « Offre commerciale » en haut (résumé, PDF, créer / modifier) et bouton dans la barre du bas ; PDF de l’offre : « Inclus » en une ligne discrète, remise commerciale plus visible.</li><li><b>Light 1.10.0</b> : fiche : photos de l’officine (plusieurs à la fois ou prise sur mobile, légende, compte à rebours, suppression automatique 60 jours après l’ajout, bouton « Garder 60 jours de plus ») ; 3 devis maximum par pharmacie (compteur n / 3, bouton d’ajout grisé à 3) ; synthèse Excel retravaillée (bandeau, indicateurs, tableaux mensuel et hit-parade ABC, couverture colorée, filtres, quadrillage masqué sur les onglets de présentation).</li><li><b>Light 1.9.0</b> : Extractions : curseur « horizon de vente » (6 à 30 jours) qui calcule le nombre de boîtes nécessaires, l’écart avec le stock et le remplissage du robot ; synthèse PDF, page 4 : nouvelle présentation d’Euclid3D (comparaison avec un robot concurrent limité à 3 boîtes par cycle, barre de capacité, atouts en avant).</li><li><b>Light 1.8.3</b> : Pharmacies : taper un numéro de département (ex. 45) ou plusieurs (45 18) dans la recherche ne montre plus que les pharmacies dont le code postal commence par ce numéro.</li><li><b>Light 1.8.2</b> : Extractions : lecture du fichier « Ventilation des produits par mois (Qte) » (colonnes Code, Nom, Stock, TVA, PrixV TTC, 12 mois, Total) : codes CIP reconnus même avec des espaces, ligne Total ignorée, période lue dans le titre ; avertissement car ce format n’a ni zone géographique ni prix d’achat.</li><li><b>Light 1.8.1</b> : fiche d’un projet : nouveau bloc « Robot à coter » (longueur, hauteur et largeur maximales en mètres, nombre de sorties d’éjection, modèle GENESI / SINTESI SLIM / SINTESI XL, commentaire), placé au-dessus de « L’officine ».</li><li><b>Light 1.8.0</b> : envoi par e-mail du rapport hebdomadaire (robots signés, ventes additionnelles, projets en cours, perdus) : carte de rappel sur l’accueil, fichier Excel de suivi, destinataires À et Copie paramétrables, objet et message modifiables, rappel chaque vendredi.</li><li><b>Light 1.7.2</b> : Extractions : choix du robot compact (icônes, robot choisi bien visible, Euclid3D en interrupteur Affiché / Masqué) ; mention de la base officielle retirée de la synthèse PDF et Excel ; page 2 du PDF en vert.</li><li><b>Light 1.7.1</b> : synthèse : « stock géré par le robot » à la place de « stock à loger » ; icône du robot choisi (SLIM, XL ou GENESI) à la place de la photo, cadrée sur la page de garde et sur la dernière page ; indicateurs « Moyenne / jour » et « Couverture » en vert ; Euclid3D : « jusqu’à 520 boîtes délivrées / heure » et photo réduite.</li><li><b>Light 1.7.0</b> : Extractions : nouveaux critères saisissables (prix d’achat plafond, ventes minimum, jours d’ouverture) ; synthèse PDF en 4 pages (méthode de tri détaillée avec les motifs d’écart, tableau par mois calendaire avec variations, hit-parade détaillé avec prix d’achat et classement ABC, valeur du stock) ; page finale avec choix cochable du robot (SINTESI SLIM, SINTESI XL ou GENESI) et mise en avant d’Euclid3D ; en-têtes allégés ; Excel complété (prix d’achat, mois calendaire).</li><li><b>Light 1.6.5</b> : Extractions : la pharmacie doit être choisie en cliquant sur son nom dans la liste (indication ajoutée) ; PDF et Excel refusés tant qu’aucune pharmacie n’est choisie, pour que ses coordonnées figurent toujours sur la synthèse.</li><li><b>Light 1.6.4</b> : Extractions : bandeau de contrôle de la base officielle des médicaments (rouge si non chargée, orange si plus de 30 jours, vert sinon), explication en 3 étapes, produits absents de la base regroupés sous « Hors base officielle », date de la base inscrite sur la synthèse PDF et Excel.</li><li><b>Light 1.6.3</b> : Extractions : accepte aussi un fichier Excel (.xlsx), un TXT ou PDF contenant des codes CIP et des quantités (analyse du stock seul) ; lecture du CSV plus tolérante ; la fenêtre de choix n’est plus filtrée.</li><li><b>Light 1.6.2</b> : lecture plus tolérante du CSV EXPROD.</li><li><b>Light 1.6.1</b> : Extractions : le choix de la pharmacie ne propose plus que les projets en cours (ni signées ni perdues), avec filtre par département, par étape et recherche par nom ; la liste reste vide tant qu’aucun filtre n’est choisi.</li>
+<li><b>Light 1.21.0</b> : présentation PC compacte et uniforme, barre d’actions de la fiche (offre, photos, contact), bouton « Projet abandonné ou perdu » en bas à gauche (prix du concurrent, rappel de relance), page Statistiques (objectif, prévision, détail des projets perdus), prix minimum du tarif spécial à l’import du devis, vitrage coché dans l’offre, capacité comparée au stock.</li><li><b>Light 1.21.0</b> : fiche client enrichie : tarif spécial 2026, capacité et poids, prix catalogue Slim 2022, repères client (boîtes, étagères d’exposition) et parties vitrées standard avec leur dessin et leur prix.</li><li><b>Light 1.19.0</b> : fiche refondue (bandeau résumé, « Pourquoi se robotiser », montant issu de l’offre, titres à icônes), scanner de documents, rappel automatique de la prochaine action, voyant « Prêt à chiffrer », alerte « dossier qui dort », barre d’actions mobile.</li><li><b>Light 1.18.0</b> : Accueil : bloc « Prévues sur la paie du mois » ; Paie : mois en cours sélectionnable ; logo Pharmathek = retour Accueil ; carte Pharmacies : un clic ou 2 lettres suffisent (sans Entrée).</li><li><b>Light 1.17.1</b> : mobile : la bande Rappels est toujours visible, même sans rappel (boutons + et micro).</li><li><b>Light 1.17.0</b> : Accueil : cartes dans l’ordre Pharmacies, Devis, Extractions, Commissions, Rappels ; bloc « Mes commissions » retiré ; nouveaux Rappels (tuile, bande jaune sur mobile, création à la voix, alerte avec son et voix).</li><li><b>Light 1.16.0</b> : Paie : « Versé (fiche de paye) », « Prévu par le contrat » et « Écart à expliquer » (étiquette « Non contractuel ou non expliqué »).</li><li><b>Light 1.15.1</b> : fiche : le bloc « Implantation du robot : plans et photos » est maintenant visible dans la fiche, juste sous « Robot à coter » (coller, glisser-déposer, 6 images, légendes, ordre), en plus de l’éditeur d’offre.</li><li><b>Light 1.15.0</b> : offre : retour du bloc « Implantation du robot : plans et photos » (coller, glisser-déposer, 6 images, légendes, ordre) repris dans le PDF client ; rappel « plans d’implantation » dans le bandeau de la fiche ; capacité : avertissements quand la ligne stock / horizon n’apparaîtra pas sur le PDF, case horizon cochée par défaut si une extraction existe, bouton « Faire l’extraction de cette pharmacie », message « le stock dépasse la capacité du robot ».</li><li><b>Light 1.14.0</b> : Paie plus claire : trois cases (versé, écart sur la paie, pas encore payé), états en mots simples (« Pointée, conforme », « Pointée · écart de X € », « En litige », « Pas encore payée »), anciennes commissions « à vérifier » groupées par année avec « Marquer payées » (confirmation + annulation) ; accueil : écarts de la dernière paie seulement ; PDF récapitulatif refait (3 cases, à réclamer, anciennes à part, sans saut de page au milieu d’un tableau) ; marge en bas des pages (barre de navigation).</li><li><b>Light 1.13.0</b> : offre : bloc « Capacité du robot » : champ stock actuel (repris de l’extraction, modifiable), curseur d’horizon de vente 6 à 30 jours, besoin en boîtes, à commander, remplissage, horizon maximum du robot ; ligne optionnelle sur le PDF client.</li><li><b>Light 1.12.0</b> : fiche : pastille orange « Offre(s) » en haut à droite, avec le numéro de chaque offre et une liste au clic (changer d’offre, nouvelle offre, 3 maximum) ; bouton « Offre » retiré de la barre du bas.</li><li><b>Light 1.11.0</b> : fiche : bandeau orange « Offre commerciale » en haut (résumé, PDF, créer / modifier) et bouton dans la barre du bas ; PDF de l’offre : « Inclus » en une ligne discrète, remise commerciale plus visible.</li><li><b>Light 1.10.0</b> : fiche : photos de l’officine (plusieurs à la fois ou prise sur mobile, légende, compte à rebours, suppression automatique 60 jours après l’ajout, bouton « Garder 60 jours de plus ») ; 3 devis maximum par pharmacie (compteur n / 3, bouton d’ajout grisé à 3) ; synthèse Excel retravaillée (bandeau, indicateurs, tableaux mensuel et hit-parade ABC, couverture colorée, filtres, quadrillage masqué sur les onglets de présentation).</li><li><b>Light 1.9.0</b> : Extractions : curseur « horizon de vente » (6 à 30 jours) qui calcule le nombre de boîtes nécessaires, l’écart avec le stock et le remplissage du robot ; synthèse PDF, page 4 : nouvelle présentation d’Euclid3D (comparaison avec un robot concurrent limité à 3 boîtes par cycle, barre de capacité, atouts en avant).</li><li><b>Light 1.8.3</b> : Pharmacies : taper un numéro de département (ex. 45) ou plusieurs (45 18) dans la recherche ne montre plus que les pharmacies dont le code postal commence par ce numéro.</li><li><b>Light 1.8.2</b> : Extractions : lecture du fichier « Ventilation des produits par mois (Qte) » (colonnes Code, Nom, Stock, TVA, PrixV TTC, 12 mois, Total) : codes CIP reconnus même avec des espaces, ligne Total ignorée, période lue dans le titre ; avertissement car ce format n’a ni zone géographique ni prix d’achat.</li><li><b>Light 1.8.1</b> : fiche d’un projet : nouveau bloc « Robot à coter » (longueur, hauteur et largeur maximales en mètres, nombre de sorties d’éjection, modèle GENESI / SINTESI SLIM / SINTESI XL, commentaire), placé au-dessus de « L’officine ».</li><li><b>Light 1.8.0</b> : envoi par e-mail du rapport hebdomadaire (robots signés, ventes additionnelles, projets en cours, perdus) : carte de rappel sur l’accueil, fichier Excel de suivi, destinataires À et Copie paramétrables, objet et message modifiables, rappel chaque vendredi.</li><li><b>Light 1.7.2</b> : Extractions : choix du robot compact (icônes, robot choisi bien visible, Euclid3D en interrupteur Affiché / Masqué) ; mention de la base officielle retirée de la synthèse PDF et Excel ; page 2 du PDF en vert.</li><li><b>Light 1.7.1</b> : synthèse : « stock géré par le robot » à la place de « stock à loger » ; icône du robot choisi (SLIM, XL ou GENESI) à la place de la photo, cadrée sur la page de garde et sur la dernière page ; indicateurs « Moyenne / jour » et « Couverture » en vert ; Euclid3D : « jusqu’à 520 boîtes délivrées / heure » et photo réduite.</li><li><b>Light 1.7.0</b> : Extractions : nouveaux critères saisissables (prix d’achat plafond, ventes minimum, jours d’ouverture) ; synthèse PDF en 4 pages (méthode de tri détaillée avec les motifs d’écart, tableau par mois calendaire avec variations, hit-parade détaillé avec prix d’achat et classement ABC, valeur du stock) ; page finale avec choix cochable du robot (SINTESI SLIM, SINTESI XL ou GENESI) et mise en avant d’Euclid3D ; en-têtes allégés ; Excel complété (prix d’achat, mois calendaire).</li><li><b>Light 1.6.5</b> : Extractions : la pharmacie doit être choisie en cliquant sur son nom dans la liste (indication ajoutée) ; PDF et Excel refusés tant qu’aucune pharmacie n’est choisie, pour que ses coordonnées figurent toujours sur la synthèse.</li><li><b>Light 1.6.4</b> : Extractions : bandeau de contrôle de la base officielle des médicaments (rouge si non chargée, orange si plus de 30 jours, vert sinon), explication en 3 étapes, produits absents de la base regroupés sous « Hors base officielle », date de la base inscrite sur la synthèse PDF et Excel.</li><li><b>Light 1.6.3</b> : Extractions : accepte aussi un fichier Excel (.xlsx), un TXT ou PDF contenant des codes CIP et des quantités (analyse du stock seul) ; lecture du CSV plus tolérante ; la fenêtre de choix n’est plus filtrée.</li><li><b>Light 1.6.2</b> : lecture plus tolérante du CSV EXPROD.</li><li><b>Light 1.6.1</b> : Extractions : le choix de la pharmacie ne propose plus que les projets en cours (ni signées ni perdues), avec filtre par département, par étape et recherche par nom ; la liste reste vide tant qu’aucun filtre n’est choisi.</li>
 <li><b>Light 1.6.0</b> : <b>nouvel accueil</b> (tuiles arrondies, « À surveiller », « Réserves à lever », « Commissions à pointer » limitées aux 4 derniers mois, recherche de pharmacie) ; <b>synthèse des extractions</b> : nom et coordonnées de la pharmacie (adresse, CIP, groupement, LGO, titulaire) sur le PDF et l’Excel, pied de page personnalisé, <b>hit-parade</b> des références les plus vendues au choix (10, 15 ou 20) avec médailles.</li>
 <li><b>Light 1.5.0</b> : fiche d’un projet en cours : toutes les informations de l’officine (activité, temps de délivrance, déplacements, réception des commandes) sont regroupées dans un seul tableau compact sur deux colonnes, avec un interrupteur « pris en compte » par ligne ; ligne « compatibilité avec le robot » supprimée.</li>
 <li><b>Light 1.4.1</b> : fiches des projets en cours : retour du LGO, du nombre de postes, des dossiers par jour, des boîtes et du stock. Page Paie : l’écart d’arrondi (moins de 1 €) entre le total de la fiche et les dossiers cochés est corrigé automatiquement sur le dossier qui a déjà un écart.</li>
@@ -2682,7 +2708,7 @@ const lc1 = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 const addr = c => [c.rue, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 const depOf = c => { const cp = String(c.cp || '').trim(); if (/^\d{5}$/.test(cp)) return cp.slice(0, 2); const d = String(c.dep || '').trim().toUpperCase(); return /^(\d{2,3}|2[AB])$/.test(d) ? d.padStart(2, '0') : ''; };
 const enc = encodeURIComponent;
-const APP_VERSION = 'Light 1.20.0';
+const APP_VERSION = 'Light 1.21.0';
 const __boot = (() => { const g = k => { try { return localStorage.getItem(k); } catch { return null; } }; return {d: g('ptk_clients_v2'), s: g('ptk_user_settings'), v: g('ptk_app_version')}; })();
 const store = {
   load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -3297,7 +3323,7 @@ function goBack() {
   setTimeout(() => window.scrollTo({top: o.y || 0, behavior: 'auto'}), 60);
 }
 function showView(v) {
-  if (typeof LIGHT !== 'undefined' && (v === 'dashboard' || v === 'stats' || v === 'secteur')) v = 'light';
+  if (typeof LIGHT !== 'undefined' && (v === 'dashboard' || (v === 'stats' && !(typeof LT !== 'undefined' && LT.sta)) || v === 'secteur')) v = 'light';
   if (v === 'client') { const cu = navCur(); if (cu) NAV.o = {v: cu, tab: ui.tab, st: ui.stTab, y: window.scrollY}; }
   if (v !== 'client' && guardLeave(() => showView(v))) return;
   if (v !== 'client' && ui.editId) { const c0 = byId(ui.editId); if (c0?.offres?.length && c0.offreAct !== c0.offrePriv) { offNormalize(c0); save(); } }
@@ -10785,16 +10811,17 @@ setTimeout(() => { try { const n = rgpdDue().length; if (n) toast(`${n} fiche${n
 /* ================= V1 LIGHT : pharmacies, commissions, devis, extractions ================= */
 var LIGHT = true;
 const LT = {pg: 'home', q: '', f: 'tous', dep: ''};
-const LT_PAGES = [['home', 'fa-house', 'Accueil'], ['phie', 'fa-prescription-bottle-medical', 'Pharmacies'], ['com', 'fa-coins', 'Commissions'], ['devis', 'fa-file-lines', 'Devis'], ['paie', 'fa-file-invoice-dollar', 'Paie'], ['ext', 'fa-file-export', 'Extractions']];
+const LT_PAGES = [['home', 'fa-house', 'Accueil'], ['phie', 'fa-prescription-bottle-medical', 'Pharmacies'], ['com', 'fa-coins', 'Commissions'], ['devis', 'fa-file-lines', 'Devis'], ['sta', 'fa-chart-line', 'Statistiques'], ['paie', 'fa-file-invoice-dollar', 'Paie']];
 (function () { const keep = ['profil', 'objectifs', 'sync', 'sauv', 'options', 'docs']; for (let i = PTABS.length - 1; i >= 0; i--) if (!keep.includes(PTABS[i][0])) PTABS.splice(i, 1); const o = PTABS.find(t => t[0] === 'objectifs'); if (o) o[2] = 'Commissions'; })();
 function ltGo(p) {
-  LT.pg = p;
+  LT.pg = p; LT.sta = p === 'sta';
   if (p === 'com') { ui.ptab = 'objectifs'; ui.comSub = 'mes'; showView('profile'); }
+  else if (p === 'sta') { showView('stats'); }
   else showView('light');
   ltMark();
 }
 function ltMark() {
-  const cur = navCur(), on = cur === 'profile' ? (ui.ptab === 'objectifs' ? 'com' : '') : cur === 'light' ? LT.pg : '';
+  const cur = navCur(), on = cur === 'profile' ? (ui.ptab === 'objectifs' ? 'com' : '') : cur === 'stats' ? 'sta' : cur === 'light' ? LT.pg : '';
   document.querySelectorAll('#lt-nav button,#mb-nav button[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === on));
   document.querySelectorAll('#mb-nav button[data-l]').forEach(b => b.classList.toggle('act', b.dataset.l === on));
 }
@@ -10838,7 +10865,7 @@ function ltHome() {
   const com2 = (ec.length ? `<i class="lt-pl r">${pl(ec.length, 'écart', 'écarts')}</i>` : '') + (rt.length ? `<i class="lt-pl a">${pl(rt.length, 'retard', 'retards')}</i>` : '');
   $('view-light').innerHTML = `<div class="flex flex-col gap-5">
     <div><h1 class="text-[28px] font-extrabold tracking-tight">Bonjour ${esc(settings.prenom || '')} 👋</h1><p class="text-muted text-[14px] mt-1">${new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})} · voici ce qui demande votre attention</p></div>
-    <div class="lt-tl">${ltBt('phie', '#4F7BFF', '#2B4FD1', 'fa-magnifying-glass', 'Pharmacies', 'Rechercher une officine', '', hq)}${ltBt('devis', '#FF8A4C', '#E8561A', 'fa-file-lines', 'Devis', 'Créer et envoyer', `<em>${dv.length ? dv.length + ' en cours' : 'Nouveau devis'}</em>`)}${ltBt('ext', '#9A6BFF', '#6A3FD8', 'fa-chart-column', 'Extractions', 'Stock → synthèse', '<em>Déposer un fichier</em>')}${ltBt('paie', '#19B97A', '#0B7A52', 'fa-circle-check', 'Commissions', com2 ? '' : 'Tout est à jour', `<em>${apt.length} à pointer</em>`, com2 ? `<div class="lt-pls">${com2}</div>` : '')}${rpTile()}</div>
+    <div class="lt-tl">${ltBt('phie', '#4F7BFF', '#2B4FD1', 'fa-magnifying-glass', 'Pharmacies', 'Rechercher une officine', '', hq)}${ltBt('devis', '#FF8A4C', '#E8561A', 'fa-file-lines', 'Devis', 'Créer et envoyer', `<em>${dv.length ? dv.length + ' en cours' : 'Nouveau devis'}</em>`)}${ltBt('sta', '#9A6BFF', '#6A3FD8', 'fa-chart-line', 'Statistiques', 'Ventes et objectif', `<em>${(() => { try { return yearData().rob.length + ' robots · ' + ui.year; } catch (e) { return 'Ventes'; } })()}</em>`)}${ltBt('paie', '#19B97A', '#0B7A52', 'fa-circle-check', 'Commissions', com2 ? '' : 'Tout est à jour', `<em>${apt.length} à pointer</em>`, com2 ? `<div class="lt-pls">${com2}</div>` : '')}${rpTile()}</div>
     ${rpPanel()}
     <section>${ltRapCard()}</section>
     ${alerts ? `<section><h2 class="lt-h2"><i></i>À surveiller</h2><div class="lt-al">${alerts}</div></section>` : ''}
@@ -11755,7 +11782,7 @@ setInterval(() => { const a = $('lt-fact'); if (a) { const f = $('f-banner'); a.
 (function () {
   const _o = openOffre; openOffre = function (id) {
     const c = byId(id); if (c && !LT.skipGate && !(c.offre && (c.offre.lignes || []).length) && !c.offres?.some(x => x.montant)) {
-      const K = ltChecks(c).filter(x => ['Dimensions du robot à coter', 'Plan d’implantation'].includes(x[0]) && !x[1]);
+      const K = ltChecks(c).filter(x => ['Dimensions du robot à coter', 'Plan d’implantation', 'Photos de l’officine'].includes(x[0]) && !x[1]);
       if (K.length) { confirmBox('Prêt à chiffrer ?', `Il manque encore : <b>${K.map(x => x[0]).join(' · ')}</b>.<br><br>Mieux vaut les compléter avant de créer l’offre, pour ne pas la refaire.`, '<i class="fas fa-file-lines"></i>Créer l’offre quand même', () => { LT.skipGate = true; try { openOffre(id); } finally { LT.skipGate = false; } }); return; }
     }
     return _o.apply(this, arguments);
@@ -11920,25 +11947,41 @@ function pxInit() {
   ['rq-l', 'rq-h', 'rq-n'].forEach(i => { const e = $(i); if (e) e.addEventListener('input', () => pxDraw()); });
 }
 const pxBand = (ic, t, s) => `<div class="px-h lt-band"><span class="lt-bi">${ltSvg(ic)}</span><b>${t}</b> <small>${s || ''}</small></div>`;
+function pxOffer(c) { // lit le robot du devis : P et H, éligibilité au tarif spécial 2026 (2,40 m / 2,80 m)
+  const T = c && c.offre && c.offre.tech || {}, d = String(T.dims || '').replace(/m\s*$/i, '').split(/\s*[x×]\s*/i).map(pxNum);
+  if (d.length < 2 || !d[0] || !d[1]) return null;
+  let P = d[0], H = d[1]; if (P > 20) P /= 1000; if (H > 10) H /= 1000;
+  const xl = /XL/i.test(String(c.offre.robot || (c.robots || []).join(' ') || '')); const L = Math.round((P - (xl ? 0.25 : 0)) * 2) / 2;
+  const el = (Math.abs(H - 2.4) < .015 || Math.abs(H - 2.8) < .015) && L >= 3 && L <= 8;
+  return {P, H: Math.round(H * 10) / 10, L, el};
+}
+function pxMinDraw() {
+  const c = PXS.cur, o = pxOffer(c); if (!o || !o.el) return '';
+  const sp = pxSpec(o.L, PXS.tsp); if (!sp) return ''; const col = Math.abs(o.H - 2.4) < .01 ? 1 : 2;
+  const opts = (c.options || []).concat((c.offre && c.offre.options) || []), eu = opts.includes('Euclid3D') ? 1 : 0, pl = opts.includes('Pharmaload') ? 1 : 0, ix = eu && pl ? 3 : pl ? 1 : eu ? 2 : 0;
+  const L0 = c.offre && c.offre.lignes && c.offre.lignes[0], net = L0 ? L0.m * (1 - ((c.offre.remisePct || 0) / 100)) : 0, mn = sp[ix][col];
+  const st = !net ? '' : net >= mn * 1.03 ? ['ok', 'Au-dessus du minimum'] : net >= mn ? ['wa', 'Proche du minimum'] : ['ko', 'Sous le minimum'];
+  const fld = (k, l) => `<div><label>${l}</label><input class="inp" inputmode="decimal" value="${PXS.tsp[k]}" onchange="pxTsp('${k}',this.value)"></div>`;
+  return `<div class="px-b">${pxBand('euro', 'Prix minimum · tarif spécial 2026', 'robot du devis : H ' + o.H.toFixed(2).replace('.', ',') + ' m · longueur ' + o.L.toFixed(1).replace('.', ',') + ' m')}
+    <div class="px-g">${fld('tr', 'Transitique (€)')}${fld('is', 'Int. Service (€)')}${fld('sc', 'Sto camion (€)')}${fld('rfa', 'RFA groupement (%)')}</div>
+    ${sp.map((r, i) => `<div class="px-p ${i === ix ? 'sel' : ''}"><span>${r[0]}${i === ix ? ' <span class="px-tag">config. du devis</span>' : ''}</span><b>${pxEur(r[col])}</b></div>`).join('')}
+    ${st ? `<div class="px-v ${st[0]}">${st[1]} : robot net ${pxEur(net)} contre ${pxEur(mn)} (hors options)</div>` : ''}
+    <div class="px-n">Hauteur standard détectée dans le devis : le tarif spécial s’applique.</div></div>`;
+}
 function pxDraw() {
-  const w = $('lt-px'); if (!w) return; const {L, H} = pxDims(); let h = '';
+  const w = $('lt-px'); if (!w) return; const {L, H} = pxDims(); let h = pxMinDraw();
   const ok = L >= 3 && L <= 15 && H >= 2 && H <= 4;
-  if (!ok) h += `<div class="px-b">${pxBand('ruler', 'Tarifs et capacité', 'tout robot')}<div class="px-n">Saisissez la longueur (3 à 15 m) et la hauteur (2 à 4 m) dans « Robot à coter » pour voir les tarifs, la capacité et le poids.</div></div>`;
+  if (!ok) h += `<div class="px-b">${pxBand('ruler', 'Capacité et poids', 'tout robot')}<div class="px-n">Saisissez la longueur (3 à 15 m) et la hauteur (2 à 4 m) dans « Robot à coter » pour voir la capacité et le poids.</div></div>`;
   else {
-    const so = PXS.cap, cp = pxCap(L, H, so), pr = cp && pxPrice(L, H, cp.shelves);
-    const sp = (Math.abs(H - 2.4) < .01 || Math.abs(H - 2.8) < .01) ? pxSpec(L, PXS.tsp) : null, on = Math.abs(H - 2.4) < .01 ? 1 : 2;
-    const fld = (k, l) => `<div><label>${l}</label><input class="inp" inputmode="decimal" value="${PXS.tsp[k]}" onchange="pxTsp('${k}',this.value)"></div>`;
-    h += `<div class="px-b">${pxBand('euro', 'Tarif spécial 2026', 'hauteur standard 2,40 m · 2,80 m')}`;
-    if (sp) h += `<div class="px-g">${fld('tr', 'Transitique (€)')}${fld('is', 'Int. Service (€)')}${fld('sc', 'Sto camion (€)')}${fld('rfa', 'RFA groupement (%)')}</div><div class="px-n">Prix minimum de vente pour <b>${L.toFixed(2).replace('.', ',')} m</b> (hors options)</div>
-      <table class="px-t"><tr><th></th><th class="${on === 1 ? 'on' : ''}">H 2,40 m ${on === 1 ? '<span class="px-tag">client</span>' : ''}</th><th class="${on === 2 ? 'on' : ''}">H 2,80 m ${on === 2 ? '<span class="px-tag">client</span>' : ''}</th></tr>${sp.map(r => `<tr><td>${r[0]}</td><td class="${on === 1 ? 'on' : ''}">${pxEur(r[1])}</td><td class="${on === 2 ? 'on' : ''}">${pxEur(r[2])}</td></tr>`).join('')}</table>`;
-    else h += `<div class="px-n">${H !== 2.4 && H !== 2.8 ? 'Le tarif spécial ne s’applique qu’aux hauteurs 2,40 m et 2,80 m.' : 'Le tarif spécial est défini pour des longueurs de 3 à 8 m.'}</div>`;
-    h += `</div>`;
+    const so = PXS.cap, cp = pxCap(L, H, so);
     const tg = (k, l) => `<button type="button" class="px-tg ${so[k] ? 'on' : ''}" onclick="pxCapTog('${k}')">${so[k] ? '✓ ' : ''}${l}</button>`;
+    let stk = 0; try { stk = (PXS.cur && PXS.cur.ptk) ? (ptkCalc(ptkOf(PXS.cur)).stk || 0) : 0; } catch (e) { }
+    const stv = so.stk != null && so.stk !== '' ? +so.stk : stk, cov = cp && stv ? Math.round(Math.max(0, cp.cap) / stv * 100) : 0;
     h += `<div class="px-b">${pxBand('cube', 'Capacité et poids', 'tout robot · dimensions de « Robot à coter »')}<div class="px-tgs">${tg('ch', 'Chargeur automatique')}${tg('eu', 'Euclid3D')}${tg('po', 'Porte sur le côté long')}</div>
-      <div class="px-g"><div><label>Tapis de chargement (travées)</label><input class="inp" inputmode="decimal" value="${so.ta}" onchange="pxCapSet('ta',this.value)"></div><div><label>Sorties latérales</label><input class="inp" inputmode="numeric" value="${so.so}" onchange="pxCapSet('so',this.value)"></div></div>`;
+      <div class="px-g"><div><label>Tapis de chargement (travées)</label><input class="inp" inputmode="decimal" value="${so.ta}" onchange="pxCapSet('ta',this.value)"></div><div><label>Sorties latérales</label><input class="inp" inputmode="numeric" value="${so.so}" onchange="pxCapSet('so',this.value)"></div><div><label>Stock du client (boîtes)</label><input class="inp" inputmode="numeric" value="${stv || ''}" placeholder="facultatif" onchange="pxCapSet('stk',this.value)"></div></div>`;
     if (cp) h += `<div class="px-k"><div class="c1"><small>CAPACITÉ ESTIMÉE</small><b>${Math.max(0, cp.cap).toLocaleString('fr-FR')} boîtes</b></div><div class="c2"><small>POIDS · étagères verre</small><b>${Math.round(cp.verre)} kg/m²</b></div><div class="c3"><small>POIDS · étagères allégées</small><b>${Math.round(cp.allege)} kg/m²</b></div><div class="c4"><small>ÉTAGÈRES</small><b>${Math.round(cp.shelves)}</b></div></div>`;
+    if (cp && stv) h += `<div class="px-v ${cov >= 100 ? 'ok' : cov >= 90 ? 'wa' : 'ko'}">${cov >= 100 ? 'Le robot couvre le stock du client' : 'Robot trop petit pour le stock'} : capacité ${cov} % du stock (${stv.toLocaleString('fr-FR')} boîtes)</div>`;
     h += `</div>`;
-    if (pr) h += `<div class="px-b">${pxBand('tag', 'Prix catalogue Sintesi Slim 2022', L.toFixed(2).replace('.', ',') + ' m · ' + H.toFixed(2).replace('.', ',') + ' m')}${[['Prix du robot', pr.robot], ['Option couleur', pr.col], ['2ᵉ bras', pr.br], ['Étagères allégées (' + Math.round(cp.shelves) + ' × 26 €)', pr.et]].map(r => `<div class="px-p"><span>${r[0]}</span><b>${pxEur(r[1])}</b></div>`).join('')}</div>`;
   }
   // Repères client
   const e45 = Math.abs(L - 4.5) < .01, e50 = Math.abs(L - 5) < .01, lay = e45 ? [70, 100, 100, 100, 80] : e50 ? [70, 100, 100, 100, 130] : null;
@@ -11954,13 +11997,125 @@ function pxDraw() {
 }
 function pxTsp(k, v) { const n = pxNum(v); if (n >= 0) PXS.tsp[k] = n; try { setDirty(true); } catch (e) { } pxDraw(); }
 function pxCapTog(k) { PXS.cap[k] = PXS.cap[k] ? 0 : 1; try { setDirty(true); } catch (e) { } pxDraw(); }
-function pxCapSet(k, v) { const n = pxNum(v); PXS.cap[k] = Math.max(0, n); try { setDirty(true); } catch (e) { } pxDraw(); }
-function pxVit(k) { PXS.vit = PXS.vit === k ? '' : k; try { setDirty(true); } catch (e) { } pxDraw(); }
-function pxFill(c) { pxInit(); const cp = (c && c.cap) || {}, ts = (c && c.tsp) || {}; PXS.cap = Object.assign({ch: 1, eu: 1, po: 0, ta: 1, so: 1}, cp); if (!(c && c.cap) && c && c.rbq && c.rbq.n !== '' && c.rbq.n != null) PXS.cap.so = +c.rbq.n || 1; PXS.tsp = Object.assign({tr: 2100, is: 3600, sc: 1260, rfa: 3}, ts); PXS.vit = (c && c.vit) || ''; pxDraw(); }
+function pxCapSet(k, v) { const n = pxNum(v); PXS.cap[k] = k === 'stk' && v === '' ? '' : Math.max(0, n); try { setDirty(true); } catch (e) { } pxDraw(); }
+function pxVitOpt(k) { try { const nm = k === 'A' ? 'PANNEAU TYPE A' : 'Parties vitrées'; const cb = [...document.querySelectorAll('input[name=f-opt]')].find(x => x.value === nm); if (cb && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event('change', {bubbles: true})); toast('Option « ' + nm + ' » cochée dans l’offre'); } } catch (e) { } }
+function pxVit(k) { PXS.vit = PXS.vit === k ? '' : k; if (PXS.vit) pxVitOpt(PXS.vit); try { setDirty(true); } catch (e) { } pxDraw(); }
+function pxFill(c) { PXS.cur = c; pxInit(); const cp = (c && c.cap) || {}, ts = (c && c.tsp) || {}; PXS.cap = Object.assign({ch: 1, eu: 1, po: 0, ta: 1, so: 1}, cp); if (!(c && c.cap) && c && c.rbq && c.rbq.n !== '' && c.rbq.n != null) PXS.cap.so = +c.rbq.n || 1; PXS.tsp = Object.assign({tr: 2100, is: 3600, sc: 1260, rfa: 3}, ts); PXS.vit = (c && c.vit) || ''; pxDraw(); }
 (function () {
   const _f = fillForm; fillForm = function (c) { const r = _f.apply(this, arguments); try { pxFill(c); } catch (e) { console.warn(e); } return r; };
   const _r = collectRaw; collectRaw = function () { const d = _r.apply(this, arguments); try { if ($('lt-px')) { d.cap = Object.assign({}, PXS.cap); d.tsp = Object.assign({}, PXS.tsp); d.vit = PXS.vit; } } catch (e) { } return d; };
 })();
+
+(function () { const _b = ltFbar; ltFbar = function () { const r = _b.apply(this, arguments); try { PXS.cur = byId(ui.editId) || PXS.cur; pxDraw(); } catch (e) { } return r; }; })();
+
+/* ================= Projet perdu : bouton, prix concurrent, relance, bandeau (Light 1.21.0) ================= */
+function lhInitDlg() {
+  if ($('lost-px') || !$('lost-obs')) return; const w = $('lost-obs').parentElement;
+  w.insertAdjacentHTML('afterend', `<div class="mt-3 grid grid-cols-2 gap-3"><div><label class="lbl" for="lost-px">Prix du concurrent HT (facultatif)</label><input id="lost-px" class="inp" inputmode="decimal" placeholder="ex. 150 000"></div><div><label class="lbl" for="lost-rap">Me rappeler</label><select id="lost-rap" class="inp"><option value="0">Pas de rappel</option><option value="3">Dans 3 mois</option><option value="6">Dans 6 mois</option><option value="12">Dans 12 mois</option></select></div></div>`);
+}
+(function () {
+  const _o = openLost; openLost = function (id) { const r = _o.apply(this, arguments); try { lhInitDlg(); $('lost-px').value = ''; $('lost-rap').value = '6'; } catch (e) { } return r; };
+  const _c = confirmLost; confirmLost = function () {
+    const c = byId(ui.lostId), was = c && c.step, px = ($('lost-px') || {}).value, rap = +(($('lost-rap') || {}).value || 0), r = _c.apply(this, arguments);
+    try {
+      if (c && c.step === 'Perdu' && was !== 'Perdu') {
+        if (px) c.perduPrix = pxNum(px);
+        if (rap) { const d = new Date(); d.setMonth(d.getMonth() + rap); const at = rpIso(d).slice(0, 10) + 'T09:00'; rpAll().push({id: 'l' + c.id + Date.now().toString(36), t: 'relance : ' + c.pharma + ' (projet ' + (c.perduMotif === 'Perdu contre' ? 'perdu' : 'abandonné') + ')', at, cid: c.id, done: '', al: ''}); rpSave(); }
+        save();
+      }
+    } catch (e) { console.warn(e); }
+    return r;
+  };
+})();
+function lhBar() {
+  const m = $('f-mbar'); const c = byId(ui.editId); if (!m) return; let b = $('lt-lost');
+  if (!c || !c.id || $('view-client').classList.contains('hidden')) { if (b) b.style.display = 'none'; return; }
+  if (!b) { b = document.createElement('button'); b.id = 'lt-lost'; b.type = 'button'; m.insertBefore(b, m.firstChild); }
+  b.style.display = ''; const lost = c.step === 'Perdu';
+  b.className = 'lh-b ' + (lost ? 'lh-re' : 'lh-red'); b.innerHTML = lost ? '↺ Réactiver le projet' : '✕ Projet abandonné ou perdu'; b.onclick = () => lost ? reactivate(c.id) : openLost(c.id);
+  const f = $('f-lost1'); if (f) f.style.display = 'none';
+  let n = $('lt-lostban'); const fb = $('lt-fbar');
+  if (lost && fb) { if (!n) { n = document.createElement('div'); n.id = 'lt-lostban'; n.className = 'lh-ban'; fb.insertAdjacentElement('afterbegin', n); }
+    n.innerHTML = `✕ Projet ${c.perduMotif === 'Perdu contre' ? 'perdu' + (c.perduConcurrent ? ' face à <b>' + c.perduConcurrent + '</b>' : '') : 'abandonné'} <small>· le ${(c.perduDate || '').split('-').reverse().join('/')}${c.perduPrix ? ' · prix du concurrent ' + pxEur(c.perduPrix) : ''}${c.perduObservation ? ' · ' + c.perduObservation : ''}</small>`; }
+  else if (n) n.remove();
+}
+(function () { const _b = ltFbar; ltFbar = function () { const r = _b.apply(this, arguments); try { lhBar(); } catch (e) { } return r; }; setInterval(() => { try { lhBar(); } catch (e) { } }, 1000); })();
+
+/* ================= Statistiques : objectif, prévision, projets perdus (Light 1.21.0) ================= */
+const LS = {why: ''};
+function lsObj() {
+  const y = ui.year, {rob} = yearData(y), obj = Math.max(1, +settings.objectif || 18), nS = rob.filter(c => famOf(c) === 'SINTESI').length, n = rob.length, cur = y === CUR_YEAR;
+  const doy = cur ? Math.min(1, ((TODAY - new Date(y, 0, 1)) / 864e5 + 1) / 365) : 1, att = obj * doy, m = monthly(y).nr, cum = []; let t = 0; m.forEach((v, i) => { t += v; cum.push(t); });
+  const dEnd = new Date(y, 11, 31), pipe = cur ? clients.filter(c => isActive(c) && (!c.dateDecision || parseD(c.dateDecision) <= dEnd)) : [], pond = pipe.reduce((a, c) => a + probaOf(c), 0), prev = n + pond;
+  return {y, obj, nS, n, att, ecart: nS - att, cum, prev, pond, pipe: pipe.length, cur};
+}
+function lsCurve(o) {
+  const W = 560, H = 190, L = 30, R = 8, T = 10, B = 22, mx = Math.max(o.obj, o.prev, ...o.cum, 5) * 1.08, X = i => L + i * (W - L - R) / 11, Y = v => H - B - v * (H - B - T) / mx, mo = TODAY.getMonth();
+  const cumN = o.cum.map((v, i) => (o.cur && i > mo) ? null : v), pts = cumN.map((v, i) => v == null ? null : [X(i), Y(v)]).filter(Boolean), pl = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const g = [0, Math.round(mx / 2), Math.round(mx)].map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#EEF0F2"/><text x="${L - 5}" y="${Y(v) + 3}" font-size="9" text-anchor="end" fill="#9CA3AF">${v}</text>`).join('');
+  const xl = MONTHS.map((m, i) => `<text x="${X(i)}" y="${H - 6}" font-size="9" text-anchor="middle" fill="#6B7280">${m}</text>`).join('');
+  const fc = o.cur && pts.length ? `<path d="M${pts[pts.length - 1][0]},${pts[pts.length - 1][1]} L${X(11)},${Y(o.prev)}" stroke="#DE8344" stroke-dasharray="4 3" fill="none" stroke-width="2"/><circle cx="${X(11)}" cy="${Y(o.prev)}" r="4" fill="#fff" stroke="#DE8344" stroke-width="2"/>` : '';
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-height:210px">${g}${xl}<path d="M${X(0)},${Y(o.obj / 12)} L${X(11)},${Y(o.obj)}" stroke="#9CA3AF" stroke-dasharray="5 4" fill="none" stroke-width="2"/><path d="${pl}" stroke="#DE8344" fill="none" stroke-width="3"/>${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#DE8344"/>`).join('')}${fc}</svg>`;
+}
+const lsWho = c => c.perduMotif === 'Perdu contre' ? (c.perduConcurrent || 'Concurrent') : 'Abandon';
+function lsLostHtml() {
+  const {lost} = yearData(), cats = [['contre', 'Perdu face à un concurrent', c => c.perduMotif === 'Perdu contre'], ['aband', 'Abandonné / sans suite', c => c.perduMotif !== 'Perdu contre']], sel = LS.why, mx = Math.max(1, ...cats.map(x => lost.filter(x[2]).length));
+  const bars = cats.map(([k, l, f]) => { const n = lost.filter(f).length; return `<div class="ls-hb ${sel === k ? 'on' : ''}" onclick="lsWhy('${k}')"><span>${l} ▸</span><div><i style="width:${n / mx * 100}%"></i></div><b>${n}</b></div>`; }).join('');
+  let det = '<div class="px-n">Cliquez une raison pour voir le détail des projets.</div>';
+  if (sel) { const f = cats.find(x => x[0] === sel)[2], L = lost.filter(f).sort((a, b) => String(b.perduDate).localeCompare(String(a.perduDate))), tot = L.reduce((a, c) => a + (c.montant || 0), 0);
+    const byC = {}; L.forEach(c => { const k = lsWho(c); byC[k] = byC[k] || {n: 0, m: 0, px: 0, np: 0}; byC[k].n++; byC[k].m += c.montant || 0; if (c.perduPrix && c.montant) { byC[k].px += c.perduPrix - c.montant; byC[k].np++; } });
+    const cc = Object.entries(byC).sort((a, b) => b[1].n - a[1].n);
+    det = `<div class="ls-t">${L.length} projet${L.length > 1 ? 's' : ''} · ${eur(tot)} HT</div>` + (sel === 'contre' ? cc.map(([k, v]) => `<div class="ls-hb"><span>${k}</span><div><i style="width:${v.n / L.length * 100}%;background:#DC2626"></i></div><b>${v.n}</b></div>${v.np ? `<div class="ls-px">écart de prix moyen : ${v.px / v.np >= 0 ? 'ils étaient ' + eur(v.px / v.np) + ' au-dessus' : 'ils étaient ' + eur(-v.px / v.np) + ' en dessous'} de votre offre</div>` : ''}`).join('') : '')
+      + `<table class="ls-tb"><tr><th>Pharmacie</th>${sel === 'contre' ? '<th>Concurrent</th>' : ''}<th>Date</th><th>Montant HT</th><th></th></tr>${L.map(c => `<tr><td>${c.pharma}</td>${sel === 'contre' ? `<td><span class="ls-pl">${c.perduConcurrent || '—'}</span></td>` : ''}<td>${(c.perduDate || '').split('-').reverse().join('/')}</td><td>${eur(c.montant || 0)}</td><td><button type="button" class="btn btn-g" onclick="openClient(${c.id})">Fiche</button></td></tr>`).join('')}</table>`; }
+  return `<div class="px-b"><div class="px-h lt-band"><b>Pourquoi je perds</b><small>cliquer une raison</small></div><div class="ls-2"><div>${bars}</div><div>${det}</div></div></div>`;
+}
+function lsGroup() {
+  const {rob} = yearData(), g = {}, d = {}; rob.forEach(c => { const k = c.groupement || 'Indépendant', k2 = String(c.cp || '').slice(0, 2) || '—'; g[k] = (g[k] || 0) + 1; d[k2] = (d[k2] || 0) + 1; });
+  const top = o => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 5), mx = Math.max(1, ...Object.values(g), ...Object.values(d));
+  const bar = ([k, v]) => `<div class="ls-hb"><span>${k}</span><div><i style="width:${v / mx * 100}%"></i></div><b>${v}</b></div>`;
+  return `<div class="px-b"><div class="px-h lt-band"><b>Où je signe</b><small>robots signés par groupement et par département</small></div><div class="ls-2"><div>${top(g).map(bar).join('') || '<div class="px-n">Aucune signature.</div>'}</div><div>${top(d).map(([k, v]) => bar(['Dép. ' + k, v])).join('')}</div></div></div>`;
+}
+function lsWhy(k) { LS.why = LS.why === k ? '' : k; lsDraw(); }
+function lsDraw() {
+  const p = $('st-pane-v'); if (!p) return; let w = $('lt-st'); if (!w) { w = document.createElement('div'); w.id = 'lt-st'; p.insertBefore(w, p.children[1] || null); }
+  const o = lsObj(), late = o.cur && o.ecart < -0.5, manque = Math.max(0, o.obj - o.nS);
+  w.innerHTML = `<div class="px-b"><div class="px-h lt-band"><b>Objectif ${o.y}</b><small>robots SINTESI signés cumulés</small></div><div class="ls-2" style="grid-template-columns:1.6fr 1fr"><div>${lsCurve(o)}<div class="ls-lg"><span style="--c:#DE8344">Signés</span><span style="--c:#9CA3AF">Objectif ${o.obj}</span>${o.cur ? '<span style="--c:#DE8344;opacity:.6">Prévision</span>' : ''}</div></div>
+    <div><div class="px-k" style="grid-template-columns:1fr 1fr"><div class="c1"><small>SIGNÉS</small><b>${o.nS} / ${o.obj}</b></div><div class="${late ? 'c5' : 'c4'}"><small>${o.cur ? 'ATTENDU À CE JOUR' : 'ÉCART'}</small><b>${o.cur ? o.att.toFixed(1).replace('.', ',') : o.nS - o.obj}</b></div></div>
+    ${o.cur ? `<div class="px-v ${late ? 'ko' : 'ok'}">${late ? 'En retard de ' + Math.abs(o.ecart).toFixed(1).replace('.', ',') + ' robot · il vous manque ' + manque + ' robot' + (manque > 1 ? 's' : '') + ' à signer d’ici fin décembre' : 'Vous êtes dans l’objectif' + (manque ? ' · encore ' + manque + ' à signer d’ici fin décembre' : '')}</div><div class="px-v wa">Prévision fin d’année : environ <b>${o.prev.toFixed(1).replace('.', ',')}</b> robots (${o.pipe} projets en cours pondérés par leur chance de signature)</div>` : ''}</div></div></div>` + lsLostHtml() + lsGroup();
+}
+(function () { const _r = renderStats; renderStats = function () { const r = _r.apply(this, arguments); try { lsDraw(); } catch (e) { console.warn(e); } return r; }; })();
+/* ===== Light 1.21.0 : barre d'actions de la fiche, photos dans « Prêt à chiffrer », brouillon automatique ===== */
+function kAct(c) {
+  let b = $('lt-kact'); if (!c) { if (b) b.remove(); return; }
+  const f = $('lt-fbar'); if (!f) return;
+  if (!b) { b = document.createElement('div'); b.id = 'lt-kact'; f.insertAdjacentElement('afterend', b); }
+  f.querySelectorAll('button').forEach(x => { if (/Extraction/.test(x.textContent) && /ltGo|LT\.pg/.test(x.getAttribute('onclick') || '')) x.remove(); });
+  const tel = String(c.telPort || c.telFixe || '').replace(/[^\d+]/g, ''), I = n => `<i class="fas ${n}"></i>`;
+  const B = (ic, t, oc, cls) => `<button type="button" class="ka ${cls || ''}" onclick="${oc}">${I(ic)}${t}</button>`;
+  const L = (ic, t, fn, cap, acc) => `<label class="ka" style="cursor:pointer">${I(ic)}${t}<input type="file" ${acc || 'accept="image/*"'} ${cap || ''} multiple style="display:none" onchange="${fn}"></label>`;
+  const A = (ic, t, h) => h ? `<a class="ka" href="${h}">${I(ic)}${t}</a>` : `<span class="ka off">${I(ic)}${t}</span>`;
+  const lost = c.step === 'Perdu';
+  b.innerHTML = `<button type="button" class="kl lh-b ${lost ? 'lh-re' : 'lh-red'}" onclick="${lost ? 'reactivate(' + c.id + ')' : 'openLost(' + c.id + ')'}">${lost ? '↺ Réactiver le projet' : '✕ Projet abandonné ou perdu'}</button><div class="kg"><span>OFFRE</span>
+    <label class="ka" style="cursor:pointer">${I('fa-file-import')}Importer le devis<input type="file" accept="application/pdf,.pdf" multiple style="display:none" onchange="offreImport(this)"></label>
+    ${B('fa-file-lines', 'Synthèse de l’offre', `openOffre(${c.id})`)}${B('fa-file-pdf', 'Offre argumentée PDF', `openArg(${c.id})`)}${B('fa-file-export', 'Extraction', `LT.exFor=${c.id};ltGo('ext')`)}</div>
+    <div class="kg"><span>PHOTOS ET DOCUMENTS</span>${L('fa-camera', 'Prendre une photo', 'fpAdd(this)', 'capture="environment"')}${L('fa-image', 'Ajouter', 'fpAdd(this)')}${B('fa-file-circle-plus', 'Scanner un document', 'scOpen()')}${L('fa-map', 'Plan d’implantation', 'implAdd([...this.files]);this.value=\'\'')}</div>
+    <div class="kg"><span>CONTACT</span>${A('fa-phone', 'Appeler', tel ? 'tel:' + tel : '')}${A('fa-envelope', 'E-mail', c.email ? 'mailto:' + c.email : '')}${B('fa-video', 'Teams', `kTeams(${c.id})`)}</div>`;
+}
+function kTeams(id) { const c = byId(id); if (!c) return; try { window.open(teamsUrl(c, '', 'Rendez-vous ' + (c.pharma || '')), '_blank'); } catch (e) { toast('Teams indisponible', true); } }
+(function () { const _b = ltFbar; ltFbar = function () { const r = _b.apply(this, arguments); try { kAct(byId(ui.editId)); } catch (e) { console.warn(e); } return r; }; })();
+/* photos dans les contrôles */
+(function () {
+  const _d = fpDraw; fpDraw = async function () { const r = await _d.apply(this, arguments); try { const id = ui.editId; LT.phN = id ? (await fpAll()).filter(p => p.cid === id).length : 0; } catch (e) { } return r; };
+  const _c = ltChecks; ltChecks = function (c) { const r = _c.apply(this, arguments); r.push(['Photos de l’officine', (LT.phN || 0) > 0]); return r; };
+})();
+/* brouillon automatique (copie locale, ne modifie pas la fiche enregistrée) */
+function kDraftSave() { try { if (!ui.editId || !ui.dirty || $('view-client').classList.contains('hidden')) return; const d = collectForm(true); if (!d) return; localStorage.setItem('ptk_draft', JSON.stringify({id: ui.editId, at: Date.now(), d})); } catch (e) { } }
+function kDraftClear() { try { localStorage.removeItem('ptk_draft'); } catch (e) { } }
+setInterval(kDraftSave, 15000);
+(function () { const _s = saveClient; saveClient = function () { const r = _s.apply(this, arguments); if (r) kDraftClear(); return r; }; })();
+function kDraftAsk() { try { const D = JSON.parse(localStorage.getItem('ptk_draft') || 'null'); if (!D || !byId(D.id) || Date.now() - D.at > 7 * 864e5) return kDraftClear(); const c = byId(D.id);
+  confirmBox('Brouillon non enregistré', `Une modification de <b>${esc(c.pharma || '')}</b> n’a pas été enregistrée (${new Date(D.at).toLocaleString('fr-FR')}).<br>Voulez-vous la récupérer ?`, 'Récupérer', () => { openClient(D.id); setTimeout(() => { try { fillForm(Object.assign({}, byId(D.id), D.d, {id: D.id})); setDirty(true); } catch (e) { } kDraftClear(); }, 400); }); } catch (e) { } }
+setTimeout(() => { if (typeof byId === 'function' && !ui.editId) kDraftAsk(); }, 4000);
 /* ----- Excel ----- */
 async function exXlsx() {
   if (!window.ExcelJS) return toast('Générateur Excel indisponible (connexion Internet requise au premier chargement).', true);
