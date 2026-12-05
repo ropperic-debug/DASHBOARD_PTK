@@ -949,6 +949,20 @@ main{padding-bottom:130px !important}#view-light{padding-bottom:20px}
 .rp-k{font-size:12px;font-weight:800;letter-spacing:.1em;color:#FECACA}.rp-big{font-size:22px;line-height:1.2}
 .rp-w{border:2px solid #fff;color:#fff;border-radius:11px;padding:9px 14px;font-weight:800;font-size:13.5px}.rp-w.on{background:#fff;color:#991B1B}
 .lt-pv{background:#F0F9FF!important;border:2px solid #7DD3FC!important}.lt-pv .lt-h2{color:#075985}
+
+.wy-box{margin:10px 0;padding:12px;border:1px solid #F4B27D;border-radius:12px;background:#FFF7F0}.wy-box .wy-t{font-weight:700;color:#9A3412;margin-bottom:8px}
+#wy-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.wy-i{display:flex;align-items:center;gap:8px;padding:10px;border:1.5px solid #E5E7EB;border-radius:10px;background:#fff;cursor:pointer;text-align:left;font:inherit}.wy-i.on{background:#FFEBD9;border-color:#DE8344;font-weight:700;color:#9A3412}
+#wy-t{width:100%;margin-top:8px;min-height:48px}
+#lt-sum{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.sm-g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.sm-k{padding:8px 10px;border-radius:10px;border:1.5px solid;font-size:12px;min-width:0}.sm-k b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.sm-k.c1{background:#FFEBD9;border-color:#F4B27D;color:#9A3412}.sm-k.c2{background:#DBEAFE;border-color:#7FB0F5;color:#1E3A8A}.sm-k.c3{background:#DCFCE7;border-color:#6FCF97;color:#14532D}.sm-k.c4{background:#EDE4FF;border-color:#B79AF5;color:#4C1D95}.sm-k.c5{background:#FFE1E1;border-color:#F29B9B;color:#991B1B}
+.sm-wait{font-style:italic;opacity:.8}.sm-alert{outline:2px solid #DC2626}.sm-d{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px}.sm-m{padding:2px 8px;border-radius:99px;background:#FEE2E2;color:#991B1B}.sm-z{padding:6px 10px;border-radius:8px;background:#FEF3C7;color:#92400E;font-size:12px}
+.lt-band{background:#E6E9ED!important;border-radius:8px;padding:8px 10px!important}.lt-bi{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#fff;color:#DE8344;align-items:center;justify-content:center;margin-right:8px;vertical-align:middle}.lt-bi svg{width:14px;height:14px}
+.lt-hl.c4 input,.lt-hl.c4 select,.lt-hl.c4 textarea{background:#EDE4FF}.lt-hl.c5 input,.lt-hl.c5 select,.lt-hl.c5 textarea{background:#FFE1E1}.lt-hll{font-weight:700}.lt-hide{display:none!important}
+.lt-typeg{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}.lt-typeg label{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 8px;border:1.5px solid #E5E7EB;border-radius:10px;cursor:pointer;background:#fff;font-weight:600}.lt-typeg label:has(input:checked){background:#CCFBF1;border-color:#2DD4BF}.lt-typeg input{display:none}
+#lt-fact{display:flex;position:fixed;left:0;right:0;bottom:56px;z-index:60;background:#fff;border-top:1px solid #E5E7EB;padding:6px;gap:6px;justify-content:space-around;box-shadow:0 -2px 8px rgba(0,0,0,.1)}#lt-fact a,#lt-fact button{flex:1;text-align:center;padding:8px 4px;border:0;background:#FFEBD9;border-radius:10px;color:#9A3412;font:600 12px inherit;text-decoration:none}
+@media(min-width:1024px){#lt-fact{display:none!important}}@media(max-width:700px){.sm-g{grid-template-columns:repeat(2,1fr)}.lt-typeg{grid-template-columns:1fr}}
+.sc-ov{position:fixed;inset:0;z-index:9999;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center}.sc-h{display:flex;justify-content:space-between;width:100%;padding:10px 14px}.sc-h button,.sc-b button,.sc-fl button,.sc-tl button{background:#374151;color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit}.sc-m{font-size:12px;opacity:.8;padding-bottom:6px}.sc-st{flex:1;display:flex;align-items:center;justify-content:center;touch-action:none}
+.sc-b,.sc-fl,.sc-tl{display:flex;gap:8px;padding:8px;flex-wrap:wrap;justify-content:center}.sc-b .p,.sc-fl .on{background:#DE8344!important}.sc-tl label{display:flex;align-items:center;gap:4px}
 </style>
 </head>
 <body class="min-h-screen font-sans antialiased">
@@ -1778,7 +1792,7 @@ main{padding-bottom:130px !important}#view-light{padding-bottom:20px}
 <li><b>V4.17.1</b> : <b>Secteur plus lisible</b> : robots signés en petits points verts (l'icône du modèle apparaît en zoomant), numéros affichés seulement pour les départements du secteur, carte plus haute, et liste « Robots signés » sous la carte (clic = zoom sur la pharmacie).</li>
 <li><b>V4.17.2</b> : <b>correction d'affichage</b> : le cadre « Potentiel à signer » (accueil, Ventes) s'affichait en désordre, avec du texte superposé à gauche. Il est de nouveau normal.</li>
 <li><b>V4.17.3</b> : <b>sauts de page de la synthèse PDF</b> : « Votre offre chiffrée » tient maintenant sur la même page que l'en-tête de l'offre et les indicateurs clés quand il manque très peu de place (au lieu de passer sur la page suivante en laissant la moitié de la page vide). La page suivante est ainsi mieux remplie.</li>
-<li><b>Light 1.18.0</b> : Accueil : bloc « Prévues sur la paie du mois » ; Paie : mois en cours sélectionnable ; logo Pharmathek = retour Accueil ; carte Pharmacies : un clic ou 2 lettres suffisent (sans Entrée).</li><li><b>Light 1.17.1</b> : mobile : la bande Rappels est toujours visible, même sans rappel (boutons + et micro).</li><li><b>Light 1.17.0</b> : Accueil : cartes dans l’ordre Pharmacies, Devis, Extractions, Commissions, Rappels ; bloc « Mes commissions » retiré ; nouveaux Rappels (tuile, bande jaune sur mobile, création à la voix, alerte avec son et voix).</li><li><b>Light 1.16.0</b> : Paie : « Versé (fiche de paye) », « Prévu par le contrat » et « Écart à expliquer » (étiquette « Non contractuel ou non expliqué »).</li><li><b>Light 1.15.1</b> : fiche : le bloc « Implantation du robot : plans et photos » est maintenant visible dans la fiche, juste sous « Robot à coter » (coller, glisser-déposer, 6 images, légendes, ordre), en plus de l’éditeur d’offre.</li><li><b>Light 1.15.0</b> : offre : retour du bloc « Implantation du robot : plans et photos » (coller, glisser-déposer, 6 images, légendes, ordre) repris dans le PDF client ; rappel « plans d’implantation » dans le bandeau de la fiche ; capacité : avertissements quand la ligne stock / horizon n’apparaîtra pas sur le PDF, case horizon cochée par défaut si une extraction existe, bouton « Faire l’extraction de cette pharmacie », message « le stock dépasse la capacité du robot ».</li><li><b>Light 1.14.0</b> : Paie plus claire : trois cases (versé, écart sur la paie, pas encore payé), états en mots simples (« Pointée, conforme », « Pointée · écart de X € », « En litige », « Pas encore payée »), anciennes commissions « à vérifier » groupées par année avec « Marquer payées » (confirmation + annulation) ; accueil : écarts de la dernière paie seulement ; PDF récapitulatif refait (3 cases, à réclamer, anciennes à part, sans saut de page au milieu d’un tableau) ; marge en bas des pages (barre de navigation).</li><li><b>Light 1.13.0</b> : offre : bloc « Capacité du robot » : champ stock actuel (repris de l’extraction, modifiable), curseur d’horizon de vente 6 à 30 jours, besoin en boîtes, à commander, remplissage, horizon maximum du robot ; ligne optionnelle sur le PDF client.</li><li><b>Light 1.12.0</b> : fiche : pastille orange « Offre(s) » en haut à droite, avec le numéro de chaque offre et une liste au clic (changer d’offre, nouvelle offre, 3 maximum) ; bouton « Offre » retiré de la barre du bas.</li><li><b>Light 1.11.0</b> : fiche : bandeau orange « Offre commerciale » en haut (résumé, PDF, créer / modifier) et bouton dans la barre du bas ; PDF de l’offre : « Inclus » en une ligne discrète, remise commerciale plus visible.</li><li><b>Light 1.10.0</b> : fiche : photos de l’officine (plusieurs à la fois ou prise sur mobile, légende, compte à rebours, suppression automatique 60 jours après l’ajout, bouton « Garder 60 jours de plus ») ; 3 devis maximum par pharmacie (compteur n / 3, bouton d’ajout grisé à 3) ; synthèse Excel retravaillée (bandeau, indicateurs, tableaux mensuel et hit-parade ABC, couverture colorée, filtres, quadrillage masqué sur les onglets de présentation).</li><li><b>Light 1.9.0</b> : Extractions : curseur « horizon de vente » (6 à 30 jours) qui calcule le nombre de boîtes nécessaires, l’écart avec le stock et le remplissage du robot ; synthèse PDF, page 4 : nouvelle présentation d’Euclid3D (comparaison avec un robot concurrent limité à 3 boîtes par cycle, barre de capacité, atouts en avant).</li><li><b>Light 1.8.3</b> : Pharmacies : taper un numéro de département (ex. 45) ou plusieurs (45 18) dans la recherche ne montre plus que les pharmacies dont le code postal commence par ce numéro.</li><li><b>Light 1.8.2</b> : Extractions : lecture du fichier « Ventilation des produits par mois (Qte) » (colonnes Code, Nom, Stock, TVA, PrixV TTC, 12 mois, Total) : codes CIP reconnus même avec des espaces, ligne Total ignorée, période lue dans le titre ; avertissement car ce format n’a ni zone géographique ni prix d’achat.</li><li><b>Light 1.8.1</b> : fiche d’un projet : nouveau bloc « Robot à coter » (longueur, hauteur et largeur maximales en mètres, nombre de sorties d’éjection, modèle GENESI / SINTESI SLIM / SINTESI XL, commentaire), placé au-dessus de « L’officine ».</li><li><b>Light 1.8.0</b> : envoi par e-mail du rapport hebdomadaire (robots signés, ventes additionnelles, projets en cours, perdus) : carte de rappel sur l’accueil, fichier Excel de suivi, destinataires À et Copie paramétrables, objet et message modifiables, rappel chaque vendredi.</li><li><b>Light 1.7.2</b> : Extractions : choix du robot compact (icônes, robot choisi bien visible, Euclid3D en interrupteur Affiché / Masqué) ; mention de la base officielle retirée de la synthèse PDF et Excel ; page 2 du PDF en vert.</li><li><b>Light 1.7.1</b> : synthèse : « stock géré par le robot » à la place de « stock à loger » ; icône du robot choisi (SLIM, XL ou GENESI) à la place de la photo, cadrée sur la page de garde et sur la dernière page ; indicateurs « Moyenne / jour » et « Couverture » en vert ; Euclid3D : « jusqu’à 520 boîtes délivrées / heure » et photo réduite.</li><li><b>Light 1.7.0</b> : Extractions : nouveaux critères saisissables (prix d’achat plafond, ventes minimum, jours d’ouverture) ; synthèse PDF en 4 pages (méthode de tri détaillée avec les motifs d’écart, tableau par mois calendaire avec variations, hit-parade détaillé avec prix d’achat et classement ABC, valeur du stock) ; page finale avec choix cochable du robot (SINTESI SLIM, SINTESI XL ou GENESI) et mise en avant d’Euclid3D ; en-têtes allégés ; Excel complété (prix d’achat, mois calendaire).</li><li><b>Light 1.6.5</b> : Extractions : la pharmacie doit être choisie en cliquant sur son nom dans la liste (indication ajoutée) ; PDF et Excel refusés tant qu’aucune pharmacie n’est choisie, pour que ses coordonnées figurent toujours sur la synthèse.</li><li><b>Light 1.6.4</b> : Extractions : bandeau de contrôle de la base officielle des médicaments (rouge si non chargée, orange si plus de 30 jours, vert sinon), explication en 3 étapes, produits absents de la base regroupés sous « Hors base officielle », date de la base inscrite sur la synthèse PDF et Excel.</li><li><b>Light 1.6.3</b> : Extractions : accepte aussi un fichier Excel (.xlsx), un TXT ou PDF contenant des codes CIP et des quantités (analyse du stock seul) ; lecture du CSV plus tolérante ; la fenêtre de choix n’est plus filtrée.</li><li><b>Light 1.6.2</b> : lecture plus tolérante du CSV EXPROD.</li><li><b>Light 1.6.1</b> : Extractions : le choix de la pharmacie ne propose plus que les projets en cours (ni signées ni perdues), avec filtre par département, par étape et recherche par nom ; la liste reste vide tant qu’aucun filtre n’est choisi.</li>
+<li><b>Light 1.19.0</b> : fiche refondue (bandeau résumé, « Pourquoi se robotiser », montant issu de l’offre, titres à icônes), scanner de documents, rappel automatique de la prochaine action, voyant « Prêt à chiffrer », alerte « dossier qui dort », barre d’actions mobile.</li><li><b>Light 1.18.0</b> : Accueil : bloc « Prévues sur la paie du mois » ; Paie : mois en cours sélectionnable ; logo Pharmathek = retour Accueil ; carte Pharmacies : un clic ou 2 lettres suffisent (sans Entrée).</li><li><b>Light 1.17.1</b> : mobile : la bande Rappels est toujours visible, même sans rappel (boutons + et micro).</li><li><b>Light 1.17.0</b> : Accueil : cartes dans l’ordre Pharmacies, Devis, Extractions, Commissions, Rappels ; bloc « Mes commissions » retiré ; nouveaux Rappels (tuile, bande jaune sur mobile, création à la voix, alerte avec son et voix).</li><li><b>Light 1.16.0</b> : Paie : « Versé (fiche de paye) », « Prévu par le contrat » et « Écart à expliquer » (étiquette « Non contractuel ou non expliqué »).</li><li><b>Light 1.15.1</b> : fiche : le bloc « Implantation du robot : plans et photos » est maintenant visible dans la fiche, juste sous « Robot à coter » (coller, glisser-déposer, 6 images, légendes, ordre), en plus de l’éditeur d’offre.</li><li><b>Light 1.15.0</b> : offre : retour du bloc « Implantation du robot : plans et photos » (coller, glisser-déposer, 6 images, légendes, ordre) repris dans le PDF client ; rappel « plans d’implantation » dans le bandeau de la fiche ; capacité : avertissements quand la ligne stock / horizon n’apparaîtra pas sur le PDF, case horizon cochée par défaut si une extraction existe, bouton « Faire l’extraction de cette pharmacie », message « le stock dépasse la capacité du robot ».</li><li><b>Light 1.14.0</b> : Paie plus claire : trois cases (versé, écart sur la paie, pas encore payé), états en mots simples (« Pointée, conforme », « Pointée · écart de X € », « En litige », « Pas encore payée »), anciennes commissions « à vérifier » groupées par année avec « Marquer payées » (confirmation + annulation) ; accueil : écarts de la dernière paie seulement ; PDF récapitulatif refait (3 cases, à réclamer, anciennes à part, sans saut de page au milieu d’un tableau) ; marge en bas des pages (barre de navigation).</li><li><b>Light 1.13.0</b> : offre : bloc « Capacité du robot » : champ stock actuel (repris de l’extraction, modifiable), curseur d’horizon de vente 6 à 30 jours, besoin en boîtes, à commander, remplissage, horizon maximum du robot ; ligne optionnelle sur le PDF client.</li><li><b>Light 1.12.0</b> : fiche : pastille orange « Offre(s) » en haut à droite, avec le numéro de chaque offre et une liste au clic (changer d’offre, nouvelle offre, 3 maximum) ; bouton « Offre » retiré de la barre du bas.</li><li><b>Light 1.11.0</b> : fiche : bandeau orange « Offre commerciale » en haut (résumé, PDF, créer / modifier) et bouton dans la barre du bas ; PDF de l’offre : « Inclus » en une ligne discrète, remise commerciale plus visible.</li><li><b>Light 1.10.0</b> : fiche : photos de l’officine (plusieurs à la fois ou prise sur mobile, légende, compte à rebours, suppression automatique 60 jours après l’ajout, bouton « Garder 60 jours de plus ») ; 3 devis maximum par pharmacie (compteur n / 3, bouton d’ajout grisé à 3) ; synthèse Excel retravaillée (bandeau, indicateurs, tableaux mensuel et hit-parade ABC, couverture colorée, filtres, quadrillage masqué sur les onglets de présentation).</li><li><b>Light 1.9.0</b> : Extractions : curseur « horizon de vente » (6 à 30 jours) qui calcule le nombre de boîtes nécessaires, l’écart avec le stock et le remplissage du robot ; synthèse PDF, page 4 : nouvelle présentation d’Euclid3D (comparaison avec un robot concurrent limité à 3 boîtes par cycle, barre de capacité, atouts en avant).</li><li><b>Light 1.8.3</b> : Pharmacies : taper un numéro de département (ex. 45) ou plusieurs (45 18) dans la recherche ne montre plus que les pharmacies dont le code postal commence par ce numéro.</li><li><b>Light 1.8.2</b> : Extractions : lecture du fichier « Ventilation des produits par mois (Qte) » (colonnes Code, Nom, Stock, TVA, PrixV TTC, 12 mois, Total) : codes CIP reconnus même avec des espaces, ligne Total ignorée, période lue dans le titre ; avertissement car ce format n’a ni zone géographique ni prix d’achat.</li><li><b>Light 1.8.1</b> : fiche d’un projet : nouveau bloc « Robot à coter » (longueur, hauteur et largeur maximales en mètres, nombre de sorties d’éjection, modèle GENESI / SINTESI SLIM / SINTESI XL, commentaire), placé au-dessus de « L’officine ».</li><li><b>Light 1.8.0</b> : envoi par e-mail du rapport hebdomadaire (robots signés, ventes additionnelles, projets en cours, perdus) : carte de rappel sur l’accueil, fichier Excel de suivi, destinataires À et Copie paramétrables, objet et message modifiables, rappel chaque vendredi.</li><li><b>Light 1.7.2</b> : Extractions : choix du robot compact (icônes, robot choisi bien visible, Euclid3D en interrupteur Affiché / Masqué) ; mention de la base officielle retirée de la synthèse PDF et Excel ; page 2 du PDF en vert.</li><li><b>Light 1.7.1</b> : synthèse : « stock géré par le robot » à la place de « stock à loger » ; icône du robot choisi (SLIM, XL ou GENESI) à la place de la photo, cadrée sur la page de garde et sur la dernière page ; indicateurs « Moyenne / jour » et « Couverture » en vert ; Euclid3D : « jusqu’à 520 boîtes délivrées / heure » et photo réduite.</li><li><b>Light 1.7.0</b> : Extractions : nouveaux critères saisissables (prix d’achat plafond, ventes minimum, jours d’ouverture) ; synthèse PDF en 4 pages (méthode de tri détaillée avec les motifs d’écart, tableau par mois calendaire avec variations, hit-parade détaillé avec prix d’achat et classement ABC, valeur du stock) ; page finale avec choix cochable du robot (SINTESI SLIM, SINTESI XL ou GENESI) et mise en avant d’Euclid3D ; en-têtes allégés ; Excel complété (prix d’achat, mois calendaire).</li><li><b>Light 1.6.5</b> : Extractions : la pharmacie doit être choisie en cliquant sur son nom dans la liste (indication ajoutée) ; PDF et Excel refusés tant qu’aucune pharmacie n’est choisie, pour que ses coordonnées figurent toujours sur la synthèse.</li><li><b>Light 1.6.4</b> : Extractions : bandeau de contrôle de la base officielle des médicaments (rouge si non chargée, orange si plus de 30 jours, vert sinon), explication en 3 étapes, produits absents de la base regroupés sous « Hors base officielle », date de la base inscrite sur la synthèse PDF et Excel.</li><li><b>Light 1.6.3</b> : Extractions : accepte aussi un fichier Excel (.xlsx), un TXT ou PDF contenant des codes CIP et des quantités (analyse du stock seul) ; lecture du CSV plus tolérante ; la fenêtre de choix n’est plus filtrée.</li><li><b>Light 1.6.2</b> : lecture plus tolérante du CSV EXPROD.</li><li><b>Light 1.6.1</b> : Extractions : le choix de la pharmacie ne propose plus que les projets en cours (ni signées ni perdues), avec filtre par département, par étape et recherche par nom ; la liste reste vide tant qu’aucun filtre n’est choisi.</li>
 <li><b>Light 1.6.0</b> : <b>nouvel accueil</b> (tuiles arrondies, « À surveiller », « Réserves à lever », « Commissions à pointer » limitées aux 4 derniers mois, recherche de pharmacie) ; <b>synthèse des extractions</b> : nom et coordonnées de la pharmacie (adresse, CIP, groupement, LGO, titulaire) sur le PDF et l’Excel, pied de page personnalisé, <b>hit-parade</b> des références les plus vendues au choix (10, 15 ou 20) avec médailles.</li>
 <li><b>Light 1.5.0</b> : fiche d’un projet en cours : toutes les informations de l’officine (activité, temps de délivrance, déplacements, réception des commandes) sont regroupées dans un seul tableau compact sur deux colonnes, avec un interrupteur « pris en compte » par ligne ; ligne « compatibilité avec le robot » supprimée.</li>
 <li><b>Light 1.4.1</b> : fiches des projets en cours : retour du LGO, du nombre de postes, des dossiers par jour, des boîtes et du stock. Page Paie : l’écart d’arrondi (moins de 1 €) entre le total de la fiche et les dossiers cochés est corrigé automatiquement sur le dossier qui a déjà un écart.</li>
@@ -2652,7 +2666,7 @@ const lc1 = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 const addr = c => [c.rue, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 const depOf = c => { const cp = String(c.cp || '').trim(); if (/^\d{5}$/.test(cp)) return cp.slice(0, 2); const d = String(c.dep || '').trim().toUpperCase(); return /^(\d{2,3}|2[AB])$/.test(d) ? d.padStart(2, '0') : ''; };
 const enc = encodeURIComponent;
-const APP_VERSION = 'Light 1.18.0';
+const APP_VERSION = 'Light 1.19.0';
 const __boot = (() => { const g = k => { try { return localStorage.getItem(k); } catch { return null; } }; return {d: g('ptk_clients_v2'), s: g('ptk_user_settings'), v: g('ptk_app_version')}; })();
 const store = {
   load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
@@ -8420,6 +8434,7 @@ function genOffre0(id, K0) {
     const bg = 3, bw2 = (CW - 17 - bg * 2) / 3; [['30 %', a1, 'À la signature'], ['50 %', a2, 'Au début de la production'], ['20 %', a3, 'À la mise en service']].forEach((x, i) => { const xx = M + 9 + i * (bw2 + bg); doc.setFillColor(255, 247, 237); doc.setDrawColor(253, 186, 116); doc.setLineWidth(.3); doc.roundedRect(xx, y0 + 48, bw2, 11, 2.4, 2.4, 'FD'); K.font(11.5, 'bold', PK.ord); doc.text(x[0], xx + 3.4, y0 + 54.2); const pw0 = doc.getTextWidth(x[0]); K.font(8.6, 'bold', PK.ink); K.t(eur(x[1]), xx + 3.4 + pw0 + 2.6, y0 + 54.2); K.font(6.4, 'normal', PK.mut); K.t(x[2], xx + 3.4, y0 + 57.4); });
     K.font(6.2, 'normal', PK.mut); doc.text(pnt, M + 9, y0 + 62.6, {lineHeightFactor: 1.2}); }
   K.y = y0 + hh + 4;
+  if (!K0 && (c.motifs || []).length) { K.need(16); lab('Pourquoi ce projet', M, K.y + 3, PK.ord, 5.8); let xx = M, yy = K.y + 6; c.motifs.forEach(kk => { const t = ltMotLab(kk); if (!t) return; K.font(6.2, 'bold', GRN); const w = doc.getTextWidth(pdfTxt(t.toUpperCase())) + t.length * .35 + 5; if (xx + w > M + CW) { xx = M; yy += 6.2; } pill(t, xx, yy, GRNL, GRN); xx += w + 2; }); K.y = yy + 8; }
   // ===== Indicateurs clés
   if (!K0 && SX('kpi') && (o.tech?.capacite || o.tech?.dims || o.tech?.poids || o.tech?.poidsM2 || m.mensuel)) {
   sect('Indicateurs clés', 'chart-line', 40, 'offre');
@@ -11431,7 +11446,7 @@ async function fpPurge() { const lim = Date.now() - FP_DAYS * 864e5; const a = a
 function fpShrink(file) { return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { const m = 1280, k = Math.min(1, m / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); URL.revokeObjectURL(u); res(cv.toDataURL('image/jpeg', 0.72)); }; im.onerror = () => { URL.revokeObjectURL(u); rej(); }; im.src = u; }); }
 function fpInit() { if ($('lt-ph')) return; const s = $('sec-2'); if (!s) return; const t = document.createElement('div'); t.id = 'lt-ph'; t.className = 'rq-sec';
   t.innerHTML = `<div class="rq-h">PHOTOS DE L’OFFICINE <span id="ph-n" class="ph-n"></span></div><div class="rq-sub">Supprimées automatiquement ${FP_DAYS} jours après l’ajout. Conservées sur cet appareil uniquement.</div>
-  <div style="display:flex;gap:8px;padding:6px 0 12px;flex-wrap:wrap"><label class="btn btn-p" style="cursor:pointer"><i class="fas fa-image"></i>Ajouter des photos<input id="ph-in" type="file" accept="image/*" multiple style="display:none" onchange="fpAdd(this)"></label><label class="btn btn-g" style="cursor:pointer"><i class="fas fa-camera"></i>Prendre une photo<input type="file" accept="image/*" capture="environment" style="display:none" onchange="fpAdd(this)"></label></div>
+  <div style="display:flex;gap:8px;padding:6px 0 12px;flex-wrap:wrap"><label class="btn btn-p" style="cursor:pointer"><i class="fas fa-image"></i>Ajouter des photos<input id="ph-in" type="file" accept="image/*" multiple style="display:none" onchange="fpAdd(this)"></label><label class="btn btn-g" style="cursor:pointer"><i class="fas fa-camera"></i>Prendre une photo<input type="file" accept="image/*" capture="environment" style="display:none" onchange="fpAdd(this)"></label><button type="button" class="btn btn-g" onclick="scOpen()"><i class="fas fa-file-lines"></i>Scanner un document</button></div>
   <div id="ph-g" class="ph-g"></div>`;
   s.parentElement.insertBefore(t, s); }
 function fpImpl() { const ib = $('f-impl-box'), r = $('lt-rq'); if (ib && r && r.nextElementSibling !== ib) r.insertAdjacentElement('afterend', ib); }
@@ -11649,6 +11664,211 @@ function rpAlert(r) {
 function rpSnooze(id) { const r = rpAll().find(x => x.id === id); if (!r) return; r.at = rpIso(new Date(Date.now() + 3600000)); r.al = ''; rpSave(); rpAlClose(id); rpRender(); }
 function rpTick() { if ($('rp-al')) return; const r = rpActive().find(x => rpLate(x) && x.al !== x.at); if (r) rpAlert(r); }
 (function () { try { const lim = rpIso(new Date(Date.now() - 30 * 86400000)).slice(0, 10); settings.rappels = rpAll().filter(r => !r.done || r.done >= lim); } catch (e) { } setTimeout(() => { try { rpRender(); rpTick(); } catch (e) { } }, 1500); setInterval(() => { try { rpTick(); const b = $('lt-rpbar'); if (b && rpActive().length) rpRender(); } catch (e) { } }, 20000); })();
+
+/* ================= Fiche refondue (Light 1.19.0) ================= */
+const LT_MOT = [['rapid', 'Rapidité de délivrance'], ['secu', 'Sécurisation de la délivrance'], ['serial', 'Sérialisation | E-Prescription'], ['stock', 'Optimisation des stocks'], ['temps', 'Gain de temps et confort'], ['espace', 'Optimisation de l’espace'], ['patient', 'Accompagnement patient'], ['ergo', 'Ergonomie']];
+const ltMotLab = k => { const x = LT_MOT.find(m => m[0] === k); return x ? x[1] : ''; };
+const LT_IC = {
+  bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>', cube: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>', euro: '<path d="M18 6.5A7 7 0 106 12a7 7 0 0012 5.5"/><path d="M4 10h9M4 14h9"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>', flag: '<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
+  store: '<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>', ruler: '<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>', note: '<path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h5"/>',
+  file: '<path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>', phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/>', scan: '<path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 9h8M8 12h8M8 15h5"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', home: '<path d="M3 21V9l9-6 9 6v12z"/><path d="M9 21v-7h6v7"/>'
+};
+const ltSvg = (k, w = 16) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${LT_IC[k]}</svg>`;
+
+/* --- Bloc « Pourquoi se robotiser ? » --- */
+function ltWhyInit() {
+  if ($('lt-why')) return; const s = $('sec-1'); if (!s) return; const w = document.createElement('div'); w.id = 'lt-why'; w.className = 'wy-box';
+  w.innerHTML = `<div class="wy-l"><span class="wy-lb">${ltSvg('bulb')}Pourquoi se robotiser ?</span></div><div class="wy-g" id="wy-g">${LT_MOT.map(([k, l]) => `<button type="button" class="wy-i" data-k="${k}" onclick="ltWhyTog(this)"><b></b>${l}</button>`).join('')}</div>
+  <textarea id="wy-t" class="inp wy-t" rows="2" placeholder="Dans les mots du client : pourquoi ce projet maintenant ?" oninput="try{setDirty(true)}catch(e){};ltSumDraw()"></textarea>`;
+  s.insertAdjacentElement('afterend', w);
+}
+function ltWhyGet() { const g = $('wy-g'); return g ? [...g.querySelectorAll('.wy-i.on')].map(b => b.dataset.k) : null; }
+function ltWhyTog(b) { b.classList.toggle('on'); try { setDirty(true); } catch (e) { } ltSumDraw(); }
+function ltWhyFill(c) { ltWhyInit(); const g = $('wy-g'); if (!g) return; const S = new Set((c && c.motifs) || []); g.querySelectorAll('.wy-i').forEach(b => b.classList.toggle('on', S.has(b.dataset.k))); $('wy-t').value = (c && c.motifTxt) || ''; }
+(function () {
+  const _f = fillForm; fillForm = function (c) { const r = _f.apply(this, arguments); try { ltWhyFill(c); } catch (e) { } try { ltFicheDeco(); } catch (e) { } return r; };
+  const _r = collectRaw; collectRaw = function () { const d = _r.apply(this, arguments); try { const m = ltWhyGet(); if (m) { d.motifs = m; d.motifTxt = ($('wy-t').value || '').trim(); } } catch (e) { } return d; };
+})();
+
+/* --- Décors : icônes sur les titres, libellés colorés, montant masqué --- */
+function ltFicheDeco() {
+  const IC = {'sec-1': 'target', 'sec-4': 'file', 'sec-3': 'bulb', 'sec-6': 'file', 'sec-5': 'note'};
+  Object.keys(IC).forEach(id => { const e = $(id); if (!e || e.querySelector('.lt-bi')) return; const s = document.createElement('span'); s.className = 'lt-bi'; s.innerHTML = ltSvg(IC[id], 18); e.insertBefore(s, e.children[1] || null); e.classList.add('lt-band'); });
+  const HL = {'f-decision': 'c4', 'f-next': 'c5'};
+  Object.keys(HL).forEach(id => { const i = $(id); if (!i) return; i.classList.add('lt-hl', HL[id]); const p = i.closest('div'); const l = p && p.querySelector('label'); if (l) l.classList.add('lt-hll', HL[id]); });
+  const fm = $('f-montant'); if (fm) { const p = fm.closest('div'); if (p && !p.classList.contains('lt-hide')) { let q = p; while (q.parentElement && q.parentElement.querySelectorAll('input,select,textarea').length < 2 && q.parentElement.id !== 'view-client') q = q.parentElement; p.classList.add('lt-hide'); } }
+  const ty = document.querySelector('input[name=f-type]'); if (ty) { const g = ty.closest('div'); if (g) g.classList.add('lt-typeg'); }
+}
+
+/* --- Bandeau résumé + dossier --- */
+function ltNextOf(c) { const n = (typeof effNext === 'function') ? effNext(c) : c; return n && n.nextDate ? n : null; }
+function ltChecks(c) {
+  const why = ltWhyGet() || c.motifs || [], typ = (document.querySelector('input[name=f-type]:checked') || {}).value || c.typeProjet, dec = ($('f-decision') && $('f-decision').value) || c.dateDecision;
+  const g = id => ($(id) && $(id).value) || '', rb = c.rbq || {}, dims = (g('rq-l') || rb.l) && (g('rq-h') || rb.h) && (g('rq-w') || rb.w), o = c.offre, hasO = !!(o && (o.lignes || []).length);
+  return [['Pourquoi se robotiser', !!why.length], ['Type de projet', !!typ], ['Décision probable', !!dec], ['Dimensions du robot à coter', !!dims], ['Plan d’implantation', IMPL.id === c.id && IMPL.imgs.length > 0], ['Devis exporté / offre', hasO], ['Prochaine action', !!ltNextOf(c)]];
+}
+function ltSumDraw() {
+  const c = byId(ui.editId), b = $('lt-fbar'); if (!c || !b) return; let s = $('lt-sum'); if (!s) { s = document.createElement('div'); s.id = 'lt-sum'; b.insertBefore(s, b.firstChild); }
+  const why = ltWhyGet() || c.motifs || [], o = c.offre, hasO = !!(o && (o.lignes || []).length), nx = ltNextOf(c);
+  const model = (o && o.robot ? String(o.robot).replace(/^Robot /, '') : '') || (c.robots || [])[0] || '—';
+  const typ = (document.querySelector('input[name=f-type]:checked') || {}).value || c.typeProjet, typL = TYPES_PROJET[typ] ? (typ === 'seule' ? 'Robotisation seule' : 'Robotisation ' + TYPES_PROJET[typ].toLowerCase()) : 'Type de projet à choisir';
+  const dec = ($('f-decision') && $('f-decision').value) || c.dateDecision, dd = dec ? -daysSince(dec) : null;
+  const mont = (hasO || c.step === 'Signé') && c.montant ? eur(c.montant) + ' HT' : '';
+  const K = ltChecks(c), ok = K.filter(x => x[1]).length, pct = Math.round(ok / K.length * 100), miss = K.filter(x => !x[1]);
+  const dorm = isActive(c) && c.step !== 'Signé' && !nx && ((typeof idleOf === 'function' && idleOf(c, 15)) || (dd !== null && dd <= 30));
+  const card = (cl, ic, lb, big, sm, extra = '') => `<div class="sm-k ${cl}${extra}"><small>${ltSvg(ic, 14)}${lb}</small><b>${big}</b><em>${sm}</em></div>`;
+  s.innerHTML = `<div class="sm-g">${card('c1', 'bulb', 'POURQUOI', esc(ltMotLab(why[0]) || 'À définir'), why.length > 1 ? '+ ' + (why.length - 1) + ' autre' + (why.length > 2 ? 's' : '') : ' ')}${card('c2', 'cube', 'MODÈLE RETENU', esc(model), esc(typL))}${mont ? card('c3', 'euro', 'MONTANT HT', mont, o && o.ref ? 'Offre n° ' + esc(o.ref) : ' ') : card('c3 sm-wait', 'euro', 'MONTANT HT', 'En attente de l’offre', 'apparaît après la synthèse')}${card('c4', 'cal', 'DÉCISION PROBABLE', dec ? fmtD(dec) : 'À fixer', dd === null ? ' ' : dd >= 0 ? 'dans ' + dd + ' jour' + (dd > 1 ? 's' : '') : 'dépassée de ' + (-dd) + ' j')}${card('c5' + (nx ? '' : ' sm-alert'), 'flag', 'PROCHAINE ACTION', nx ? esc((typeof RAP_T !== 'undefined' && RAP_T[nx.nextType] && RAP_T[nx.nextType].label) || nx.nextType || 'Action') : 'Aucune prévue', nx ? esc(String(nx.nextDate).slice(8, 10) + '/' + String(nx.nextDate).slice(5, 7) + (String(nx.nextDate).length > 10 ? ' à ' + String(nx.nextDate).slice(11, 16) : '')) : 'à planifier')}</div>
+  <div class="sm-d"><svg width="46" height="46" viewBox="0 0 54 54"><circle cx="27" cy="27" r="22" fill="none" stroke="#E8EBEF" stroke-width="6"/><circle cx="27" cy="27" r="22" fill="none" stroke="${pct >= 80 ? '#16A34A' : pct >= 50 ? '#EAB308' : '#EF4444'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(pct * 1.382).toFixed(0)} 139" transform="rotate(-90 27 27)"/></svg><div style="display:flex;flex-direction:column"><b>${pct} % complet</b><small>${miss.length ? 'À compléter : ' + miss.map(x => `<span class="sm-m">${x[0]}</span>`).join('') : 'Dossier prêt'}</small></div>${dorm ? '<span class="sm-z">Dossier qui dort : aucune action prévue</span>' : ''}</div>`;
+}
+(function () { const _b = ltFbar; ltFbar = function () { const r = _b.apply(this, arguments); try { ltWhyInit(); ltFicheDeco(); ltSumDraw(); ltFact(); } catch (e) { console.warn(e); } return r; }; })();
+document.addEventListener('change', e => { if (e.target && e.target.closest && e.target.closest('#view-client')) setTimeout(() => { try { ltSumDraw(); } catch (x) { } }, 50); });
+
+/* --- Barre d'actions du bas (mobile) --- */
+function ltFact() {
+  const c = byId(ui.editId); let a = $('lt-fact'); if (!c) { if (a) a.remove(); return; }
+  if (!a) { a = document.createElement('div'); a.id = 'lt-fact'; document.body.appendChild(a); }
+  const tel = String(c.telPort || c.telFixe || '').replace(/[^\d+]/g, '');
+  a.innerHTML = `${tel ? `<a href="tel:${tel}">${ltSvg('phone', 20)}Appeler</a>` : `<span class="off">${ltSvg('phone', 20)}Appeler</span>`}${c.email ? `<a href="mailto:${esc(c.email)}">${ltSvg('mail', 20)}E-mail</a>` : `<span class="off">${ltSvg('mail', 20)}E-mail</span>`}<button type="button" onclick="scOpen()">${ltSvg('scan', 20)}Scanner</button><button type="button" class="p" onclick="openOffre(${c.id})">${ltSvg('file', 20)}Offre</button>`;
+}
+setInterval(() => { const a = $('lt-fact'); if (a) { const f = $('f-banner'); a.style.display = f && f.offsetParent !== null ? '' : 'none'; } }, 700);
+
+/* --- Prêt à chiffrer : prévient avant la première offre --- */
+(function () {
+  const _o = openOffre; openOffre = function (id) {
+    const c = byId(id); if (c && !LT.skipGate && !(c.offre && (c.offre.lignes || []).length) && !c.offres?.some(x => x.montant)) {
+      const K = ltChecks(c).filter(x => ['Dimensions du robot à coter', 'Plan d’implantation'].includes(x[0]) && !x[1]);
+      if (K.length) { confirmBox('Prêt à chiffrer ?', `Il manque encore : <b>${K.map(x => x[0]).join(' · ')}</b>.<br><br>Mieux vaut les compléter avant de créer l’offre, pour ne pas la refaire.`, '<i class="fas fa-file-lines"></i>Créer l’offre quand même', () => { LT.skipGate = true; try { openOffre(id); } finally { LT.skipGate = false; } }); return; }
+    }
+    return _o.apply(this, arguments);
+  };
+})();
+
+/* --- Prochaine action -> rappel automatique --- */
+function rpSyncNext() {
+  try {
+    const A = rpAll(), now = rpIso(new Date()), lim = rpIso(new Date(Date.now() - 86400000)); let ch = false;
+    clients.forEach(c => {
+      const id = 'n' + c.id, r = A.find(x => x.id === id), nx = isActive(c) ? ltNextOf(c) : null; let at = nx ? String(nx.nextDate).replace(' ', 'T').slice(0, 16) : ''; if (at.length === 10) at += 'T09:00';
+      if (!at || at < lim) { if (r && r.auto && !r.done && !at) { A.splice(A.indexOf(r), 1); ch = true; } return; }
+      const lab = (typeof RAP_T !== 'undefined' && RAP_T[nx.nextType] && RAP_T[nx.nextType].label) || nx.nextType || 'Action', t = lab + ' : ' + c.pharma;
+      if (!r) { A.push({id, t, at, cid: c.id, auto: 1}); ch = true; }
+      else if (r.auto && (r.at !== at || r.t !== t)) { if (r.at !== at) { r.done = ''; r.al = ''; } r.at = at; r.t = t; ch = true; }
+    });
+    if (ch) { rpSave(); rpRender(); }
+  } catch (e) { console.warn(e); }
+}
+setTimeout(rpSyncNext, 2500); setInterval(rpSyncNext, 60000);
+
+/* ================= Scanner un document : redressement, filtres, PDF (Light 1.19.0) ================= */
+const LSC = {pages: [], img: null, q: null, base: null, flt: 'bw', rot: 0, br: 0, out: null, scale: 1};
+function scOpen() {
+  if (!ui.editId) return toast('Ouvrez d’abord une fiche.', true);
+  let i = $('sc-file'); if (i) i.remove(); i = document.createElement('input'); i.type = 'file'; i.id = 'sc-file'; i.accept = 'image/*'; i.setAttribute('capture', 'environment'); i.style.display = 'none';
+  i.onchange = () => { if (i.files[0]) scLoad(i.files[0]); i.remove(); }; document.body.appendChild(i); i.click();
+}
+function scLoad(f) {
+  const im = new Image(), u = URL.createObjectURL(f);
+  im.onload = () => { URL.revokeObjectURL(u);
+    const k = Math.min(1, 2600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    LSC.img = c; LSC.q = scDetect(c); LSC.flt = 'bw'; LSC.rot = 0; LSC.br = 0; scShow('adjust'); };
+  im.onerror = () => toast('Image non lisible.', true); im.src = u;
+}
+function scDetect(cv) {
+  const W = cv.width, H = cv.height, k = 180 / Math.max(W, H), w = Math.max(20, Math.round(W * k)), h = Math.max(20, Math.round(H * k)), t = document.createElement('canvas'); t.width = w; t.height = h; const x = t.getContext('2d'); x.drawImage(cv, 0, 0, w, h);
+  const d = x.getImageData(0, 0, w, h).data, g = new Uint8Array(w * h), hist = new Array(256).fill(0);
+  for (let i = 0; i < w * h; i++) { const v = (d[i * 4] * .299 + d[i * 4 + 1] * .587 + d[i * 4 + 2] * .114) | 0; g[i] = v; hist[v]++; }
+  let sum = 0; for (let i = 0; i < 256; i++) sum += i * hist[i]; let wB = 0, sB = 0, best = 0, th = 128; const tot = w * h;
+  for (let i = 0; i < 256; i++) { wB += hist[i]; if (!wB) continue; const wF = tot - wB; if (!wF) break; sB += i * hist[i]; const mB = sB / wB, mF = (sum - sB) / wF, v = wB * wF * (mB - mF) * (mB - mF); if (v > best) { best = v; th = i; } }
+  const m = new Uint8Array(w * h); let n = 0; for (let i = 0; i < w * h; i++) if (g[i] > th) { m[i] = 1; n++; }
+  const def = () => { const a = .06; return [{x: W * a, y: H * a}, {x: W * (1 - a), y: H * a}, {x: W * (1 - a), y: H * (1 - a)}, {x: W * a, y: H * (1 - a)}]; };
+  if (n < tot * .1 || n > tot * .9) return def();
+  let tl = null, tr = null, br = null, bl = null, a = 1e9, b = -1e9, c2 = -1e9, e = 1e9;
+  for (let y = 1; y < h - 1; y++) for (let xx = 1; xx < w - 1; xx++) { const i = y * w + xx; if (!(m[i] && m[i - 1] && m[i + 1] && m[i - w] && m[i + w])) continue; const s = xx + y, df = xx - y;
+    if (s < a) { a = s; tl = [xx, y]; } if (s > b) { b = s; br = [xx, y]; } if (df > c2) { c2 = df; tr = [xx, y]; } if (df < e) { e = df; bl = [xx, y]; } }
+  if (!tl || !tr || !br || !bl) return def(); const P = p => ({x: p[0] / k, y: p[1] / k}), q = [P(tl), P(tr), P(br), P(bl)];
+  const ar = Math.abs((q[1].x - q[0].x) * (q[3].y - q[0].y) - (q[1].y - q[0].y) * (q[3].x - q[0].x)); if (ar < W * H * .12) return def(); return q;
+}
+function scHomog(src, dst) { // 4 points dst -> src (8 inconnues)
+  const A = [], B = []; for (let i = 0; i < 4; i++) { const {x, y} = dst[i], {x: u, y: v} = src[i]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); B.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); B.push(v); }
+  const n = 8; for (let i = 0; i < n; i++) { let p = i; for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[p][i])) p = r; [A[i], A[p]] = [A[p], A[i]]; [B[i], B[p]] = [B[p], B[i]];
+    for (let r = i + 1; r < n; r++) { const f = A[r][i] / A[i][i]; for (let c = i; c < n; c++) A[r][c] -= f * A[i][c]; B[r] -= f * B[i]; } }
+  const X = new Array(n); for (let i = n - 1; i >= 0; i--) { let s = B[i]; for (let c = i + 1; c < n; c++) s -= A[i][c] * X[c]; X[i] = s / A[i][i]; } return X;
+}
+function scWarp() {
+  const q = LSC.q, d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y); let w = (d(q[0], q[1]) + d(q[3], q[2])) / 2, h = (d(q[0], q[3]) + d(q[1], q[2])) / 2; const k = Math.min(1, 1700 / Math.max(w, h)); w = Math.max(40, Math.round(w * k)); h = Math.max(40, Math.round(h * k));
+  const H = scHomog(q, [{x: 0, y: 0}, {x: w, y: 0}, {x: w, y: h}, {x: 0, y: h}]), S = LSC.img, sx = S.getContext('2d').getImageData(0, 0, S.width, S.height), sd = sx.data, SW = S.width, SH = S.height;
+  const o = document.createElement('canvas'); o.width = w; o.height = h; const ox = o.getContext('2d'), od = ox.createImageData(w, h), D = od.data;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const z = H[6] * x + H[7] * y + 1, u = (H[0] * x + H[1] * y + H[2]) / z, v = (H[3] * x + H[4] * y + H[5]) / z, i = (y * w + x) * 4;
+    if (u < 0 || v < 0 || u >= SW - 1 || v >= SH - 1) { D[i] = D[i + 1] = D[i + 2] = 255; D[i + 3] = 255; continue; }
+    const x0 = u | 0, y0 = v | 0, fx = u - x0, fy = v - y0, a = (y0 * SW + x0) * 4, b = a + 4, c = a + SW * 4, e = c + 4;
+    for (let ch = 0; ch < 3; ch++) D[i + ch] = sd[a + ch] * (1 - fx) * (1 - fy) + sd[b + ch] * fx * (1 - fy) + sd[c + ch] * (1 - fx) * fy + sd[e + ch] * fx * fy; D[i + 3] = 255; }
+  ox.putImageData(od, 0, 0); return o;
+}
+function scRotate(cv, n) { n = ((n % 4) + 4) % 4; if (!n) return cv; const o = document.createElement('canvas'), sw = n % 2; o.width = sw ? cv.height : cv.width; o.height = sw ? cv.width : cv.height; const x = o.getContext('2d'); x.translate(o.width / 2, o.height / 2); x.rotate(n * Math.PI / 2); x.drawImage(cv, -cv.width / 2, -cv.height / 2); return o; }
+function scFilter(cv, mode, br) {
+  const w = cv.width, h = cv.height, o = document.createElement('canvas'); o.width = w; o.height = h; const x = o.getContext('2d'); x.drawImage(cv, 0, 0); if (mode === 'color' && !br) return o;
+  const im = x.getImageData(0, 0, w, h), d = im.data, g = new Float32Array(w * h); for (let i = 0; i < w * h; i++) g[i] = d[i * 4] * .299 + d[i * 4 + 1] * .587 + d[i * 4 + 2] * .114;
+  if (mode === 'bw') {
+    const I = new Float64Array((w + 1) * (h + 1)); for (let y = 0; y < h; y++) { let r = 0; for (let xx = 0; xx < w; xx++) { r += g[y * w + xx]; I[(y + 1) * (w + 1) + xx + 1] = I[y * (w + 1) + xx + 1] + r; } }
+    const R = Math.max(8, Math.round(Math.min(w, h) / 16)), f = 0.93 - br * 0.0015;
+    for (let y = 0; y < h; y++) { const y1 = Math.max(0, y - R), y2 = Math.min(h, y + R + 1); for (let xx = 0; xx < w; xx++) { const x1 = Math.max(0, xx - R), x2 = Math.min(w, xx + R + 1), s = I[y2 * (w + 1) + x2] - I[y1 * (w + 1) + x2] - I[y2 * (w + 1) + x1] + I[y1 * (w + 1) + x1], mean = s / ((x2 - x1) * (y2 - y1)), v = g[y * w + xx] > mean * f ? 255 : 0, i = (y * w + xx) * 4; d[i] = d[i + 1] = d[i + 2] = v; } }
+  } else {
+    const hs = new Array(256).fill(0); for (let i = 0; i < w * h; i++) hs[g[i] | 0]++; let acc = 0, wp = 255, bp = 0; for (let i = 0; i < 256; i++) { acc += hs[i]; if (acc > w * h * .02 && !bp) bp = i; if (acc > w * h * .93) { wp = i; break; } } wp = Math.max(wp, bp + 40); const sc = 255 / (wp - bp), add = br * 1.2;
+    for (let i = 0; i < w * h; i++) { const j = i * 4; for (let ch = 0; ch < 3; ch++) { let v = mode === 'gray' ? g[i] : d[j + ch]; v = (v - bp) * sc + add; d[j + ch] = v < 0 ? 0 : v > 255 ? 255 : v; } }
+  }
+  x.putImageData(im, 0, 0); return o;
+}
+function scShow(step) {
+  let o = $('sc-ov'); if (!o) { o = document.createElement('div'); o.id = 'sc-ov'; o.className = 'sc-ov'; document.body.appendChild(o); } LSC.step = step;
+  if (step === 'adjust') {
+    o.innerHTML = `<div class="sc-h"><b>Scanner · ${LSC.pages.length ? 'page ' + (LSC.pages.length + 1) : 'cadrage'}</b><button type="button" onclick="scClose()">✕</button></div><div class="sc-m">Les 4 coins sont repérés. Ajustez-les du doigt si besoin.</div><div class="sc-st"><canvas id="sc-cv"></canvas></div>
+    <div class="sc-b"><button type="button" onclick="scAuto()">Détecter</button><button type="button" class="p" onclick="scGo()">Aplatir</button></div>`; scDraw(); scBind();
+  } else {
+    o.innerHTML = `<div class="sc-h"><b>Document aplati${LSC.pages.length ? ' · page ' + (LSC.pages.length + 1) : ''}</b><button type="button" onclick="scClose()">✕</button></div><div class="sc-st"><canvas id="sc-cv"></canvas></div>
+    <div class="sc-fl">${[['color', 'Couleur'], ['gray', 'Gris'], ['bw', 'Noir et blanc']].map(([k, l]) => `<button type="button" class="${LSC.flt === k ? 'on' : ''}" onclick="LSC.flt='${k}';scRes()">${l}</button>`).join('')}</div>
+    <div class="sc-tl"><button type="button" onclick="LSC.rot++;scRes()">↻ Pivoter</button><label>☀ <input type="range" min="-30" max="30" value="${LSC.br}" oninput="LSC.br=+this.value;scRes(true)"></label><button type="button" onclick="scBack()">▣ Recadrer</button><button type="button" onclick="scMore()">＋ Page</button></div>
+    <div class="sc-b"><button type="button" onclick="scSave('impl')">Dans Plans</button><button type="button" onclick="scSave('photo')">Dans Photos</button><button type="button" class="p" onclick="scSave('pdf')">PDF (${LSC.pages.length + 1} p.)</button></div>`; scRes();
+  }
+}
+function scClose() { const o = $('sc-ov'); if (o) o.remove(); LSC.pages = []; LSC.img = null; }
+function scDraw() {
+  const cv = $('sc-cv'); if (!cv || !LSC.img) return; const st = cv.parentElement, mw = Math.min(window.innerWidth - 20, 900), mh = window.innerHeight * .62, k = Math.min(mw / LSC.img.width, mh / LSC.img.height); LSC.scale = k; cv.width = Math.round(LSC.img.width * k); cv.height = Math.round(LSC.img.height * k);
+  const x = cv.getContext('2d'); x.drawImage(LSC.img, 0, 0, cv.width, cv.height); const q = LSC.q.map(p => ({x: p.x * k, y: p.y * k}));
+  x.fillStyle = 'rgba(0,0,0,.45)'; x.beginPath(); x.rect(0, 0, cv.width, cv.height); x.moveTo(q[0].x, q[0].y); q.slice(1).reverse().forEach(p => x.lineTo(p.x, p.y)); x.closePath(); x.fill('evenodd');
+  x.strokeStyle = '#DE8344'; x.lineWidth = 3; x.beginPath(); x.moveTo(q[0].x, q[0].y); q.slice(1).forEach(p => x.lineTo(p.x, p.y)); x.closePath(); x.stroke();
+  q.forEach(p => { x.fillStyle = '#DE8344'; x.strokeStyle = '#fff'; x.lineWidth = 3; x.beginPath(); x.arc(p.x, p.y, 11, 0, 7); x.fill(); x.stroke(); });
+}
+function scBind() {
+  const cv = $('sc-cv'); let cur = -1; const pos = e => { const r = cv.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return {x: (t.clientX - r.left) * cv.width / r.width / LSC.scale, y: (t.clientY - r.top) * cv.height / r.height / LSC.scale}; };
+  const dn = e => { const p = pos(e); let b = 1e9; cur = -1; LSC.q.forEach((q, i) => { const d = Math.hypot(q.x - p.x, q.y - p.y) * LSC.scale; if (d < 46 && d < b) { b = d; cur = i; } }); if (cur >= 0) e.preventDefault(); };
+  const mv = e => { if (cur < 0) return; e.preventDefault(); const p = pos(e); LSC.q[cur] = {x: Math.max(0, Math.min(LSC.img.width, p.x)), y: Math.max(0, Math.min(LSC.img.height, p.y))}; scDraw(); };
+  const up = () => { cur = -1; }; cv.addEventListener('mousedown', dn); cv.addEventListener('touchstart', dn, {passive: false}); window.addEventListener('mousemove', mv); window.addEventListener('touchmove', mv, {passive: false}); window.addEventListener('mouseup', up); window.addEventListener('touchend', up);
+}
+function scAuto() { LSC.q = scDetect(LSC.img); scDraw(); }
+function scGo() { toast('Aplatissement…'); setTimeout(() => { try { LSC.base = scWarp(); scShow('result'); } catch (e) { console.warn(e); toast('Impossible d’aplatir : ajustez les coins.', true); } }, 30); }
+function scBack() { scShow('adjust'); }
+let scT = 0;
+function scRes(slow) { clearTimeout(scT); scT = setTimeout(() => { if (!LSC.base) return; LSC.out = scFilter(scRotate(LSC.base, LSC.rot), LSC.flt, LSC.br); const cv = $('sc-cv'); if (!cv) return; const k = Math.min((Math.min(window.innerWidth - 20, 900)) / LSC.out.width, window.innerHeight * .52 / LSC.out.height); cv.width = Math.round(LSC.out.width * k); cv.height = Math.round(LSC.out.height * k); cv.getContext('2d').drawImage(LSC.out, 0, 0, cv.width, cv.height);
+  document.querySelectorAll('.sc-fl button').forEach((b, i) => b.classList.toggle('on', ['color', 'gray', 'bw'][i] === LSC.flt)); }, slow ? 120 : 10); }
+function scMore() { if (!LSC.out) return; LSC.pages.push(LSC.out); LSC.out = null; LSC.base = null; const o = $('sc-ov'); if (o) o.remove(); scOpen(); }
+const scBlob = (cv, t = 'image/jpeg', q = .86) => new Promise(r => cv.toBlob(r, t, q));
+async function scSave(kind) {
+  if (!LSC.out) return; const P = LSC.pages.concat([LSC.out]), id = ui.editId, c = byId(id), nm = String(c && c.pharma || 'scan').replace(/[^\w\-]+/g, '_').slice(0, 30);
+  try {
+    if (kind === 'pdf') {
+      if (!window.jspdf) return toast('Générateur PDF indisponible (connexion requise au premier chargement).', true);
+      const {jsPDF} = window.jspdf; let doc = null;
+      for (const p of P) { const L = p.width > p.height, w = L ? 297 : 210, h = L ? 210 : 297, im = p.toDataURL('image/jpeg', .85); if (!doc) doc = new jsPDF({unit: 'mm', format: 'a4', orientation: L ? 'landscape' : 'portrait'}); else doc.addPage('a4', L ? 'landscape' : 'portrait'); const r = Math.min(w / p.width, h / p.height); doc.addImage(im, 'JPEG', (w - p.width * r) / 2, (h - p.height * r) / 2, p.width * r, p.height * r); }
+      doc.save(`Scan_${nm}_${isoDay(TODAY)}.pdf`); toast('PDF enregistré (téléchargements)');
+    } else {
+      const F = []; for (let i = 0; i < P.length; i++) F.push(new File([await scBlob(P[i])], `scan_${i + 1}.jpg`, {type: 'image/jpeg'}));
+      if (kind === 'impl') { await implAdd(F); } else { await fpAdd({files: F, value: ''}); }
+    }
+    scClose();
+  } catch (e) { console.warn(e); toast('Enregistrement impossible.', true); }
+}
 /* ----- Excel ----- */
 async function exXlsx() {
   if (!window.ExcelJS) return toast('Générateur Excel indisponible (connexion Internet requise au premier chargement).', true);
